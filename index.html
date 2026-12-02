@@ -1,43 +1,93 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f7f4">
-<meta name="description" content="简洁、易用的资源分享与整理空间。">
-<title>发现实用资源（尤湖沿科技提供技术与支持）</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><meta name="description" content="尤湖沿接口资料库：分类查看、点击跳转、一键复制。"><title>尤湖沿接口资料库</title>
 <style>
-:root{--bg:#f7f7f4;--paper:#fff;--ink:#20231f;--muted:#777d75;--line:#e8e9e3;--accent:#567c68;--soft:#edf3ee}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100vh}
-html{
-  background: url("./bg-optimized.webp") center / cover no-repeat fixed;
-}
-body{
-  color:var(--ink);
-  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background: rgba(0,0,0,0.25);
-}
-
-.wrap{width:min(1080px,calc(100% - 36px));margin:auto}.top{padding:18px 0;background:rgba(255,255,255,.90);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.65)}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:21px;font-weight:750;letter-spacing:.04em;color:#202820}.brand span{color:var(--accent)}.nav small{color:#46534a;font-weight:600}
-.hero{padding:48px 30px 32px;margin-top:20px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.72);border-radius:22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(20,30,20,.08)}.eyebrow{color:#426b52;font-size:12px;letter-spacing:.18em;font-weight:750}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.16;letter-spacing:-.04em;margin:13px 0;color:#202820}.hero p{color:#505b52;max-width:560px;margin:0 0 25px}.search{display:flex;gap:10px;max-width:650px}.search input{flex:1;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;outline:none}.search input:focus{border-color:var(--accent)}.search button{border:0;border-radius:11px;background:var(--accent);color:#fff;padding:0 20px;font:inherit;cursor:pointer}
-main{padding:20px 0 70px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0}.section-head h2{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.filter{border:1px solid var(--line);background:#fff;color:#5f665e;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:13px}.filter.active{background:var(--soft);border-color:#cbd9ce;color:#315b43}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:190px;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-2px);border-color:#cbd9ce}.tag{font-size:12px;color:var(--accent);background:var(--soft);padding:4px 9px;border-radius:999px;align-self:flex-start}.card h3{font-size:17px;margin:13px 0 6px}.card .date{font-size:11px;color:#899188;margin:0 0 8px}.card p{color:var(--muted);font-size:13px;margin:0 0 18px}.card a{color:var(--accent);font-weight:650;text-decoration:none;margin-top:auto}.empty{padding:50px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}.footer{border-top:0;margin-top:18px;padding:20px 0 26px;background:rgba(255,255,255,.90);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#46534a;font-size:12px;font-weight:600}.testing-notice{margin:18px 0 6px;padding:13px 16px;border:1px solid #cbd9ce;border-left:4px solid #567c68;border-radius:12px;background:rgba(237,243,238,.96);color:#315b43;font-size:13px;line-height:1.8}.testing-notice strong{display:block;margin-bottom:3px;font-size:14px;color:#254b35}.copyright-notice{margin-top:16px;padding:16px 18px;border:1px solid #e8a3a0;border-left:5px solid #bd3434;border-radius:12px;background:rgba(255,241,240,.96);color:#a32626;font-size:12px;line-height:1.85;font-weight:500}.copyright-notice strong{display:block;margin-bottom:5px;color:#9d2020;font-size:14px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:38px}}@media(max-width:520px){.wrap{width:min(100% - 28px,1080px)}.grid{grid-template-columns:1fr}.search button{padding:0 15px}.hero{padding:34px 18px 24px;margin-top:14px;border-radius:18px}.hero h1{font-size:36px}.card{min-height:165px}.top{padding:15px 0}.brand{font-size:18px}.nav small{font-size:11px}}
-</style>
-</head>
-<body>
-<header class="top"><div class="wrap nav"><div class="brand">发现实用资源</div><small>尤湖沿科技提供技术与支持</small></div></header>
-<section class="hero wrap"><div class="eyebrow">RESOURCE HUB</div><h1>让好资源，<br>更容易被发现。</h1><p>把实用工具、软件与精选内容整理在这里。分类浏览，快速搜索，简单获取。</p><form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="搜索资源名称或关键词…" aria-label="搜索资源"><button type="submit">搜索</button></form></section>
-<main class="wrap"><section class="testing-notice"><strong>仅供个人免费测试使用</strong>本站接口配置仅用于个人学习、研究与功能测试，不提供商业销售、付费转售或未经授权的资源分发。资源版权及使用权限归原提供者或权利人所有，请在使用前确认来源许可。</section><div class="section-head"><h2>资源浏览</h2><span class="muted" id="count">正在载入…</span></div><div class="filters" id="filters"></div><div class="grid" id="grid"><div class="empty">正在载入资源…</div></div></main>
-<footer class="footer"><div class="wrap">发现实用资源 · 尤湖沿科技提供技术与支持 · 请在使用前确认资源来源与适用范围。<section class="copyright-notice"><strong>版权与免责声明</strong>依据 2001 年修订《中华人民共和国著作权法》合理使用相关规定：相关内容仅适用于个人学习、研究、欣赏，未经版权方许可，不得用于商业用途、转载分发。本站仅提供技术跳转服务，不存储任何影音资源，所有版权归属原著作权方。如您是版权权利人，发现侵权，请联系我们，我们将第一时间下架处理，请自觉尊重知识产权，支持正版</section></div></footer>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263750;--text:#edf4ff;--muted:#9aabc4;--blue:#69b5ff;--cyan:#73e0d1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1d3b5a 0,transparent 36%),radial-gradient(ellipse at 95% 15%,#203a55 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(980px,calc(100% - 32px));margin:auto}.top{padding:30px 0 20px}.brand{font-size:13px;letter-spacing:.18em;color:var(--cyan);font-weight:750}.hero{padding:25px 0 22px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:8px 0}.hero p{color:var(--muted);margin:8px 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.search{flex:1;min-width:190px;background:#111d30;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit;outline:none}.btn{border:1px solid var(--line);background:#1b2b43;color:var(--text);border-radius:11px;padding:10px 14px;font:inherit;cursor:pointer}.btn:hover{border-color:var(--blue)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;padding:12px 0 50px}.side,.card{background:linear-gradient(145deg,rgba(23,36,58,.96),rgba(15,26,43,.96));border:1px solid var(--line);border-radius:17px}.side{padding:14px;height:max-content;position:sticky;top:14px}.side h3{margin:4px 8px 10px;font-size:13px;color:var(--muted)}.catbtn{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:10px;padding:10px 11px;font:inherit;cursor:pointer}.catbtn.active,.catbtn:hover{background:#203752;color:#fff}.content{min-width:0}.card{padding:20px;margin-bottom:14px;scroll-margin-top:15px}.card h2{font-size:20px;margin:0 0 10px}.card.featured{background:linear-gradient(135deg,rgba(72,28,74,.98),rgba(23,39,73,.98) 55%,rgba(15,65,68,.98));border-color:rgba(255,142,205,.48);box-shadow:0 12px 32px rgba(108,58,150,.18)}.card.featured .tag{border-color:rgba(255,174,219,.5);color:#ffd0e9;background:rgba(255,255,255,.06)}.card.featured h2{font-size:clamp(24px,4vw,32px);font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#ff9acb,#c4a7ff,#79d9ff,#8df0c4);-webkit-background-clip:text;background-clip:text;color:transparent}.card.featured .bodytext{font-size:16px;line-height:1.9}.card.featured .bodytext a{color:#9ee7ff;font-weight:800;font-size:17px}.card.featured .btn{background:linear-gradient(100deg,#8b5cf6,#ec4899);border:0;color:white;font-weight:800}.bodytext{white-space:pre-wrap;overflow-wrap:anywhere;color:#d4dfef}.bodytext p{margin:0 0 12px}.bodytext a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.bodytext strong{color:#fff}.drama-list{display:grid;gap:12px}.resource-date{margin:22px 0 4px;padding:8px 12px;border-left:4px solid #ff9acb;border-radius:7px;background:rgba(255,255,255,.07);font-size:17px;color:#ffe0f0}.resource-item{min-width:0;padding:15px 16px;border:1px solid rgba(255,190,225,.24);border-radius:13px;background:rgba(7,15,31,.28)}.resource-item h3{margin:0 0 8px;color:#fff;font-size:18px;line-height:1.45}.resource-copy{color:#dce7f6;line-height:1.85;overflow-wrap:anywhere}.resource-copy p{margin:0 0 7px}.resource-copy p:last-child{margin-bottom:0}.resource-copy a{color:#9ee7ff;font-weight:700;overflow-wrap:anywhere}.resource-copy strong{color:#fff}.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.empty,.status{color:var(--muted);padding:16px}.footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#8294ad;font-size:12px}.tag{display:inline-flex;border:1px solid #31516c;color:#a8d7ff;border-radius:99px;padding:2px 9px;font-size:12px;margin-bottom:10px}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;gap:6px;overflow:auto;padding:9px}.side h3{display:none}.catbtn{white-space:nowrap;width:auto;flex:0 0 auto}.card{padding:16px}.hero{padding-top:16px}}
+</style></head><body><div class="wrap"><header class="top"><section class="hero"><h1 id="pageTitle">尤湖沿接口资料库</h1><p id="subtitle">接口整理 · 分类浏览 · 一键复制</p><div class="toolbar"><input id="search" class="search" placeholder="搜索类目或内容…"><button class="btn" id="refresh">刷新内容</button></div></section></header>
+<div id="yhy-update-pin" aria-label="置顶资源更新公告" role="button" tabindex="0">
+  <div class="yhy-pin-title">📌 尤湖沿资源更新公告 <span style="font-size:12px;font-weight:600">（点击公告区域查看完整内容）</span></div>
+  <div class="yhy-pin-content">
+    <strong>QQ群：956979768</strong>
+    <span>迅雷：<a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" rel="noopener noreferrer">点击获取更新资源</a></span>
+    <span>夸克：<a href="https://pan.quark.cn/s/6a4f42031446" target="_blank" rel="noopener noreferrer">点击获取影仓合集</a></span>
+  </div>
+</div>
+<div class="layout"><aside class="side"><h3>接口类目</h3><div id="nav"></div></aside><main class="content" id="cards"><div class="status">正在加载资料…</div></main></div><footer class="footer">
+<p>本资源平台由 <strong>尤湖沿科技与 ChatGPT 联合提供技术支持与服务</strong>。</p>
+<p>如果您觉得平台内容与服务对您有所帮助，欢迎通过下方赞赏区域给予自愿打赏与支持。您的每一份认可，都是我们持续维护、优化和更新的动力。</p>
+<p>感谢您的信任与支持！</p>
+</footer></div>
 <script>
-let resources=[];
-const grid=document.getElementById('grid'),filters=document.getElementById('filters'),count=document.getElementById('count'),input=document.getElementById('searchInput');
-let category='全部';
+const DATA_URL='./interface-library/data.json';let data={categories:[]},active='all';
+const $=s=>document.querySelector(s);
+function safeUrl(u){try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:null}catch{return null}}
+function renderText(raw){const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let out=esc(raw||'');out=out.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');out=out.replace(/https?:\/\/[^\s<]+/g,m=>{let trail='';while(/[.,，。；;）)】]$/.test(m)){trail=m.slice(-1)+trail;m=m.slice(0,-1)}const u=safeUrl(m);return u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+m+'</a>'+trail:m+trail});return out.split(/\n/).map(line=>line?'<p>'+line+'</p>':'<p>&nbsp;</p>').join('')}
+function renderDrama(raw){
+ const lines=(raw||'').split(/\r?\n/);let itemTitle='',body=[],out='';
+ const flush=()=>{if(itemTitle){out+='<article class="resource-item"><h3>'+escapeHtml(itemTitle)+'</h3><div class="resource-copy">'+renderText(body.join('\n').trim())+'</div></article>';itemTitle='';body=[];}};
+ for(const line of lines){
+  const t=line.trim(),m=t.match(/^\*\*(.+)\*\*$/);
+  if(m && /^20\d{2}-\d{2}-\d{2}$/.test(m[1])){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1].replace(/^(\\d{4})-(\\d{2})-(\\d{2})$/, '$1年$2月$3日'))+'</h3>';continue;}
+  if(m && m[1]==='其他影视与多媒体软件'){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1])+'</h3>';continue;}
+  if(m && m[1]==='追剧 APP 最新资源'){flush();body=[];continue;}
+  if(m && m[1]!=='更新日志'){flush();itemTitle=m[1];continue;}
+  body.push(line);
+ }
+ flush();return out;
+}
+function draw(){const cats=data.categories||[];const q=$('#search').value.trim().toLowerCase();const filtered=cats.filter(c=>(active==='all'||c.id===active)&&(!q||(c.title+' '+c.content).toLowerCase().includes(q)));$('#nav').innerHTML='<button class="catbtn '+(active==='all'?'active':'')+'" data-id="all">全部类目</button>'+cats.map(c=>'<button class="catbtn '+(active===c.id?'active':'')+'" data-id="'+encodeURIComponent(c.id)+'">'+escapeHtml(c.title)+'</button>').join('');$('#cards').innerHTML=filtered.length?filtered.map(c=>'<article class="card '+(c.id==='drama-apps'?'featured':'')+'"><span class="tag">接口分类</span><h2>'+escapeHtml(c.title)+'</h2><div class="drama-list">'+(c.id==='drama-apps'?renderDrama(c.content):renderText(c.content))+'</div><div class="actions"><button class="btn" data-copy="'+encodeURIComponent(c.content||'')+'">复制本类内容</button></div></article>').join(''):'<div class="card empty">没有找到相关内容。</div>';document.querySelectorAll('.catbtn').forEach(b=>b.onclick=()=>{active=decodeURIComponent(b.dataset.id);draw()});document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent='已复制';setTimeout(()=>b.textContent='复制本类内容',1500)}catch{alert('复制失败，请长按选择文字复制')}})}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const q=input.value.trim().toLowerCase();const cats=['全部',...new Set(resources.map(x=>x.category))];filters.innerHTML=cats.map(c=>'<button class="filter '+(c===category?'active':'')+'" data-cat="'+escapeHtml(c)+'">'+escapeHtml(c)+'</button>').join('');const list=resources.filter(x=>(category==='全部'||x.category===category)&&(!q||(x.title+' '+x.description+' '+x.category).toLowerCase().includes(q)));count.textContent=list.length+' 项资源';grid.innerHTML=list.length?list.map(x=>'<article class="card"><span class="tag">'+escapeHtml(x.category)+'</span><h3>'+escapeHtml(x.title)+'</h3>'+(x.date?'<div class="date">发布日期：'+escapeHtml(x.date)+'</div>':'')+'<p>'+escapeHtml(x.description)+'</p>'+(x.url?'<a href="'+escapeHtml(x.url)+'" target="_blank" rel="noopener">获取资源 ↗</a>':'<span class="muted">资源链接待补充</span>')+'</article>').join(''):'<div class="empty">没有找到相关资源，试试其他关键词。</div>'}
-async function loadResources(){try{const response=await fetch('./resources.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('资源数据加载失败');const data=await response.json();resources=Array.isArray(data)?data:[];render()}catch(error){grid.innerHTML='<div class="empty">资源暂时无法载入，请稍后刷新。</div>';count.textContent='加载失败'}}
-filters.addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(b){category=b.dataset.cat;render()}});
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();render()});input.addEventListener('input',render);loadResources();
+async function load(){ $('#cards').innerHTML='<div class="status">正在刷新…</div>';try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();$('#pageTitle').textContent=data.title||'尤湖沿接口资料库';$('#subtitle').textContent=data.subtitle||'接口整理 · 分类浏览 · 一键复制';active='all';draw()}catch(e){$('#cards').innerHTML='<div class="card">暂时无法加载内容，请稍后点击刷新。<p class="status">'+escapeHtml(e.message)+'</p></div>'}}
+$('#refresh').onclick=load;$('#search').oninput=draw;load();
 </script>
+<!-- 尤湖沿资源更新公告：弹窗 + 类目上方常驻公告 -->
+<style>
+#yhy-update-pin{position:relative;width:100%;box-sizing:border-box;margin:0 auto 18px;border:1px solid rgba(255,255,255,.88);border-radius:15px;padding:12px 14px;background:linear-gradient(110deg,#edf7ff,#f5efff 55%,#fff0f7);color:#18324b;box-shadow:0 5px 22px rgba(20,70,130,.2);text-align:left}#yhy-update-pin .yhy-pin-title{font-weight:900;font-size:14px;color:#164b78;margin-bottom:5px}#yhy-update-pin .yhy-pin-content{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:center;font-size:12px;line-height:1.55}#yhy-update-pin a{color:#0875c9;text-decoration:underline;font-weight:750;overflow-wrap:anywhere}#yhy-update-pin{cursor:pointer}#yhy-update-pin a{cursor:pointer}
+#yhy-update-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,20,38,.68)}
+#yhy-update-dialog{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px;padding:24px 20px;background:linear-gradient(145deg,#fff,#f0f8ff 55%,#fff3fa);color:#18324b;box-shadow:0 18px 60px rgba(0,0,0,.3)}
+#yhy-update-dialog h2{margin:0 40px 16px 0;font-size:23px;font-weight:850;color:#164b78}
+#yhy-update-dialog h3{margin:18px 0 8px;font-size:17px;font-weight:800;color:#245b83}
+#yhy-update-dialog p{margin:7px 0;line-height:1.75;font-size:14px;overflow-wrap:anywhere}
+#yhy-update-dialog a{color:#0875c9;text-decoration:underline;overflow-wrap:anywhere}
+#yhy-update-dialog .yhy-update-code{padding:10px 12px;border-radius:10px;background:#eaf3fb;color:#234b6c;overflow-wrap:anywhere}
+#yhy-update-close{position:absolute;top:13px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#e5eef7;color:#24445e;font-size:22px;cursor:pointer}
+#yhy-update-dismiss{display:block;width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#1677d2,#7951d5);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+@media(max-width:520px){#yhy-update-pin{top:7px;width:calc(100% - 14px);padding:9px 10px;border-radius:12px}#yhy-update-pin .yhy-pin-content{gap:4px 10px;font-size:11px}#yhy-update-dialog{padding:22px 16px}#yhy-update-dialog h2{font-size:20px}}
+</style>
+
+<div id="yhy-update-overlay" role="dialog" aria-modal="true" aria-labelledby="yhy-update-title">
+  <div id="yhy-update-dialog">
+    <button id="yhy-update-close" type="button" aria-label="关闭公告">×</button>
+    <h2 id="yhy-update-title">尤湖沿资源更新公告</h2>
+    <p><strong>QQ群：956979768</strong></p>
+    <h3>迅雷更新</h3>
+    <p>资源更新地址见迅雷链接即可</p>
+    <p class="yhy-update-code">口令：尤湖沿资源分享｜复制后打开迅雷直接跳转</p>
+    <p><a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" rel="noopener noreferrer">点击打开迅雷更新资源</a></p>
+    <h3>夸克更新</h3>
+    <p>夸克网盘给你分享了「影仓合集(手机版和TV版)」，点击链接或复制整段内容，打开「夸克APP」即可获取。</p>
+    <p class="yhy-update-code">祄已七七及并词斯冉二加汢 /~ce533cSr2k~:/</p>
+    <p>链接：<a href="https://pan.quark.cn/s/6a4f42031446" target="_blank" rel="noopener noreferrer">https://pan.quark.cn/s/6a4f42031446</a></p>
+    <button id="yhy-update-dismiss" type="button">我已查看，进入网站</button>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay=document.getElementById("yhy-update-overlay");
+  var pin=document.getElementById("yhy-update-pin");
+  var close=document.getElementById("yhy-update-close");
+  var dismiss=document.getElementById("yhy-update-dismiss");
+  function hide(){if(overlay)overlay.style.display="none";}
+  function show(){if(overlay)overlay.style.display="flex";}
+  if(pin)pin.addEventListener("click",function(e){if(e.target.closest("a"))return;show();});
+  if(pin)pin.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show();}});
+  if(close)close.addEventListener("click",hide);
+  if(dismiss)dismiss.addEventListener("click",hide);
+  if(overlay)overlay.addEventListener("click",function(e){if(e.target===overlay)hide();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
+})();
+</script>
+
 </body></html>
