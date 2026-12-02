@@ -6,6 +6,14 @@
 .wrap{width:min(980px,calc(100% - 32px));margin:auto}.top{padding:30px 0 20px}.brand{font-size:13px;letter-spacing:.18em;color:var(--cyan);font-weight:750}.hero{padding:25px 0 22px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:8px 0}.hero p{color:var(--muted);margin:8px 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.search{flex:1;min-width:190px;background:#111d30;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit;outline:none}.btn{border:1px solid var(--line);background:#1b2b43;color:var(--text);border-radius:11px;padding:10px 14px;font:inherit;cursor:pointer}.btn:hover{border-color:var(--blue)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;padding:12px 0 50px}.side,.card{background:linear-gradient(145deg,rgba(23,36,58,.96),rgba(15,26,43,.96));border:1px solid var(--line);border-radius:17px}.side{padding:14px;height:max-content;position:sticky;top:14px}.side h3{margin:4px 8px 10px;font-size:13px;color:var(--muted)}.catbtn{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:10px;padding:10px 11px;font:inherit;cursor:pointer}.catbtn.active,.catbtn:hover{background:#203752;color:#fff}.content{min-width:0}.card{padding:20px;margin-bottom:14px;scroll-margin-top:15px}.card h2{font-size:20px;margin:0 0 10px}.bodytext{white-space:pre-wrap;overflow-wrap:anywhere;color:#d4dfef}.bodytext p{margin:0 0 12px}.bodytext a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.bodytext strong{color:#fff}.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.empty,.status{color:var(--muted);padding:16px}.footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#8294ad;font-size:12px}.tag{display:inline-flex;border:1px solid #31516c;color:#a8d7ff;border-radius:99px;padding:2px 9px;font-size:12px;margin-bottom:10px}
 @media(max-width:680px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;gap:6px;overflow:auto;padding:9px}.side h3{display:none}.catbtn{white-space:nowrap;width:auto;flex:0 0 auto}.card{padding:16px}.hero{padding-top:16px}}
 </style></head><body><div class="wrap"><header class="top"><div class="brand">YOUHUYAN · GLOBAL RESOURCE</div><section class="hero"><h1 id="pageTitle">尤湖沿接口资料库</h1><p id="subtitle">接口整理 · 分类浏览 · 一键复制</p><div class="toolbar"><input id="search" class="search" placeholder="搜索类目或内容…"><button class="btn" id="refresh">刷新内容</button></div></section></header>
+<div id="yhy-update-pin" aria-label="置顶资源更新公告" role="button" tabindex="0">
+  <div class="yhy-pin-title">📌 尤湖沿资源更新公告 <span style="font-size:12px;font-weight:600">（点击公告区域查看完整内容）</span></div>
+  <div class="yhy-pin-content">
+    <strong>QQ群：956979768</strong>
+    <span>迅雷：<a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" rel="noopener noreferrer">点击获取更新资源</a></span>
+    <span>夸克：<a href="https://pan.quark.cn/s/6a4f42031446" target="_blank" rel="noopener noreferrer">点击获取影仓合集</a></span>
+  </div>
+</div>
 <div class="layout"><aside class="side"><h3>接口类目</h3><div id="nav"></div></aside><main class="content" id="cards"><div class="status">正在加载资料…</div></main></div><footer class="footer">
 <p>本资源平台由 <strong>尤湖沿科技与 ChatGPT 联合提供技术支持与服务</strong>。</p>
 <p>如果您觉得平台内容与服务对您有所帮助，欢迎通过下方赞赏区域给予自愿打赏与支持。您的每一份认可，都是我们持续维护、优化和更新的动力。</p>
@@ -21,9 +29,9 @@ function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 async function load(){ $('#cards').innerHTML='<div class="status">正在刷新…</div>';try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();$('#pageTitle').textContent=data.title||'尤湖沿接口资料库';$('#subtitle').textContent=data.subtitle||'接口整理 · 分类浏览 · 一键复制';active='all';draw()}catch(e){$('#cards').innerHTML='<div class="card">暂时无法加载内容，请稍后点击刷新。<p class="status">'+escapeHtml(e.message)+'</p></div>'}}
 $('#refresh').onclick=load;$('#search').oninput=draw;load();
 </script>
-<!-- 尤湖沿资源更新公告：自动弹窗 + 固定置顶入口 -->
+<!-- 尤湖沿资源更新公告：弹窗 + 类目上方常驻公告 -->
 <style>
-#yhy-update-pin{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99990;width:min(920px,calc(100% - 24px));box-sizing:border-box;border:1px solid rgba(255,255,255,.88);border-radius:15px;padding:11px 14px;background:linear-gradient(110deg,#edf7ff,#f5efff 55%,#fff0f7);color:#18324b;box-shadow:0 5px 22px rgba(20,70,130,.2);text-align:left}#yhy-update-pin .yhy-pin-title{font-weight:900;font-size:14px;color:#164b78;margin-bottom:5px}#yhy-update-pin .yhy-pin-content{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:center;font-size:12px;line-height:1.55}#yhy-update-pin a{color:#0875c9;text-decoration:underline;font-weight:750;overflow-wrap:anywhere}#yhy-update-pin{cursor:pointer}#yhy-update-pin a{cursor:pointer}
+#yhy-update-pin{position:relative;width:100%;box-sizing:border-box;margin:0 auto 18px;border:1px solid rgba(255,255,255,.88);border-radius:15px;padding:12px 14px;background:linear-gradient(110deg,#edf7ff,#f5efff 55%,#fff0f7);color:#18324b;box-shadow:0 5px 22px rgba(20,70,130,.2);text-align:left}#yhy-update-pin .yhy-pin-title{font-weight:900;font-size:14px;color:#164b78;margin-bottom:5px}#yhy-update-pin .yhy-pin-content{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:center;font-size:12px;line-height:1.55}#yhy-update-pin a{color:#0875c9;text-decoration:underline;font-weight:750;overflow-wrap:anywhere}#yhy-update-pin{cursor:pointer}#yhy-update-pin a{cursor:pointer}
 #yhy-update-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,20,38,.68)}
 #yhy-update-dialog{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px;padding:24px 20px;background:linear-gradient(145deg,#fff,#f0f8ff 55%,#fff3fa);color:#18324b;box-shadow:0 18px 60px rgba(0,0,0,.3)}
 #yhy-update-dialog h2{margin:0 40px 16px 0;font-size:23px;font-weight:850;color:#164b78}
@@ -35,14 +43,7 @@ $('#refresh').onclick=load;$('#search').oninput=draw;load();
 #yhy-update-dismiss{display:block;width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#1677d2,#7951d5);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
 @media(max-width:520px){#yhy-update-pin{top:7px;width:calc(100% - 14px);padding:9px 10px;border-radius:12px}#yhy-update-pin .yhy-pin-content{gap:4px 10px;font-size:11px}#yhy-update-dialog{padding:22px 16px}#yhy-update-dialog h2{font-size:20px}}
 </style>
-<div id="yhy-update-pin" aria-label="置顶资源更新公告" role="button" tabindex="0">
-  <div class="yhy-pin-title">📌 尤湖沿资源更新公告 <span style="font-size:12px;font-weight:600">（点击公告区域查看完整内容）</span></div>
-  <div class="yhy-pin-content">
-    <strong>QQ群：956979768</strong>
-    <span>迅雷：<a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" rel="noopener noreferrer">点击获取更新资源</a></span>
-    <span>夸克：<a href="https://pan.quark.cn/s/6a4f42031446" target="_blank" rel="noopener noreferrer">点击获取影仓合集</a></span>
-  </div>
-</div>
+
 <div id="yhy-update-overlay" role="dialog" aria-modal="true" aria-labelledby="yhy-update-title">
   <div id="yhy-update-dialog">
     <button id="yhy-update-close" type="button" aria-label="关闭公告">×</button>
