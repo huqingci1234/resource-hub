@@ -1,0 +1,13 @@
+{
+  "urls": [
+    {
+      "name": "尤湖沿 · 4K小盒子",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/4k.json"
+    },
+    {
+      "name": "尤湖沿 · 综合影视聚合",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json"
+    }
+  ],
+  "warningText": "尤湖沿在线聚合入口：配置内容由公开第三方上游维护；4K清晰度、源站稳定性与广告情况以实际播放为准。弹幕服务尚未接入。"
+}
