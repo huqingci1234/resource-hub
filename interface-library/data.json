@@ -7,11 +7,6 @@
       "id": "tvbox",
       "title": "TVBox / 影视仓综合接口",
       "content": "**综合影视聚合**\n适用于支持 TVBox 多仓导入的软件，具体兼容性以客户端版本为准。\n接口地址：https://raw.githubusercontent.com/huqingci1234/resource-hub/main/tvbox-api/multi.json\n\n**4K 小盒子配置**\n上游公开配置，播放清晰度和稳定性以实际源站为准。\n接口地址：https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/4k.json"
-    },
-    {
-      "id": "notes",
-      "title": "使用说明",
-      "content": "这里可以持续添加你的说明文字、公告和使用教程。\n\n网址会自动识别为蓝色可点击链接。访客无需登录，即可查看和复制内容。\n\n管理入口：打开 admin.html，使用你自己的 GitHub 授权令牌保存修改。"
     }
   ]
 }
