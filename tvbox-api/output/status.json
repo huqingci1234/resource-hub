@@ -1,0 +1,24 @@
+{
+  "project": "尤湖沿在线影视接口",
+  "checked_at_utc": "2026-12-02T16:28:45+00:00",
+  "upstream": "Lightconer/tvbox-ysc-config",
+  "files": {
+    "tvbox.json": {
+      "ok": true,
+      "site_count": 549,
+      "updated_at_utc": "2026-12-02T16:28:45+00:00",
+      "source": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json"
+    },
+    "4k.json": {
+      "ok": true,
+      "site_count": 53,
+      "updated_at_utc": "2026-12-02T16:28:45+00:00",
+      "source": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/4k.json"
+    }
+  },
+  "notes": [
+    "仅镜像并解析 JSON，不执行远程 JS/PY/JAR/spider。",
+    "上游聚合配置中的 127.0.0.1 弹幕地址不可作为公网服务使用，因此不声明弹幕已接通。",
+    "4K 标签来自上游配置，实际清晰度取决于源站与播放线路。"
+  ]
+}
