@@ -1,12 +1,12 @@
 {
   "title": "尤湖沿环球资源站",
   "subtitle": "接口整理 · 分类浏览 · 一键复制",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "categories": [
     {
       "id": "tvbox",
       "title": "TVBox / 影视仓综合接口",
-      "content": "**TVBox / 影视仓综合接口**\n适用于支持 TVBox、影视仓接口导入的客户端。复制下方地址，在客户端中添加即可。\n\n**尤湖沿综合接口**\nhttps://gh-proxy.com/https://raw.githubusercontent.com/huqingci1234/resource-hub/main/yuhuyan.json"
+      "content": "**TVBox / 影视仓综合接口**\n适用于支持 TVBox、影视仓接口导入的客户端。复制下方地址，在客户端中添加即可。\n\n**尤湖沿综合接口**\nhttps://gh-proxy.com/https://raw.githubusercontent.com/huqingci1234/resource-hub/main/yuhuyan.json\n\n**新增资源：尤湖沿 CMS 综合接口（34 个站点）**\n适用于支持标准 CMS / MacCMS type=1 的 TVBox、影视仓客户端。导入后可在软件内切换站点；站点可用性以实际播放测试为准。\n\n直接导入：\nhttps://raw.githubusercontent.com/huqingci1234/youhuyan-data-center/main/config.json\n\n配置文件：\nhttps://github.com/huqingci1234/youhuyan-data-center/blob/main/config.json\n\n**资源目录**\nhttps://raw.githubusercontent.com/huqingci1234/youhuyan-data-center/main/catalog.json"
     },
     {
       "id": "drama-apps",
