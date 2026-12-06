@@ -33,7 +33,7 @@ function renderDrama(raw){
  const flush=()=>{if(itemTitle){const platformLine=body.find(line=>/^\s*\[\[平台:.+\]\]\s*$/.test(line));const platforms=platformLine?platformLine.trim().slice(5,-2).split(/[、,，]/).map(x=>x.trim()).filter(Boolean):[];const visibleBody=body.filter(line=>line!==platformLine);out+='<article class="resource-item"><h3>'+escapeHtml(itemTitle)+'</h3>'+(platforms.length?'<div class="platform-tags">'+platforms.map(p=>'<span class="platform-tag">'+escapeHtml(p)+'</span>').join('')+'</div>':'')+'<div class="resource-copy">'+renderText(visibleBody.join('\n').trim())+'</div></article>';itemTitle='';body=[];}};
  for(const line of lines){
   const t=line.trim(),m=t.match(/^\*\*(.+)\*\*$/);
-  if(m && /^20\d{2}-\d{2}-\d{2}$/.test(m[1])){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1].replace(/^(\\d{4})-(\\d{2})-(\\d{2})$/, '$1年$2月$3日'))+'</h3>';continue;}
+  if(m && /^20\d{2}-\d{2}-\d{2}$/.test(m[1])){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1].replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1年$2月$3日'))+'</h3>';continue;}
   if(m && m[1]==='其他影视与多媒体软件'){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1])+'</h3>';continue;}
   if(m && m[1]==='追剧 APP 最新资源'){flush();body=[];continue;}
   if(m && m[1]!=='更新日志'){flush();itemTitle=m[1];continue;}
