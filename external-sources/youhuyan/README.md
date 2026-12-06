@@ -11,11 +11,15 @@
 
 ## 镜像文件
 
-- `api_list.json`、`apilinks.txt`：点播接口索引
-- `cjlist.txt`：采集站索引
-- `livelist.txt`：直播源索引
-- `pylist.txt`：Py 站索引
+- `api_list.json`、`apilinks.txt`：上游原始点播接口索引
+- `cjlist.txt`：上游原始采集站索引
+- `livelist.txt`：上游原始直播源索引
+- `pylist.txt`：上游原始 Py 站索引
+- `youhuyan-all-resources.json`：尤湖沿综合资源 JSON，整合点播、采集、直播、Py 四类
+- `youhuyan-vod-apis.json`：尤湖沿点播专用 JSON，保留 `API_LIST` 和 `API_MIRRORS` 字段
 - `status.json`：最近一次同步时间、来源和各文件同步状态
+
+综合版和点播版由同步脚本自动生成；会按 URL 去重。原始索引继续单独保留，自动同步不会覆盖生成文件。
 
 ## 自动更新
 
