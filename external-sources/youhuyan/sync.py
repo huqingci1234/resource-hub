@@ -52,8 +52,6 @@ def parse_pipe_list(path: pathlib.Path, kind: str):
                           "source": parts[4] if len(parts) > 4 else "",
                           "user_agent": parts[5] if len(parts) > 5 else ""})
             continue
-        # Display names may themselves contain "|" characters; locate the
-        # explicit type/api markers instead of relying on fixed split indexes.
         import re
         match = re.match(r"^([^|]+)\\|(.*)\\|type:\\s*([^|]+)\\|api:\\s*(https?://.+)$", line, re.I)
         if not match:
@@ -63,12 +61,8 @@ def parse_pipe_list(path: pathlib.Path, kind: str):
         if api in seen:
             continue
         seen.add(api)
-        if kind == "collect":
-            value = int(type_value.strip()) if type_value.strip().isdigit() else type_value.strip()
-        else:
-            value = 3
-        items.append({"id": item_id.strip(), "name": display.strip() or item_id.strip(),
-                      "type": value, "api": api})
+        value = int(type_value.strip()) if kind == "collect" and type_value.strip().isdigit() else (type_value.strip() if kind == "collect" else 3)
+        items.append({"id": item_id.strip(), "name": display.strip() or item_id.strip(), "type": value, "api": api})
     return items
 
 def build_catalogs():
