@@ -6,7 +6,7 @@
     {
       "id": "tvbox",
       "title": "TVBox / 影视仓综合接口",
-      "content": "**TVBox / 影视仓综合接口**\n适用于支持 TVBox、影视仓接口导入的客户端。复制下方地址，在客户端中添加即可。\n\n**尤湖沿综合接口**\nhttps://gh-proxy.com/https://raw.githubusercontent.com/huqingci1234/resource-hub/main/yuhuyan.json\n\n**新增资源：尤湖沿 CMS 综合接口（34 个站点）**\n适用于支持标准 CMS / MacCMS type=1 的 TVBox、影视仓客户端。导入后可在软件内切换站点；站点可用性以实际播放测试为准。\n\n直接导入：\nhttps://raw.githubusercontent.com/huqingci1234/youhuyan-data-center/main/config.json\n\n配置文件：\nhttps://github.com/huqingci1234/youhuyan-data-center/blob/main/config.json\n\n**资源目录**\nhttps://raw.githubusercontent.com/huqingci1234/youhuyan-data-center/main/catalog.json\n\n---\n\n**2026-12-05｜今日接口资源更新**\n\n今天新增以下公开聚合接口候选，优先选择带自动检测或定时更新机制的来源：\n\n**1. TVBoxorg 官方聚合单仓**\nhttps://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json\n说明：跨来源合并标准 CMS 站点，并尽量保留 CSP 源所需 JAR。上游会定期探测接口状态。\n\n**2. TVBoxorg 多仓列表**\nhttps://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/tvbox.json\n说明：适用于支持多仓导入的客户端。\n\n**3. TVBoxorg 国内访问加速**\nhttps://cdn.jsdelivr.net/gh/TVboxorg/TVbox@main/dist/official.json\n说明：与第 1 项对应的 CDN 地址，可在 raw 访问较慢时尝试。\n\n**4. Lightconer 影视仓配置聚合**\nhttps://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/单仓聚合.json\n说明：聚合多个公开配置源，项目使用 GitHub Actions 定时更新；上游最近公开检测记录为 2026-12-01，非今日实测。\n\n**5. Lightconer 聚合配置 CDN 备用**\nhttps://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config@main/output/单仓聚合.json\n说明：第 4 项的 CDN 访问备用地址。\n\n**使用提示**\n以上为 12 月 5 日新增收录的候选资源，不代表每条线路今天都已完成播放验证。聚合配置会随上游更新而变化；导入后请在客户端内检测搜索、详情和播放。"
+      "content": ""
     },
     {
       "id": "drama-apps",
