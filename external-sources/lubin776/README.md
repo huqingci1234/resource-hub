@@ -19,7 +19,7 @@
 
 ## 自动更新
 
-GitHub Actions 每天 UTC 01:23 同步一次，也支持手动运行。同步脚本只读取公开索引文件；不会执行或下载上游的远程 JS、PY、JAR、spider 等代码。单纯同步到索引不代表每条地址都能访问、能播放或具有特定画质。
+GitHub Actions 已配置每天 UTC 01:23 定时同步，并支持手动运行。注意：GitHub 的 schedule 事件只会从默认分支上的工作流触发；目前本功能只提交在 `external-resource-collector` 分支、尚未合并到默认分支，因此现在请在 Actions 中选择此分支并手动运行「Sync external TVBox indexes」。如果以后将该分支合并/设为默认分支，定时任务才会自动生效。同步脚本只读取公开索引文件；不会执行或下载上游的远程 JS、PY、JAR、spider 等代码。单纯同步到索引不代表每条地址都能访问、能播放或具有特定画质。
 
 ## 来源与许可说明
 
