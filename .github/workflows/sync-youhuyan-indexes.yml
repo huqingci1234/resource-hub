@@ -1,0 +1,40 @@
+name: Sync external TVBox indexes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 1 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resource-hub-branch-writes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync public indexes
+        run: python external-sources/youhuyan/sync.py
+      - name: Commit mirrored indexes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add external-sources/youhuyan/
+          if git diff --cached --quiet; then
+            echo "No external index changes."
+          else
+            git commit -m "chore: sync lubin776 public indexes"
+            git push origin HEAD:main
+          fi
