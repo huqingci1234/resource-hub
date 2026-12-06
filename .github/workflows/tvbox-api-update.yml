@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: tvbox-api-update
+  group: resource-hub-branch-writes
   cancel-in-progress: false
 
 jobs:
