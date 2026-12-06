@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror public index/list files from lubin776/tvbox-api-backup; never execute remote code."""
+"""Mirror public TVBox index text and build Youhuyan JSON catalogs; never execute remote code."""
 from __future__ import annotations
 import json
 import pathlib
@@ -15,7 +15,7 @@ FILES = {
     "livelist.txt": "livelist.txt",
     "pylist.txt": "pylist.txt",
 }
-UA = "Youhuyan-External-Resource-Mirror/1.0"
+UA = "Youhuyan-External-Resource-Mirror/1.1"
 
 def fetch(name: str, path: str) -> str:
     req = urllib.request.Request(BASE + path, headers={"User-Agent": UA})
@@ -25,6 +25,118 @@ def fetch(name: str, path: str) -> str:
         raise ValueError(f"{name}: source file exceeds 8 MiB")
     return raw.decode("utf-8-sig")
 
+def unique(values):
+    seen, result = set(), []
+    for value in values:
+        value = value.strip()
+        if value and value not in seen:
+            seen.add(value)
+            result.append(value)
+    return result
+
+def parse_pipe_list(path: pathlib.Path, kind: str):
+    items, seen = [], set()
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [part.strip() for part in line.split("|")]
+        if kind == "collect":
+            if len(parts) < 4:
+                continue
+            name, display = parts[0], parts[1]
+            type_value = parts[2].replace("type:", "").strip()
+            api = parts[3].replace("api:", "", 1).strip()
+            if not api.startswith(("http://", "https://")):
+                continue
+            key = api
+            item = {"id": name, "name": display or name, "type": int(type_value) if type_value.isdigit() else type_value, "api": api}
+        elif kind == "py":
+            if len(parts) < 4:
+                continue
+            name, display = parts[0], parts[1]
+            api = parts[3].replace("api:", "", 1).strip()
+            if not api.startswith(("http://", "https://")):
+                continue
+            key = api
+            item = {"id": name, "name": display or name, "type": 3, "api": api}
+        else:
+            if len(parts) < 4:
+                continue
+            name, date, size, url = parts[:4]
+            if not url.startswith(("http://", "https://")):
+                continue
+            source = parts[4] if len(parts) > 4 else ""
+            user_agent = parts[5] if len(parts) > 5 else ""
+            key = url
+            item = {"name": name, "updated": date, "size": size, "url": url, "source": source, "user_agent": user_agent}
+        if key not in seen:
+            seen.add(key)
+            items.append(item)
+    return items
+
+def build_catalogs():
+    raw_api = json.loads((ROOT / "api_list.json").read_text(encoding="utf-8-sig"))
+    api_rows = raw_api.get("API_LIST")
+    if not isinstance(api_rows, list):
+        raise ValueError("api_list.json missing API_LIST array")
+    vod_rows, row_keys = [], set()
+    for row in api_rows:
+        if not isinstance(row, list) or len(row) < 2:
+            continue
+        name = str(row[0]).strip()
+        urls = unique([str(x) for x in row[1:] if isinstance(x, str)])
+        urls = [u for u in urls if u.startswith(("http://", "https://"))]
+        if not name or not urls:
+            continue
+        key = (name, tuple(urls))
+        if key not in row_keys:
+            row_keys.add(key)
+            vod_rows.append([name] + urls)
+    mirrors = {}
+    for name, urls in (raw_api.get("API_MIRRORS") or {}).items():
+        clean = unique([u for u in urls if isinstance(u, str)])
+        if clean:
+            mirrors[str(name)] = clean
+
+    collect = parse_pipe_list(ROOT / "cjlist.txt", "collect")
+    live = parse_pipe_list(ROOT / "livelist.txt", "live")
+    py_sites = parse_pipe_list(ROOT / "pylist.txt", "py")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    source = {
+        "repository": "https://github.com/lubin776/tvbox-api-backup",
+        "note": "索引来源于上游公开清单；收录不代表接口已逐条连通、可播放或获得授权。"
+    }
+    all_catalog = {
+        "name": "尤湖沿影视资源总索引",
+        "version": 1,
+        "generated_at_utc": now,
+        "source": source,
+        "categories": {
+            "vod_apis": [{"name": row[0], "urls": row[1:]} for row in vod_rows],
+            "collect_sites": collect,
+            "live_sources": live,
+            "py_sites": py_sites
+        },
+        "counts": {
+            "vod_apis": len(vod_rows),
+            "collect_sites": len(collect),
+            "live_sources": len(live),
+            "py_sites": len(py_sites)
+        }
+    }
+    vod_catalog = {
+        "name": "尤湖沿点播接口",
+        "version": 1,
+        "generated_at_utc": now,
+        "source": source,
+        "API_LIST": vod_rows,
+        "API_MIRRORS": mirrors
+    }
+    (ROOT / "youhuyan-all-resources.json").write_text(json.dumps(all_catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "youhuyan-vod-apis.json").write_text(json.dumps(vod_catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("CATALOG_COUNTS " + json.dumps(all_catalog["counts"], ensure_ascii=False))
+
 def main() -> None:
     ROOT.mkdir(parents=True, exist_ok=True)
     status = {
@@ -33,7 +145,7 @@ def main() -> None:
         "backup_pages": ["https://0.12yue.de5.net/", "https://0.cdz.qzz.io/"],
         "synced_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "files": {},
-        "notice": "仅镜像公开索引文本；不执行、不下载远程 JS/PY/JAR/spider，不验证资源版权或播放可用性。"
+        "notice": "仅镜像公开索引文本并生成目录 JSON；不执行、不下载远程 JS/PY/JAR/spider，不验证资源版权或播放可用性。"
     }
     successes = 0
     for name, upstream_path in FILES.items():
@@ -51,8 +163,9 @@ def main() -> None:
             status["files"][name] = {"ok": False, "error": str(exc)[:400], "source": BASE + upstream_path}
             print(f"FAILED {name}: {exc}")
     (ROOT / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if successes == 0:
-        raise SystemExit("All upstream index downloads failed; no usable source data was refreshed.")
+    if successes == 0 and not (ROOT / "api_list.json").exists():
+        raise SystemExit("All upstream downloads failed and no previous index cache exists.")
+    build_catalogs()
 
 if __name__ == "__main__":
     main()
