@@ -1,4 +1,4 @@
-name: Sync external TVBox indexes
+name: 尤湖沿资源索引自动同步
 
 on:
   workflow_dispatch:
@@ -35,6 +35,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No external index changes."
           else
-            git commit -m "chore: sync lubin776 public indexes"
+            git commit -m "chore: sync youhuyan public indexes"
             git push origin HEAD:main
           fi
