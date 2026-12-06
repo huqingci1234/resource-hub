@@ -83,6 +83,24 @@ def build_catalogs():
         if key not in row_keys:
             row_keys.add(key)
             vod_rows.append([name] + urls)
+    # Merge additional named VOD endpoints from apilinks.txt.
+    for line in (ROOT / "apilinks.txt").read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [part.strip() for part in line.split(",")]
+        name, urls = parts[0], unique(parts[1:])
+        urls = [url for url in urls if url.startswith(("http://", "https://"))]
+        if not name or not urls:
+            continue
+        existing = next((row for row in vod_rows if row[0] == name), None)
+        if existing is None:
+            vod_rows.append([name] + urls)
+            row_keys.add((name, tuple(urls)))
+        else:
+            existing_urls = unique(existing[1:] + urls)
+            existing[:] = [name] + existing_urls
+
     mirrors = {}
     for name, urls in (raw_api.get("API_MIRRORS") or {}).items():
         clean = unique([u for u in urls if isinstance(u, str)])
