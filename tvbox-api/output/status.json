@@ -1,18 +1,18 @@
 {
   "project": "尤湖沿在线影视接口",
-  "checked_at_utc": "2026-12-06T07:29:09+00:00",
+  "checked_at_utc": "2026-12-06T12:54:48+00:00",
   "upstream": "Lightconer/tvbox-ysc-config",
   "files": {
     "tvbox.json": {
       "ok": true,
       "site_count": 552,
-      "updated_at_utc": "2026-12-06T07:29:09+00:00",
+      "updated_at_utc": "2026-12-06T12:54:48+00:00",
       "source": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json"
     },
     "4k.json": {
       "ok": true,
       "site_count": 53,
-      "updated_at_utc": "2026-12-06T07:29:09+00:00",
+      "updated_at_utc": "2026-12-06T12:54:48+00:00",
       "source": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/4k.json"
     }
   },
