@@ -40,39 +40,35 @@ def parse_pipe_list(path: pathlib.Path, kind: str):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        parts = [part.strip() for part in line.split("|")]
-        if kind == "collect":
-            if len(parts) < 4:
-                continue
-            name, display = parts[0], parts[1]
-            type_value = parts[2].replace("type:", "").strip()
-            api = parts[3].replace("api:", "", 1).strip()
-            if not api.startswith(("http://", "https://")):
-                continue
-            key = api
-            item = {"id": name, "name": display or name, "type": int(type_value) if type_value.isdigit() else type_value, "api": api}
-        elif kind == "py":
-            if len(parts) < 4:
-                continue
-            name, display = parts[0], parts[1]
-            api = parts[3].replace("api:", "", 1).strip()
-            if not api.startswith(("http://", "https://")):
-                continue
-            key = api
-            item = {"id": name, "name": display or name, "type": 3, "api": api}
-        else:
+        if kind == "live":
+            parts = [part.strip() for part in line.split("|")]
             if len(parts) < 4:
                 continue
             name, date, size, url = parts[:4]
-            if not url.startswith(("http://", "https://")):
+            if not url.startswith(("http://", "https://")) or url in seen:
                 continue
-            source = parts[4] if len(parts) > 4 else ""
-            user_agent = parts[5] if len(parts) > 5 else ""
-            key = url
-            item = {"name": name, "updated": date, "size": size, "url": url, "source": source, "user_agent": user_agent}
-        if key not in seen:
-            seen.add(key)
-            items.append(item)
+            seen.add(url)
+            items.append({"name": name, "updated": date, "size": size, "url": url,
+                          "source": parts[4] if len(parts) > 4 else "",
+                          "user_agent": parts[5] if len(parts) > 5 else ""})
+            continue
+        # Display names may themselves contain "|" characters; locate the
+        # explicit type/api markers instead of relying on fixed split indexes.
+        import re
+        match = re.match(r"^([^|]+)\\|(.*)\\|type:\\s*([^|]+)\\|api:\\s*(https?://.+)$", line, re.I)
+        if not match:
+            continue
+        item_id, display, type_value, api = match.groups()
+        api = api.strip()
+        if api in seen:
+            continue
+        seen.add(api)
+        if kind == "collect":
+            value = int(type_value.strip()) if type_value.strip().isdigit() else type_value.strip()
+        else:
+            value = 3
+        items.append({"id": item_id.strip(), "name": display.strip() or item_id.strip(),
+                      "type": value, "api": api})
     return items
 
 def build_catalogs():
