@@ -1,0 +1,37 @@
+{
+  "source_repository": "https://github.com/lubin776/tvbox-api-backup",
+  "source_project_page": "https://lubin776.github.io/tvbox-api-backup/",
+  "backup_pages": [
+    "https://0.12yue.de5.net/",
+    "https://0.cdz.qzz.io/"
+  ],
+  "synced_at_utc": "2026-12-07T09:56:57+00:00",
+  "files": {
+    "api_list.json": {
+      "ok": true,
+      "source": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/api_list.json",
+      "bytes": 5942
+    },
+    "apilinks.txt": {
+      "ok": true,
+      "source": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/apilinks.txt",
+      "bytes": 868
+    },
+    "cjlist.txt": {
+      "ok": true,
+      "source": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/cjlist.txt",
+      "bytes": 11669
+    },
+    "livelist.txt": {
+      "ok": true,
+      "source": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/livelist.txt",
+      "bytes": 12121
+    },
+    "pylist.txt": {
+      "ok": true,
+      "source": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/pylist.txt",
+      "bytes": 13052
+    }
+  },
+  "notice": "仅镜像公开索引文本并生成目录 JSON；不执行、不下载远程 JS/PY/JAR/spider，不验证资源版权或播放可用性。"
+}

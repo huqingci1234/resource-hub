@@ -1,10 +1,10 @@
 {
   "name": "尤湖沿点播接口",
   "version": 1,
-  "generated_at_utc": "2026-12-06T13:03:18.783Z",
+  "generated_at_utc": "2026-12-07T09:56:58+00:00",
   "source": {
     "repository": "https://github.com/lubin776/tvbox-api-backup",
-    "note": "来源为上游公开索引清单；收录不代表接口已逐条连通、可播放或获得授权。"
+    "note": "索引来源于上游公开清单；收录不代表接口已逐条连通、可播放或获得授权。"
   },
   "API_LIST": [
     [
@@ -140,7 +140,11 @@
     ],
     [
       "潇洒",
-      "https://9877.kstore.space/sun.json"
+      "https://9877.kstore.space/sun.json",
+      "https://9877.kstore.space/single.json",
+      "https://9877.kstore.space/AnotherD/api.json",
+      "https://9877.kstore.space/one.json",
+      "https://9877.kstore.space/ONE/one.json"
     ],
     [
       "潇洒5线",
@@ -301,6 +305,14 @@
     [
       "凯弟1线",
       "https://jihulab.com/jyqhkd1/kai/-/raw/main/机缘巧盒凯弟.json"
+    ],
+    [
+      "更新专用接口",
+      "https://0.12yue.de5.net/tvbox/更新专用接口.json"
+    ],
+    [
+      "菠菜pro",
+      "https://0.12yue.de5.net/5/x4pro.json"
     ]
   ],
   "API_MIRRORS": {
