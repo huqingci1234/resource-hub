@@ -5,7 +5,7 @@
     "https://0.12yue.de5.net/",
     "https://0.cdz.qzz.io/"
   ],
-  "synced_at_utc": "2026-12-08T11:55:30+00:00",
+  "synced_at_utc": "2026-12-09T12:56:52+00:00",
   "files": {
     "api_list.json": {
       "ok": true,
@@ -30,7 +30,7 @@
     "pylist.txt": {
       "ok": true,
       "source": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/pylist.txt",
-      "bytes": 13236
+      "bytes": 13414
     }
   },
   "notice": "仅镜像公开索引文本并生成目录 JSON；不执行、不下载远程 JS/PY/JAR/spider，不验证资源版权或播放可用性。"
