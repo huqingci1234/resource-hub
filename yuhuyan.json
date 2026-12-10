@@ -6,14 +6,14 @@
   "sites": [
     {
       "key": "豆瓣",
-      "name": "尤湖沿科技571111598",
+      "name": "尤湖沿科技QQ群571111598",
       "type": 3,
       "api": "csp_Douban",
       "searchable": 0
     },
     {
       "key": "CZ",
-      "name": "尤湖沿科技571111598",
+      "name": "🏭┆厂长┆影视",
       "type": 3,
       "api": "csp_Czsapp",
       "searchable": 1,
@@ -24,7 +24,7 @@
     },
     {
       "key": "AppV7Fz",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜①线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -35,7 +35,7 @@
     },
     {
       "key": "AppV7Xy",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜②线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -46,7 +46,7 @@
     },
     {
       "key": "AppV7Zjdr",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜③线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -57,7 +57,7 @@
     },
     {
       "key": "AppV7Xyz",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜④线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -68,7 +68,7 @@
     },
     {
       "key": "AppV7Xnm",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜⑤线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -79,7 +79,7 @@
     },
     {
       "key": "AppV7Mtq",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜⑥线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -90,7 +90,7 @@
     },
     {
       "key": "AppV7Llq",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜⑦线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -101,7 +101,7 @@
     },
     {
       "key": "AppV7Xsz",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜⑧线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -112,7 +112,7 @@
     },
     {
       "key": "AppV7Xhr",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜⑨线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -123,7 +123,7 @@
     },
     {
       "key": "AppV7Dsx",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜⑩线 ┃ 秒播",
       "type": 3,
       "api": "csp_AppV7Amns",
       "searchable": 1,
@@ -134,7 +134,7 @@
     },
     {
       "key": "Guazi",
-      "name": "尤湖沿科技571111598",
+      "name": "嗷呜瓜子 ┃ 秒播",
       "type": 3,
       "api": "csp_GuaziAmns",
       "searchable": 1,
@@ -145,7 +145,7 @@
     },
     {
       "key": "瓜子影视",
-      "name": "尤湖沿科技571111598",
+      "name": "瓜子 | 影视",
       "type": 3,
       "api": "csp_Gz360",
       "searchable": 1,
@@ -154,7 +154,7 @@
     },
     {
       "key": "茉莉",
-      "name": "尤湖沿科技571111598",
+      "name": "茉莉 | 2K",
       "type": 3,
       "api": "csp_HDmoli",
       "searchable": 1,
@@ -171,7 +171,7 @@
     },
     {
       "key": "TVB云播app",
-      "name": "尤湖沿科技571111598",
+      "name": "TVB | 免扫2K",
       "type": 3,
       "api": "csp_AppTVB",
       "searchable": 1,
@@ -181,7 +181,7 @@
     },
     {
       "key": "河豚2K",
-      "name": "尤湖沿科技571111598",
+      "name": "河豚 | 免扫2K",
       "type": 3,
       "api": "csp_AppHT",
       "searchable": 1,
@@ -191,7 +191,7 @@
     },
     {
       "key": "枫叶2K",
-      "name": "尤湖沿科技571111598",
+      "name": "枫叶 | 免扫2K",
       "type": 3,
       "api": "csp_AppFENGYE",
       "searchable": 1,
@@ -201,7 +201,7 @@
     },
     {
       "key": "山楂2K",
-      "name": "尤湖沿科技571111598",
+      "name": "山楂 | 免扫2K",
       "type": 3,
       "api": "csp_AppSHANZ",
       "searchable": 1,
@@ -211,7 +211,7 @@
     },
     {
       "key": "热播影视",
-      "name": "尤湖沿科技571111598",
+      "name": "热播 | 免扫4K",
       "type": 3,
       "api": "csp_AppRJ",
       "searchable": 1,
@@ -224,7 +224,7 @@
     },
     {
       "key": "剧下饭",
-      "name": "尤湖沿科技571111598",
+      "name": "剧下饭 | 免扫4K",
       "type": 3,
       "api": "csp_JuXiaFan",
       "searchable": 1,
@@ -234,7 +234,7 @@
     },
     {
       "key": "MINO",
-      "name": "尤湖沿科技571111598",
+      "name": "MINO | 免扫4K",
       "type": 3,
       "api": "csp_AppMN",
       "searchable": 1,
@@ -244,7 +244,7 @@
     },
     {
       "key": "快映fox",
-      "name": "尤湖沿科技571111598",
+      "name": "快映 | 免扫4K",
       "type": 3,
       "api": "csp_AppFox",
       "searchable": 1,
@@ -255,7 +255,7 @@
     },
     {
       "key": "一起影视",
-      "name": "尤湖沿科技571111598",
+      "name": "一起 | 免扫4K",
       "type": 3,
       "api": "csp_AppYQK",
       "searchable": 1,
@@ -265,7 +265,7 @@
     },
     {
       "key": "咕噜",
-      "name": "尤湖沿科技571111598",
+      "name": "咕噜 | 免扫4K",
       "type": 3,
       "api": "csp_Gulu",
       "searchable": 1,
@@ -275,7 +275,7 @@
     },
     {
       "key": "布布",
-      "name": "尤湖沿科技571111598",
+      "name": "布布 | 免扫4K",
       "type": 3,
       "api": "csp_YunDuo",
       "searchable": 1,
@@ -293,7 +293,7 @@
     },
     {
       "key": "大马猴影视",
-      "name": "尤湖沿科技571111598",
+      "name": "大马猴 | 免扫4K",
       "type": 3,
       "api": "csp_App3Q",
       "ext": {
@@ -312,7 +312,7 @@
     },
     {
       "key": "韩圈",
-      "name": "尤湖沿科技571111598",
+      "name": "韩圈 | 免扫4K",
       "type": 3,
       "api": "csp_Hxq",
       "searchable": 1,
@@ -321,7 +321,7 @@
     },
     {
       "key": "剧圈99",
-      "name": "尤湖沿科技571111598",
+      "name": "剧圈 • 2K",
       "type": 3,
       "api": "csp_App99",
       "ext": {
@@ -338,7 +338,7 @@
     },
     {
       "key": "半日99",
-      "name": "尤湖沿科技571111598",
+      "name": "半日 | 免扫4K",
       "type": 3,
       "api": "csp_App99",
       "ext": {
@@ -355,7 +355,7 @@
     },
     {
       "key": "天堂",
-      "name": "尤湖沿科技571111598",
+      "name": "天堂 | 免扫4K",
       "type": 3,
       "api": "csp_AppDrama",
       "searchable": 1,
@@ -376,7 +376,7 @@
     },
     {
       "key": "苹果",
-      "name": "尤湖沿科技571111598",
+      "name": "苹果 | 免扫4K",
       "type": 3,
       "api": "csp_AppDrama",
       "searchable": 1,
@@ -397,7 +397,7 @@
     },
     {
       "key": "橘汁",
-      "name": "尤湖沿科技571111598",
+      "name": "橘汁 | 免扫4K",
       "type": 3,
       "api": "csp_AppJZ",
       "searchable": 1,
@@ -407,7 +407,7 @@
     },
     {
       "key": "华谊",
-      "name": "尤湖沿科技571111598",
+      "name": "华谊 | 免扫4K",
       "type": 3,
       "api": "csp_AppDrama",
       "searchable": 1,
@@ -428,7 +428,7 @@
     },
     {
       "key": "王子",
-      "name": "尤湖沿科技571111598",
+      "name": "王子 | 免扫4K",
       "type": 3,
       "api": "csp_AppGet",
       "searchable": 1,
@@ -442,7 +442,7 @@
     },
     {
       "key": "Easy-EmbyJS",
-      "name": "尤湖沿科技571111598",
+      "name": "Easy | Emby免扫4K",
       "type": 3,
       "api": "https://easy888.dpdns.org/js/Emby-Easy.js",
       "searchable": 1,
@@ -452,7 +452,7 @@
     },
     {
       "key": "腾讯视频",
-      "name": "尤湖沿科技571111598",
+      "name": "📺️腾讯 | 官方",
       "type": 3,
       "api": "https://easy888.dpdns.org/js/drpy2.min.js",
       "ext": "https://easy888.dpdns.org/lib/%E8%85%BE%E8%AE%AF.js",
@@ -462,7 +462,7 @@
     },
     {
       "key": "爱奇艺视频",
-      "name": "尤湖沿科技571111598",
+      "name": "📺️爱奇艺 | 官方",
       "type": 3,
       "api": "https://easy888.dpdns.org/js/drpy2.min.js",
       "ext": "https://easy888.dpdns.org/lib/%E7%88%B1%E5%A5%87%E8%89%BA.js",
@@ -472,7 +472,7 @@
     },
     {
       "key": "优酷视频",
-      "name": "尤湖沿科技571111598",
+      "name": "📺️优酷 | 官方",
       "type": 3,
       "api": "https://easy888.dpdns.org/js/drpy2.min.js",
       "ext": "https://easy888.dpdns.org/lib/%E4%BC%98%E9%85%B7.js",
@@ -482,7 +482,7 @@
     },
     {
       "key": "芒果视频",
-      "name": "尤湖沿科技571111598",
+      "name": "📺️芒果 | 官方",
       "type": 3,
       "api": "https://easy888.dpdns.org/js/drpy2.min.js",
       "ext": "https://easy888.dpdns.org/lib/%E8%8A%92%E6%9E%9C.js",
@@ -492,7 +492,7 @@
     },
     {
       "key": "哔哩哔哩",
-      "name": "尤湖沿科技571111598",
+      "name": "📺️B站 | 官方",
       "type": 3,
       "api": "https://easy888.dpdns.org/js/drpy2.min.js",
       "ext": "https://easy888.dpdns.org/lib/B%E7%AB%99.js",
@@ -502,7 +502,7 @@
     },
     {
       "key": "八戒影视",
-      "name": "尤湖沿科技571111598",
+      "name": "八戒 | 影视",
       "type": 3,
       "api": "csp_AppBJ",
       "searchable": 1,
@@ -511,7 +511,7 @@
     },
     {
       "key": "新影视",
-      "name": "尤湖沿科技571111598",
+      "name": "New | 影视",
       "type": 3,
       "api": "https://easy888.dpdns.org/py/%E6%96%B0%E5%BD%B1%E8%A7%86.py",
       "searchable": 1,
@@ -521,7 +521,7 @@
     },
     {
       "key": "VIP兔",
-      "name": "尤湖沿科技571111598",
+      "name": "VIP兔 | 影视",
       "type": 3,
       "api": "https://easy888.dpdns.org/py/VIP%E5%85%94.py",
       "searchable": 1,
@@ -531,7 +531,7 @@
     },
     {
       "key": "可可影视",
-      "name": "尤湖沿科技571111598",
+      "name": "可可 | 影视",
       "type": 3,
       "api": "https://easy888.dpdns.org/py/%E5%8F%AF%E5%8F%AF%E5%BD%B1%E8%A7%86.py",
       "searchable": 1,
@@ -541,7 +541,7 @@
     },
     {
       "key": "FreeOK",
-      "name": "尤湖沿科技571111598",
+      "name": "FreeOK | 影视",
       "type": 3,
       "api": "https://easy888.dpdns.org/py/FreeOK.py",
       "searchable": 1,
@@ -551,7 +551,7 @@
     },
     {
       "key": "三六零",
-      "name": "尤湖沿科技571111598",
+      "name": "三六零 | 视频",
       "type": 3,
       "api": "csp_SP360",
       "searchable": 1,
@@ -560,7 +560,7 @@
     },
     {
       "key": "七猫短剧",
-      "name": "尤湖沿科技571111598",
+      "name": "七猫 | 短剧",
       "type": 3,
       "api": "csp_ShortQimao",
       "genre": "shortdrama",
@@ -570,7 +570,7 @@
     },
     {
       "key": "河马短剧",
-      "name": "尤湖沿科技571111598",
+      "name": "河马 | 短剧",
       "type": 3,
       "api": "csp_ShortHema",
       "genre": "shortdrama",
@@ -580,7 +580,7 @@
     },
     {
       "key": "围观短剧",
-      "name": "尤湖沿科技571111598",
+      "name": "围观 | 短剧",
       "type": 3,
       "api": "csp_ShortWeiguan",
       "genre": "shortdrama",
@@ -590,7 +590,7 @@
     },
     {
       "key": "好看短剧",
-      "name": "尤湖沿科技571111598",
+      "name": "好看 | 短剧",
       "type": 3,
       "api": "csp_ShortHaokan",
       "genre": "shortdrama",
@@ -600,7 +600,7 @@
     },
     {
       "key": "星芽短剧",
-      "name": "尤湖沿科技571111598",
+      "name": "星芽 | 短剧",
       "type": 3,
       "api": "csp_ShortXingya",
       "genre": "shortdrama",
@@ -610,7 +610,7 @@
     },
     {
       "key": "懂片",
-      "name": "尤湖沿科技571111598",
+      "name": "懂片 | 影视",
       "type": 3,
       "api": "csp_DongPian",
       "searchable": 1,
@@ -619,7 +619,7 @@
     },
     {
       "key": "星辰影视",
-      "name": "尤湖沿科技571111598",
+      "name": "星辰 | 影视",
       "type": 3,
       "api": "csp_XingChen",
       "searchable": 1,
@@ -628,7 +628,7 @@
     },
     {
       "key": "飞娱影视",
-      "name": "尤湖沿科技571111598",
+      "name": "飞娱 | 影视",
       "type": 3,
       "api": "csp_Feiyu",
       "searchable": 1,
@@ -637,7 +637,7 @@
     },
     {
       "key": "旺旺影视",
-      "name": "尤湖沿科技571111598",
+      "name": "旺旺 | 影视",
       "type": 3,
       "api": "csp_Wwys",
       "ext": "https://vip.wwgz.cn:5200",
@@ -647,7 +647,7 @@
     },
     {
       "key": "独播影视",
-      "name": "尤湖沿科技571111598",
+      "name": "独播 | 影视",
       "type": 3,
       "api": "csp_Duboku",
       "searchable": 1,
@@ -656,7 +656,7 @@
     },
     {
       "key": "金牌影视",
-      "name": "尤湖沿科技571111598",
+      "name": "金牌 | 影视",
       "type": 3,
       "api": "csp_Jpys",
       "ext": "https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.sizhengxt.com,https://m.jiabaide.cn",
@@ -666,7 +666,7 @@
     },
     {
       "key": "爱看机器人",
-      "name": "尤湖沿科技571111598",
+      "name": "爱看 | 影视",
       "type": 3,
       "api": "csp_Ikanbot",
       "searchable": 1,
@@ -676,7 +676,7 @@
     },
     {
       "key": "1905",
-      "name": "尤湖沿科技571111598",
+      "name": "1905 | 影视",
       "type": 3,
       "api": "csp_Web1905",
       "searchable": 1,
@@ -685,7 +685,7 @@
     },
     {
       "key": "咕咕动漫",
-      "name": "尤湖沿科技571111598",
+      "name": "咕咕 | 动漫",
       "type": 3,
       "searchable": 1,
       "api": "csp_AppGet",
@@ -699,7 +699,7 @@
     },
     {
       "key": "赏月",
-      "name": "尤湖沿科技571111598",
+      "name": "赏月 | 动漫",
       "type": 3,
       "api": "csp_AnimeTsukimi",
       "searchable": 1,
@@ -708,7 +708,7 @@
     },
     {
       "key": "稀饭",
-      "name": "尤湖沿科技571111598",
+      "name": "稀饭 | 动漫",
       "type": 3,
       "api": "csp_AnimeXifan",
       "searchable": 1,
@@ -717,7 +717,7 @@
     },
     {
       "key": "巴士动漫",
-      "name": "尤湖沿科技571111598",
+      "name": "巴士 | 动漫",
       "type": 3,
       "api": "csp_AnimeBashi",
       "searchable": 1,
@@ -726,7 +726,7 @@
     },
     {
       "key": "吉里动漫",
-      "name": "尤湖沿科技571111598",
+      "name": "吉里 | 动漫",
       "type": 3,
       "api": "csp_AnimeGiri",
       "searchable": 1,
@@ -735,7 +735,7 @@
     },
     {
       "key": "花子动漫",
-      "name": "尤湖沿科技571111598",
+      "name": "花子 | 动漫",
       "type": 3,
       "api": "csp_AnimeHuazi",
       "searchable": 1,
@@ -744,7 +744,7 @@
     },
     {
       "key": "New6v",
-      "name": "尤湖沿科技571111598",
+      "name": "New6V | 磁力",
       "type": 3,
       "api": "csp_New6v",
       "searchable": 1,
@@ -755,7 +755,7 @@
     },
     {
       "key": "央视PY",
-      "name": "尤湖沿科技571111598",
+      "name": "央视 | 栏目",
       "type": 3,
       "api": "https://easy888.dpdns.org/py/%E5%A4%AE%E8%A7%86.py",
       "searchable": 1,
@@ -765,7 +765,7 @@
     },
     {
       "key": "农民影视",
-      "name": "尤湖沿科技571111598",
+      "name": "农民 • 在线",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -776,7 +776,7 @@
     },
     {
       "key": "枫叶影院PY",
-      "name": "尤湖沿科技571111598",
+      "name": "枫叶影院",
       "api": "https://gitee.com/kevin0973/lc/raw/master/lib/%E6%9E%AB%E5%8F%B6%E5%BD%B1%E9%99%A2.py",
       "filterable": 1,
       "quickSearch": 1,
@@ -786,7 +786,7 @@
     },
     {
       "key": "山楂影视",
-      "name": "尤湖沿科技571111598",
+      "name": "💥｜山楂 | 影视",
       "type": 3,
       "api": "https://chigua.eu.org/py/%E5%B1%B1%E6%A5%82%E5%BD%B1%E8%A7%86.py",
       "searchable": 1,
@@ -796,7 +796,7 @@
     },
     {
       "key": "Anime1",
-      "name": "尤湖沿科技571111598",
+      "name": "A1｜ 动漫",
       "type": 3,
       "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maccms2023/tvbox/refs/heads/main/lib/ec67b9045d393737f073d2c9365533f0.js",
       "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/maccms2023/tvbox/refs/heads/main/lib/Anime1.js",
@@ -806,7 +806,7 @@
     },
     {
       "key": "视觉",
-      "name": "尤湖沿科技571111598",
+      "name": "👓视觉┃BPQ",
       "type": 3,
       "api": "csp_XBPQ",
       "ext": {
@@ -843,7 +843,7 @@
     },
     {
       "key": "黑狐",
-      "name": "尤湖沿科技571111598",
+      "name": "🦊┃黑狐┃影视",
       "type": 3,
       "searchable": 1,
       "quickSearch": 1,
@@ -884,7 +884,7 @@
     },
     {
       "key": "花姐影院",
-      "name": "尤湖沿科技571111598",
+      "name": "花姐┃影视",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -907,7 +907,7 @@
     },
     {
       "key": "桃子影视",
-      "name": "尤湖沿科技571111598",
+      "name": "桃子影视",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -920,7 +920,7 @@
     },
     {
       "key": "gulu",
-      "name": "尤湖沿科技571111598",
+      "name": "🐧咕噜丨蓝光秒播",
       "type": 3,
       "api": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/main/py/%E5%92%95%E5%99%9C%E5%92%95%E5%99%9C.py",
       "searchable": 1,
@@ -930,7 +930,7 @@
     },
     {
       "key": "csp_XBPQ_haoxi",
-      "name": "尤湖沿科技571111598",
+      "name": "🍎┃好戏┃2K",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -941,7 +941,7 @@
     },
     {
       "key": "狐狸君",
-      "name": "尤湖沿科技571111598",
+      "name": "狐君4K",
       "type": 3,
       "api": "csp_XBPQ",
       "changeable": 1,
@@ -972,7 +972,7 @@
     },
     {
       "key": "韩小圈",
-      "name": "尤湖沿科技571111598",
+      "name": "韩小圈",
       "type": 3,
       "api": "https://gitee.com/kevin0973/lc/raw/master/lib/%E9%9F%A9%E5%B0%8F%E5%9C%88.py",
       "searchable": 1,
@@ -982,7 +982,7 @@
     },
     {
       "key": "csp_影業",
-      "name": "尤湖沿科技571111598",
+      "name": "酒吧┃影视",
       "type": 3,
       "api": "csp_XBPQ",
       "ext": {
@@ -1003,7 +1003,7 @@
     },
     {
       "key": "csp_slgq",
-      "name": "尤湖沿科技571111598",
+      "name": "👑石榴蓝光👑",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1014,7 +1014,7 @@
     },
     {
       "key": "qiyue",
-      "name": "尤湖沿科技571111598",
+      "name": "👑七月蓝光👑",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1025,7 +1025,7 @@
     },
     {
       "key": "csp_菲克",
-      "name": "尤湖沿科技571111598",
+      "name": "👑菲克蓝光👑",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1036,7 +1036,7 @@
     },
     {
       "key": "乐哥特供-4K动漫",
-      "name": "尤湖沿科技571111598",
+      "name": "4K┃动漫",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1072,7 +1072,7 @@
     },
     {
       "key": "七新",
-      "name": "尤湖沿科技571111598",
+      "name": "👼┃七新┃2K",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1158,7 +1158,7 @@
     },
     {
       "key": "xbpq_喵次元",
-      "name": "尤湖沿科技571111598",
+      "name": "喵喵┃动漫",
       "type": 3,
       "api": "csp_XBPQ",
       "filterable": 1,
@@ -1174,7 +1174,7 @@
     },
     {
       "key": "csp_xBPQ_疯狗",
-      "name": "尤湖沿科技571111598",
+      "name": "🐕┃疯狗┃2K",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1185,7 +1185,7 @@
     },
     {
       "key": "csp_歪片",
-      "name": "尤湖沿科技571111598",
+      "name": "🌋┃歪片┃2K",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1196,7 +1196,7 @@
     },
     {
       "key": "csp_子子",
-      "name": "尤湖沿科技571111598",
+      "name": "🗽┃子子┃2K",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1207,7 +1207,7 @@
     },
     {
       "key": "csp_盒子",
-      "name": "尤湖沿科技571111598",
+      "name": "🍁┃电盒┃2K",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1218,7 +1218,7 @@
     },
     {
       "key": "往往",
-      "name": "尤湖沿科技571111598",
+      "name": "🐶┃汪汪┃2K",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1229,7 +1229,7 @@
     },
     {
       "key": "🔱｜专线⑭ 🏅",
-      "name": "尤湖沿科技571111598",
+      "name": "🔱｜专线⑭ 🏅",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1240,7 +1240,7 @@
     },
     {
       "key": "csp_日后",
-      "name": "尤湖沿科技571111598",
+      "name": "🌜┃348┃2K",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1251,20 +1251,20 @@
     },
     {
       "key": "本地",
-      "name": "尤湖沿科技571111598",
+      "name": "本地视频 | 10.8",
       "type": 3,
       "api": "csp_LocalFile"
     },
     {
       "key": "预告",
-      "name": "尤湖沿科技571111598",
+      "name": "新片 | 预告",
       "type": 3,
       "api": "csp_YGP",
       "searchable": 0
     },
     {
       "key": "玩偶",
-      "name": "尤湖沿科技571111598",
+      "name": "玩偶 | 4K",
       "type": 3,
       "api": "csp_Wogg",
       "searchable": 1,
@@ -1281,7 +1281,7 @@
     },
     {
       "key": "快映",
-      "name": "尤湖沿科技571111598",
+      "name": "快映 | 4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -1298,7 +1298,7 @@
     },
     {
       "key": "木偶",
-      "name": "尤湖沿科技571111598",
+      "name": "木偶 | 4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -1315,7 +1315,7 @@
     },
     {
       "key": "闪电",
-      "name": "尤湖沿科技571111598",
+      "name": "闪电 | 4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -1331,7 +1331,7 @@
     },
     {
       "key": "蜡笔",
-      "name": "尤湖沿科技571111598",
+      "name": "蜡笔 | 4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -1350,7 +1350,7 @@
     },
     {
       "key": "多多",
-      "name": "尤湖沿科技571111598",
+      "name": "多多 | 4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -1367,7 +1367,7 @@
     },
     {
       "key": "八零",
-      "name": "尤湖沿科技571111598",
+      "name": "八零 | 4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -1385,7 +1385,7 @@
     },
     {
       "key": "虎斑",
-      "name": "尤湖沿科技571111598",
+      "name": "虎斑 | 4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -1402,7 +1402,7 @@
     },
     {
       "key": "花卷",
-      "name": "尤湖沿科技571111598",
+      "name": "花卷 | 4K",
       "type": 3,
       "api": "csp_PanWebShareHJ",
       "searchable": 1,
@@ -1418,7 +1418,7 @@
     },
     {
       "key": "种子",
-      "name": "尤湖沿科技571111598",
+      "name": "种子 | 4K",
       "type": 3,
       "api": "csp_SeedHub",
       "searchable": 1,
@@ -1435,7 +1435,7 @@
     },
     {
       "key": "指南",
-      "name": "尤湖沿科技571111598",
+      "name": "指南 | 4K",
       "type": 3,
       "api": "csp_4KZhinan",
       "searchable": 1,
@@ -1451,7 +1451,7 @@
     },
     {
       "key": "小丑",
-      "name": "尤湖沿科技571111598",
+      "name": "小丑 | 4K",
       "type": 3,
       "api": "csp_4KZhinan",
       "searchable": 1,
@@ -1467,7 +1467,7 @@
     },
     {
       "key": "搬运",
-      "name": "尤湖沿科技571111598",
+      "name": "搬运 | 4K",
       "type": 3,
       "api": "csp_BanYunDao",
       "searchable": 1,
@@ -1478,7 +1478,7 @@
     },
     {
       "key": "zhizhen",
-      "name": "尤湖沿科技571111598",
+      "name": "📂至臻 ┃ 4K极速",
       "type": 3,
       "api": "csp_PantaAmns",
       "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/aowu.png",
@@ -1494,7 +1494,7 @@
     },
     {
       "key": "aipan",
-      "name": "尤湖沿科技571111598",
+      "name": "爱盼 ┃ 4K大片",
       "type": 3,
       "api": "csp_AiPan",
       "searchable": 1,
@@ -1504,7 +1504,7 @@
     },
     {
       "key": "yidong",
-      "name": "尤湖沿科技571111598",
+      "name": "移动 ┃ 4K极速",
       "type": 3,
       "api": "csp_Yidong4K",
       "searchable": 1,
@@ -1514,7 +1514,7 @@
     },
     {
       "key": "即刻",
-      "name": "尤湖沿科技571111598",
+      "name": "即刻 | 4K",
       "type": 3,
       "api": "csp_Jike",
       "searchable": 1,
@@ -1525,7 +1525,7 @@
     },
     {
       "key": "双星",
-      "name": "尤湖沿科技571111598",
+      "name": "双星 | 4K",
       "type": 3,
       "api": "csp_ShuangXing",
       "searchable": 1,
@@ -1536,7 +1536,7 @@
     },
     {
       "key": "美剧迷",
-      "name": "尤湖沿科技571111598",
+      "name": "美剧迷 | 磁力",
       "type": 3,
       "api": "csp_MeijuMi",
       "searchable": 1,
@@ -1546,7 +1546,7 @@
     },
     {
       "key": "迅雷吧",
-      "name": "尤湖沿科技571111598",
+      "name": "迅雷吧 | 磁力",
       "type": 3,
       "api": "csp_Xunlei8",
       "searchable": 1,
@@ -1557,7 +1557,7 @@
     },
     {
       "key": "电影港",
-      "name": "尤湖沿科技571111598",
+      "name": "电影港 | 磁力",
       "type": 3,
       "api": "csp_DianYingG",
       "searchable": 1,
@@ -1567,7 +1567,7 @@
     },
     {
       "key": "易搜",
-      "name": "尤湖沿科技571111598",
+      "name": "😹易搜┃搜索",
       "type": 3,
       "api": "csp_PanSou",
       "searchable": 1,
@@ -1577,7 +1577,7 @@
     },
     {
       "key": "Zhaozy",
-      "name": "尤湖沿科技571111598",
+      "name": "🔍找资源🦊",
       "type": 3,
       "api": "csp_PanSou",
       "searchable": 1,
@@ -1587,7 +1587,7 @@
     },
     {
       "key": "人人",
-      "name": "尤湖沿科技571111598",
+      "name": "人人 • 4K",
       "type": 3,
       "api": "csp_RenRen",
       "searchable": 1,
@@ -1597,7 +1597,7 @@
     },
     {
       "key": "夸克网盘",
-      "name": "尤湖沿科技571111598",
+      "name": "夸克 | 网盘",
       "type": 3,
       "api": "csp_PanQuark",
       "searchable": 0,
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "UC网盘",
-      "name": "尤湖沿科技571111598",
+      "name": "UC | 网盘",
       "type": 3,
       "api": "csp_PanUC",
       "searchable": 0,
@@ -1623,7 +1623,7 @@
     },
     {
       "key": "百度网盘",
-      "name": "尤湖沿科技571111598",
+      "name": "百度 | 云盘",
       "type": 3,
       "api": "csp_PanBaidu",
       "searchable": 0,
@@ -1636,7 +1636,7 @@
     },
     {
       "key": "迅雷云盘",
-      "name": "尤湖沿科技571111598",
+      "name": "迅雷 | 云盘",
       "type": 3,
       "api": "csp_PanXunlei",
       "searchable": 0,
@@ -1649,7 +1649,7 @@
     },
     {
       "key": "阿里云盘",
-      "name": "尤湖沿科技571111598",
+      "name": "阿里 | 云盘",
       "type": 3,
       "api": "csp_PanAli",
       "searchable": 0,
@@ -1662,7 +1662,7 @@
     },
     {
       "key": "光鸭网盘",
-      "name": "尤湖沿科技571111598",
+      "name": "光鸭 | 云盘",
       "type": 3,
       "api": "csp_PanGuangya",
       "searchable": 0,
@@ -1675,7 +1675,7 @@
     },
     {
       "key": "天翼云盘",
-      "name": "尤湖沿科技571111598",
+      "name": "天翼 | 云盘",
       "type": 3,
       "api": "csp_PanTianyi",
       "searchable": 0,
@@ -1688,7 +1688,7 @@
     },
     {
       "key": "123云盘",
-      "name": "尤湖沿科技571111598",
+      "name": "123 | 云盘",
       "type": 3,
       "api": "csp_Pan123",
       "searchable": 0,
@@ -1701,7 +1701,7 @@
     },
     {
       "key": "bfzy_暴风",
-      "name": "尤湖沿科技571111598",
+      "name": "🌪️┃暴风┃采集",
       "type": 1,
       "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -1710,7 +1710,7 @@
     },
     {
       "key": "hongniu_红牛",
-      "name": "尤湖沿科技571111598",
+      "name": "🐂┃红牛┃采集",
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
       "searchable": 1,
@@ -1719,7 +1719,7 @@
     },
     {
       "key": "lziapi_量子",
-      "name": "尤湖沿科技571111598",
+      "name": "🥑┃量子┃采集",
       "type": 1,
       "api": "https://cj.lziapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -1728,7 +1728,7 @@
     },
     {
       "key": "ffzy_非凡",
-      "name": "尤湖沿科技571111598",
+      "name": "🥗┃非凡┃采集",
       "type": 1,
       "api": "http://cj.ffzyapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -1737,7 +1737,7 @@
     },
     {
       "key": "huya_虎牙采集",
-      "name": "尤湖沿科技571111598",
+      "name": "🐯虎牙┃采集",
       "type": 1,
       "api": "https://www.huyaapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -1746,7 +1746,7 @@
     },
     {
       "key": "wujin_无尽",
-      "name": "尤湖沿科技571111598",
+      "name": "♾️┃无尽┃采集",
       "type": 1,
       "api": "https://api.wujinapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -1755,7 +1755,7 @@
     },
     {
       "key": "vod_光速",
-      "name": "尤湖沿科技571111598",
+      "name": "雷蒙影视 | 🚀光速",
       "type": 1,
       "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/?ac=list",
       "searchable": 1,
@@ -1782,7 +1782,7 @@
     },
     {
       "key": "ruyi",
-      "name": "尤湖沿科技571111598",
+      "name": "如意资源",
       "type": 1,
       "api": "https://cj.rycjapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -1804,7 +1804,7 @@
     },
     {
       "key": "vod_魔都",
-      "name": "尤湖沿科技571111598",
+      "name": "雷蒙影视 | ️🚀魔都",
       "type": 1,
       "api": "https://www.moduzy.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -1814,7 +1814,7 @@
     },
     {
       "key": "速博资源",
-      "name": "尤湖沿科技571111598",
+      "name": "速博资源",
       "type": 1,
       "api": "https://subocaiji.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -1823,7 +1823,7 @@
     },
     {
       "key": "西瓜资源",
-      "name": "尤湖沿科技571111598",
+      "name": "西瓜资源",
       "type": 1,
       "api": "https://xiguazy.tv/api.php/provide/vod/",
       "searchable": 1,
@@ -1832,7 +1832,7 @@
     },
     {
       "key": "大众影视",
-      "name": "尤湖沿科技571111598",
+      "name": "大众影视",
       "type": 1,
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -1841,7 +1841,7 @@
     },
     {
       "key": "淘片资源",
-      "name": "尤湖沿科技571111598",
+      "name": "❤淘片资源",
       "type": 1,
       "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "searchable": 1,
@@ -1850,7 +1850,7 @@
     },
     {
       "key": "csp_xml_ikun",
-      "name": "尤湖沿科技571111598",
+      "name": "❤ikun资源",
       "type": 1,
       "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
       "searchable": 1,
@@ -1894,7 +1894,7 @@
     },
     {
       "key": "zy360",
-      "name": "尤湖沿科技571111598",
+      "name": "360资源",
       "type": 1,
       "api": "https://360zy.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -1916,7 +1916,7 @@
     },
     {
       "key": "csp_xml_新浪",
-      "name": "尤湖沿科技571111598",
+      "name": "❤新浪资源",
       "type": 1,
       "api": "https://api.xinlangapi.com/xinlangapi.php/provide//vod/",
       "searchable": 1,
@@ -1955,7 +1955,7 @@
     },
     {
       "key": "U酷资源風",
-      "name": "尤湖沿科技571111598",
+      "name": "影视 • 尤酷[直连]",
       "type": 1,
       "api": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -1990,7 +1990,7 @@
     },
     {
       "key": "csp_xml_优质",
-      "name": "尤湖沿科技571111598",
+      "name": "❤优质资源",
       "type": 1,
       "api": "https://api.1080zyku.com/inc/api_mac10.php?ac=list",
       "searchable": 1,
@@ -2028,7 +2028,7 @@
     },
     {
       "key": "猫眼资源",
-      "name": "尤湖沿科技571111598",
+      "name": "猫眼资源",
       "type": 1,
       "api": "https://api.maoyanapi.top/api.php/provide/vod",
       "搜索url": "https://www.maoyanzy.com/index.php/vod/search.html?wd={wd}",
@@ -2038,7 +2038,7 @@
     },
     {
       "key": "极速资源",
-      "name": "尤湖沿科技571111598",
+      "name": "影视 • 极速[直连]",
       "type": 1,
       "api": "https://jszyapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -2083,7 +2083,7 @@
     },
     {
       "key": "金鹰采集",
-      "name": "尤湖沿科技571111598",
+      "name": "🍁金鹰采集🍁|cdn2020",
       "type": 1,
       "api": "https://jyzyapi.com/provide/vod/",
       "style": {
@@ -2095,7 +2095,7 @@
     },
     {
       "key": "建安采集",
-      "name": "尤湖沿科技571111598",
+      "name": "影视 | 建安",
       "type": 1,
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "style": {
@@ -2109,7 +2109,7 @@
     },
     {
       "key": "哔哩合集",
-      "name": "尤湖沿科技571111598",
+      "name": "哔哩 | 合集",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 1,
@@ -2127,7 +2127,7 @@
     },
     {
       "key": "小霸王本地",
-      "name": "尤湖沿科技571111598",
+      "name": "🎮小霸王 | 游戏(推荐默壳)",
       "type": 3,
       "api": "csp_AppXBW",
       "searchable": 1,
@@ -2142,7 +2142,7 @@
     },
     {
       "key": "dodotv22",
-      "name": "尤湖沿科技571111598",
+      "name": "도도티비 | 朝鲜族",
       "type": 3,
       "api": "csp_AppDODO",
       "searchable": 1,
@@ -2151,7 +2151,7 @@
     },
     {
       "key": "showtv20",
-      "name": "尤湖沿科技571111598",
+      "name": "쇼티비 | 朝鲜族",
       "type": 3,
       "api": "csp_AppSHOWTV",
       "searchable": 1,
@@ -2160,7 +2160,7 @@
     },
     {
       "key": "meetgo17",
-      "name": "尤湖沿科技571111598",
+      "name": "미트고 | 朝鲜族",
       "type": 3,
       "api": "csp_AppMEETGO",
       "searchable": 1,
@@ -2169,7 +2169,7 @@
     },
     {
       "key": "tvzzang5",
-      "name": "尤湖沿科技571111598",
+      "name": "티비짱 | 朝鲜族",
       "type": 3,
       "api": "csp_AppTVZZANG",
       "searchable": 1,
@@ -2178,7 +2178,7 @@
     },
     {
       "key": "哔哩视频",
-      "name": "尤湖沿科技571111598",
+      "name": "哔哩 | 视频",
       "type": 3,
       "api": "csp_BiliYS",
       "searchable": 1,
@@ -2195,7 +2195,7 @@
     },
     {
       "key": "88看球",
-      "name": "尤湖沿科技571111598",
+      "name": "88看球 | 体育",
       "type": 3,
       "api": "csp_Sports88",
       "searchable": 1,
@@ -2207,7 +2207,7 @@
     },
     {
       "key": "飞球体育",
-      "name": "尤湖沿科技571111598",
+      "name": "飞球 | 体育",
       "type": 3,
       "api": "csp_SportsFeiqiu",
       "searchable": 0,
@@ -2219,7 +2219,7 @@
     },
     {
       "key": "瓜子体育",
-      "name": "尤湖沿科技571111598",
+      "name": "瓜子 | 体育",
       "type": 3,
       "api": "csp_SportsGuazi",
       "searchable": 1,
@@ -2231,7 +2231,7 @@
     },
     {
       "key": "咖啡体育",
-      "name": "尤湖沿科技571111598",
+      "name": "咖啡 | 体育",
       "type": 3,
       "api": "csp_SportsKafei",
       "searchable": 1,
@@ -2243,7 +2243,7 @@
     },
     {
       "key": "球通体育",
-      "name": "尤湖沿科技571111598",
+      "name": "球通 | 体育",
       "type": 3,
       "api": "csp_SportQiutong",
       "searchable": 1,
@@ -2255,7 +2255,7 @@
     },
     {
       "key": "呦呦DJ",
-      "name": "尤湖沿科技571111598",
+      "name": "呦呦 | DJ",
       "type": 3,
       "api": "csp_Djuu",
       "searchable": 1,
@@ -2267,7 +2267,7 @@
     },
     {
       "key": "蜻蜓FM",
-      "name": "尤湖沿科技571111598",
+      "name": "蜻蜓 | FM",
       "type": 3,
       "api": "csp_QingtingFM",
       "searchable": 1,
@@ -2279,7 +2279,7 @@
     },
     {
       "key": "听友听书",
-      "name": "尤湖沿科技571111598",
+      "name": "听友 | 听书",
       "type": 3,
       "api": "csp_TingTingyou",
       "searchable": 1,
@@ -2291,7 +2291,7 @@
     },
     {
       "key": "世界听书",
-      "name": "尤湖沿科技571111598",
+      "name": "世界 | 听书",
       "type": 3,
       "api": "csp_TingShijie",
       "searchable": 1,
@@ -2303,7 +2303,7 @@
     },
     {
       "key": "博看听书",
-      "name": "尤湖沿科技571111598",
+      "name": "博看 | 听书",
       "type": 3,
       "api": "csp_TingBokan",
       "searchable": 1,
@@ -2315,7 +2315,7 @@
     },
     {
       "key": "戏曲多多",
-      "name": "尤湖沿科技571111598",
+      "name": "戏曲多多 | 戏曲",
       "type": 3,
       "api": "csp_AppLY",
       "searchable": 1,
@@ -2327,7 +2327,7 @@
     },
     {
       "key": "童趣",
-      "name": "尤湖沿科技571111598",
+      "name": "童趣 | 知识",
       "type": 3,
       "api": "csp_TongQu",
       "searchable": 1,
@@ -2340,7 +2340,7 @@
     },
     {
       "key": "兔小贝",
-      "name": "尤湖沿科技571111598",
+      "name": "兔小贝 | 知识",
       "type": 3,
       "api": "csp_TuXiaoBei",
       "searchable": 1,
@@ -2353,7 +2353,7 @@
     },
     {
       "key": "贝乐虎",
-      "name": "尤湖沿科技571111598",
+      "name": "贝乐虎 | 知识",
       "type": 3,
       "api": "csp_BeiLeHu",
       "searchable": 1,
