@@ -1,0 +1,40 @@
+name: Marco Movie 每日同步
+
+on:
+  schedule:
+    # 上游约北京时间 04:00 更新；本仓库在北京时间 05:30 同步
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marco-movie-daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Pull and merge latest independent sources
+        run: node scripts/sync-marco.mjs
+      - name: Validate JSON
+        run: node -e "const j=JSON.parse(require('fs').readFileSync('marco-movie.json','utf8')); if(!Array.isArray(j.sites)||!j.sites.length) process.exit(1); if(j.sites.some(s=>[0,1].includes(Number(s.type)))) process.exit(2); console.log('valid:',j.sites.length,'sites')"
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marco-movie.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "chore: daily refresh Marco Movie sources"
+          git push
