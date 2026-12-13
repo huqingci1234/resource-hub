@@ -6,8 +6,6 @@ const ROOT = process.env.GITHUB_WORKSPACE || process.cwd();
 const OUT = path.join(ROOT, "tvbox-agg");
 const BASE = "https://raw.githubusercontent.com/thevip001/tvbox-agg/main/聚合接口/";
 const categories = [
-  ["点播合集.json", "all"],
-  ["点播-采集站.json", "cms"],
   ["点播-Py站.json", "py"],
   ["点播-JS站.json", "js"],
   ["点播-Jar爬虫站.json", "jar"],
@@ -107,6 +105,22 @@ for (const [file, key] of categories) {
   summary[key] = { file: "json/" + file, sites: Array.isArray(parsed.sites) ? parsed.sites.length : null };
   console.log("已同步 " + file);
 }
+
+
+const nonCmsSites = [];
+const nonCmsSeen = new Set();
+for (const key of ["py", "js", "jar"]) {
+  for (const site of (docs[key] && Array.isArray(docs[key].sites) ? docs[key].sites : [])) {
+    const identity = JSON.stringify([site.key, site.api, site.ext, site.jar]);
+    if (!nonCmsSeen.has(identity)) {
+      nonCmsSeen.add(identity);
+      nonCmsSites.push(site);
+    }
+  }
+}
+docs["non-cj"] = { ...docs.py, name: "点播非采集合集", sites: nonCmsSites };
+await writeFile(path.join(OUT, "json", "点播-非采集合集.json"), JSON.stringify(docs["non-cj"], null, 2) + "\n", "utf8");
+summary.non_cj = { file: "json/点播-非采集合集.json", sites: nonCmsSites.length };
 
 const assetTasks = [];
 const jarRefs = new Map();
