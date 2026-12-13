@@ -1538,7 +1538,7 @@
     },
     {
       "key": "华谊_4K",
-      "name": "🌌华谊｜4K免扫｜4K免扫",
+      "name": "华谊｜4K免扫",
       "type": 3,
       "api": "csp_AppDrama",
       "searchable": 1,
@@ -1559,7 +1559,7 @@
     },
     {
       "key": "狐狸君_4K",
-      "name": "狐君4K｜4K",
+      "name": "狐狸君｜4K",
       "type": 3,
       "api": "csp_XBPQ",
       "changeable": 1,
@@ -1591,7 +1591,7 @@
     },
     {
       "key": "乐哥特供-4K动漫_4K",
-      "name": "4K┃动漫｜4K",
+      "name": "4K动漫｜专用源",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -1625,6 +1625,22 @@
       },
       "changeable": 1,
       "jar": "https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/spider.jar"
+    },
+    {
+      "key": "魔方_4K",
+      "name": "幻方 | 免扫4K｜4K免扫",
+      "type": 3,
+      "api": "csp_AppGet",
+      "searchable": 1,
+      "changeable": 1,
+      "ext": {
+        "url": "https://www.douy32mf.top",
+        "dataKey": "1234567887654321",
+        "dataIv": "1234567887654321"
+      },
+      "quickSearch": 1,
+      "jar": "https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/spider.jar",
+      "filterable": 1
     }
   ]
 }
