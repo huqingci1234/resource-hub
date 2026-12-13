@@ -1,0 +1,467 @@
+{
+  "updated_at": "2026-12-13T13:00:42.684Z",
+  "note": "Jar 文件保留上游地址索引，不复制第三方二进制文件。",
+  "count": 92,
+  "items": [
+    {
+      "name": "🌕┃豆瓣┃热播",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/fty.jar"
+    },
+    {
+      "name": "🔍鬼鬼｜搜索",
+      "category": "jar",
+      "url": "https://xiuxiu-pro.meitudata.com/posters/5199d8f8bcbe3c6d6938ded33cb90596.png"
+    },
+    {
+      "name": "阿里 | 七夜[jar]",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/app.jar"
+    },
+    {
+      "name": "🅱️┃量子┃资源2",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/HCCX.jar"
+    },
+    {
+      "name": "动漫 | 爱弹幕[js]",
+      "category": "js",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar"
+    },
+    {
+      "name": "🅱️┃球队┃球星",
+      "category": "jar",
+      "url": "https://raw.liucn.cc/box/libs/jar/HCCX.jar"
+    },
+    {
+      "name": "🐧企鹅┃直播",
+      "category": "jar",
+      "url": "https://raw.liucn.cc/box/fty.jar"
+    },
+    {
+      "name": "⛈┃素白白┃影视",
+      "category": "jar",
+      "url": "https://raw.liucn.cc/box/libs/jar/XYQH.jar"
+    },
+    {
+      "name": "🅱️┃哔哩┃合集",
+      "category": "jar",
+      "url": "https://raw.liucn.cc/box/libs/jar/XBPQ.jar"
+    },
+    {
+      "name": "🌈宝盒VIP专享",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/vip.jar"
+    },
+    {
+      "name": "💥｜荐片｜P2P",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar"
+    },
+    {
+      "name": "🔥┃热播┃之家",
+      "category": "jar",
+      "url": "https://raw.liucn.cc/box/libs/jar/c.jar"
+    },
+    {
+      "name": "🧲Mp4电影",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/XYQ1.jar"
+    },
+    {
+      "name": "🐧企鹅体育",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/分享者0.zip"
+    },
+    {
+      "name": "⏮️速播┃多线",
+      "category": "jar",
+      "url": "https://tv.xn--11x555b.top/jar/woniu0223.txt"
+    },
+    {
+      "name": "🦙┃毛驴┃影视",
+      "category": "jar",
+      "url": "https://jihulab.com/ygbh1/box/-/raw/main/JAR/fan.jar"
+    },
+    {
+      "name": "✅腐剧┃影视",
+      "category": "jar",
+      "url": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/spider2.jar"
+    },
+    {
+      "name": "阿里 | 纸条[jar]",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/XYQH.jar"
+    },
+    {
+      "name": "🍚糯米┃弹幕",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/Panda.jar"
+    },
+    {
+      "name": "🎯┆独播┆影视",
+      "category": "jar",
+      "url": "https://qiniu.gongxueyun.com/upload/4919333/2026-11-29/report/905948676_2_1795953602223.jar"
+    },
+    {
+      "name": "夸克*网盘",
+      "category": "jar",
+      "url": "https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar"
+    },
+    {
+      "name": "💗｜夸社｜网盘2",
+      "category": "jar",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar"
+    },
+    {
+      "name": "❤️｜我的┃夸氪2",
+      "category": "jar",
+      "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/chitue/dongliTV/refs/heads/main/jar/dongli-spider.jar"
+    },
+    {
+      "name": "🍚┃稀饭┃动漫",
+      "category": "jar",
+      "url": "https://jihulab.com/jyqhkd1/kai/-/raw/main/PandaQ240225.jar"
+    },
+    {
+      "name": "🧲美剧迷",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/xyq.jar"
+    },
+    {
+      "name": "🐞哔哩小学",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar"
+    },
+    {
+      "name": "🌻瓜子┃影视",
+      "category": "jar",
+      "url": "https://oss-chat-bucket.oss-cn-beijing.aliyuncs.com/picture/console/chatres/7fd101e440d84afa8608480893e72180oCgWiEVQ.png"
+    },
+    {
+      "name": "🅰电影天堂2",
+      "category": "jar",
+      "url": "https://jihulab.com/yoursmile66/TVBox/-/raw/main/Yoursmile.jar"
+    },
+    {
+      "name": "布布 • APP",
+      "category": "jar",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/spider.jar"
+    },
+    {
+      "name": "天天｜弹幕",
+      "category": "jar",
+      "url": "https://cccimg.com/down.php/6bcb3de5f0d7c9b3d4f19cfe9a314ab2.jar"
+    },
+    {
+      "name": "SeedHub",
+      "category": "jar",
+      "url": "https://android.lushunming.qzz.io/jar/custom_spider.jar"
+    },
+    {
+      "name": "电影港｜磁力",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaosa.jar"
+    },
+    {
+      "name": "💕祝您观影愉快！",
+      "category": "jar",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar"
+    },
+    {
+      "name": "📚高中课堂",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/vox.jar"
+    },
+    {
+      "name": "🎡┃三六┃影视",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaobudian.jar"
+    },
+    {
+      "name": "🅱️┃哔哩┃合集2",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/XBPQ.jar"
+    },
+    {
+      "name": "💥玩偶|4K",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/aowu.jar"
+    },
+    {
+      "name": "💓指南┃4K💓‍",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/wangxiaoer.jar"
+    },
+    {
+      "name": "呜嗷短剧",
+      "category": "jar",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt"
+    },
+    {
+      "name": "🎵KTV┃音乐",
+      "category": "jar",
+      "url": "https://tv.xn--11x555b.top/jar/wex.jar"
+    },
+    {
+      "name": "🎃┃南瓜┃秒播",
+      "category": "jar",
+      "url": "https://ncstatic.clewm.net/rsrc/2025/0725/20/318ccef14687421637f5aa0ba1021e33.png"
+    },
+    {
+      "name": "📻┃相声┃合集2",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/c.jar"
+    },
+    {
+      "name": "巧技┃仅搜索",
+      "category": "jar",
+      "url": "https://gh-proxy.com/https://github.com/Supprise0901/api/blob/main/tiantian.jar"
+    },
+    {
+      "name": "🚀臻臻┃网盘4K",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaomi.jar"
+    },
+    {
+      "name": "🐅小脑斧┃橘子",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/spider.jar"
+    },
+    {
+      "name": "💝分享农民",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/xbpq (3).jar"
+    },
+    {
+      "name": "🍬应用商店",
+      "category": "jar",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/FM.jar"
+    },
+    {
+      "name": "快映 • APP2",
+      "category": "jar",
+      "url": "https://qist.wyfc.qzz.io/jar/spider.jar"
+    },
+    {
+      "name": "✨全能短剧✨乐哥甄选✨",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/jar/xyqxbpq.jar"
+    },
+    {
+      "name": "关注公众号【乐哥影视】",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/lib/pg.jar"
+    },
+    {
+      "name": "飞快影视",
+      "category": "jar",
+      "url": "https://clun.top/jar/xs.jar"
+    },
+    {
+      "name": "雪花｜磁力",
+      "category": "jar",
+      "url": "https://gitee.com/starlinkapi/jar/raw/master/jar/starlink.jar"
+    },
+    {
+      "name": "♻️爱刷┃短视2",
+      "category": "jar",
+      "url": "https://xiuxiu-pro-new.meitudata.com/posters/dd67600ce22f3791f5147870f097396f.jpg"
+    },
+    {
+      "name": "💌┃️至臻┃影视",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/feimao.jar"
+    },
+    {
+      "name": "☁️风云┃多线2",
+      "category": "jar",
+      "url": "https://ztha.top/TVBox/ztha.jar"
+    },
+    {
+      "name": "光影┃不卡",
+      "category": "jar",
+      "url": "https://tv.菜妮丝.top/jar/fty1016.jar"
+    },
+    {
+      "name": "🛒本地包更新",
+      "category": "jar",
+      "url": "https://11516.kstore.space/jar.php?id=ou&ou=公众号欧歌app"
+    },
+    {
+      "name": "🐻小熊┃秒播",
+      "category": "jar",
+      "url": "https://szyyds.cn/tv/x.jpg"
+    },
+    {
+      "name": "🐼┃游戏┃直播",
+      "category": "jar",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0508/10/56d0b667615145949789418bff9f22a5.png"
+    },
+    {
+      "name": "🌈音乐MV┃云星",
+      "category": "jar",
+      "url": "https://ylfeng-tvbox.github.io/tgmusic/spider.jar"
+    },
+    {
+      "name": "💖分享移动",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/分享者YD.jar"
+    },
+    {
+      "name": "✈️TG频道@stymei",
+      "category": "jar",
+      "url": "https://jsnz.pages.dev/f/8788241d.jar"
+    },
+    {
+      "name": "🌸┃巴士┃动漫",
+      "category": "jar",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0416/12/9c6f4eee384d4e9184f7a751c4d10b16.png"
+    },
+    {
+      "name": "📚外语┃教育",
+      "category": "jar",
+      "url": "https://tv.xn--11x555b.top/lib/woniu.jar"
+    },
+    {
+      "name": "🌸文才┃弹幕",
+      "category": "jar",
+      "url": "https://tv.xn--11x555b.top/jar/spider.jar"
+    },
+    {
+      "name": "相声小品",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/larry-biu/tvbox-config/main/assets/bili-3b39d08338d1fd4e.jar"
+    },
+    {
+      "name": "🥇酷客丨影视",
+      "category": "py",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/baxian.jar"
+    },
+    {
+      "name": "仅限个人试用测试，禁传播贩卖，请24小时后删除",
+      "category": "jar",
+      "url": "https://tv.xn--11x555b.top/4K/jar/xhpmd.jar"
+    },
+    {
+      "name": "☀瓜子🔹影院",
+      "category": "py",
+      "url": "https://7337.kstore.vip/xw/kjtw.jar"
+    },
+    {
+      "name": "🅱️哔哩🔹合集",
+      "category": "jar",
+      "url": "https://7337.kstore.vip/xw/lib/jy.jpg"
+    },
+    {
+      "name": "👹┃戏曲┃大全",
+      "category": "jar",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0601/11/ed8614953ca843e592f6c388b476f02e.png"
+    },
+    {
+      "name": "🍉┃瓜子┃影视3",
+      "category": "jar",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0606/11/e73824ddbe2d4f28b3e3ccc699d0f064.png"
+    },
+    {
+      "name": "剧圈 • 影视",
+      "category": "jar",
+      "url": "https://cnb.cool/fish2035/xs/-/git/raw/main/spider.jar"
+    },
+    {
+      "name": "我的｜百度",
+      "category": "jar",
+      "url": "https://gitee.com/xiayede/tvbox/raw/master/spider.jar"
+    },
+    {
+      "name": "️️💦┃哔嘀┃影视",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/P4.jar"
+    },
+    {
+      "name": "💝分享蝴蝶",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar"
+    },
+    {
+      "name": "⛳低端影视",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/83.jar"
+    },
+    {
+      "name": "🌍77影视",
+      "category": "jar",
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/77.jar"
+    },
+    {
+      "name": "🐟白白┃秒播",
+      "category": "jar",
+      "url": "https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06"
+    },
+    {
+      "name": "布布 • APP2",
+      "category": "jar",
+      "url": "https://aly2.tuchuangyun.top/autoupload/g1b6f/20261213/0w4j/0X0/12130814.png"
+    },
+    {
+      "name": "3Q┃APP",
+      "category": "jar",
+      "url": "https://tv.菜妮丝.top/jar/feimao0528.jar"
+    },
+    {
+      "name": "💎┃多多┃4 K",
+      "category": "jar",
+      "url": "https://nos.netease.com/vcloud-statistic/nrtc/c7d4ffca-14e3-489f-a385-839171aecdcf.png"
+    },
+    {
+      "name": "重新获取",
+      "category": "jar",
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1117/18/45678ed1358a44f98727c98d82eca819.jpg"
+    },
+    {
+      "name": "🐲玩偶｜4K弹幕",
+      "category": "jar",
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1025/12/9db4299fcc0a485aa252ca7a36f8dba6.png"
+    },
+    {
+      "name": "🎧有声┃小说2",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/fantaiying.jar"
+    },
+    {
+      "name": "天堂┃十八",
+      "category": "jar",
+      "url": "https://raw.giteeusercontent.com/KYSY1/dyy/raw/master/BH1116.jar"
+    },
+    {
+      "name": "🌽┃韩剧┃看看",
+      "category": "jar",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0501/23/d064709f380b4075ac3a4ec302d4244d.png"
+    },
+    {
+      "name": "🅱️┃哔哩┃初中",
+      "category": "jar",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0604/20/4f195a9210254fbbb6ade0cb28fd8e17.png"
+    },
+    {
+      "name": "💎┃VIP┃影视",
+      "category": "jar",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0418/17/1d9136626610437ab0cac0dbe262d1ed.png"
+    },
+    {
+      "name": "👀鲸鱼┃多线",
+      "category": "jar",
+      "url": "https://oss4liview.moji.com/thd_file/2026/02/09/a4b4b1c9586d19c36faee3f06e6571ed.jpg"
+    },
+    {
+      "name": "🐅小脑斧|阿里设置",
+      "category": "jar",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/alibaba.jar"
+    },
+    {
+      "name": "MV | KTV[jar]",
+      "category": "jar",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"
+    }
+  ]
+}

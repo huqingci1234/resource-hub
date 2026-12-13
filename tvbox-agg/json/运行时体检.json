@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "runId": "4903111b-8a0b-401a-b78f-d020c773390d",
+  "generatedAt": "2026-12-13T08:38:14.609Z",
+  "policy": "report-only; no source is removed or downgraded by runtime audit",
+  "limits": {
+    "maxPerType": 2,
+    "budgetMs": 480000,
+    "siteTimeoutMs": 20000
+  },
+  "summary": {
+    "selected": 6,
+    "byCategory": {
+      "py": {
+        "available": 114,
+        "selected": 2
+      },
+      "js": {
+        "available": 141,
+        "selected": 2
+      },
+      "jar": {
+        "available": 1144,
+        "selected": 2
+      }
+    },
+    "byStatus": {
+      "runtime-uncertain": 6
+    }
+  },
+  "results": [
+    {
+      "category": "py",
+      "key": "wzxxcz_a3550acdbc71",
+      "name": "央库云",
+      "api": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/央库云.py",
+      "status": "runtime-uncertain",
+      "errorType": "audit-preparation-failed",
+      "reason": "Invalid IP address: undefined"
+    },
+    {
+      "category": "py",
+      "key": "大马猴",
+      "name": "💝分享马猴",
+      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/大马猴.py",
+      "status": "runtime-uncertain",
+      "errorType": "audit-preparation-failed",
+      "reason": "Invalid IP address: undefined"
+    },
+    {
+      "category": "js",
+      "key": "nangua",
+      "name": "🎃┃南瓜┃影视",
+      "api": "https://raw.liucn.cc/box/libs/js/drpy2.min.js",
+      "status": "runtime-uncertain",
+      "errorType": "audit-preparation-failed",
+      "reason": "Invalid IP address: undefined"
+    },
+    {
+      "category": "js",
+      "key": "js_czsapp",
+      "name": "🏭️┃厂长┃Js",
+      "api": "https://raw.liucn.cc/box/libs/js/drpy2.min.js",
+      "status": "runtime-uncertain",
+      "errorType": "audit-preparation-failed",
+      "reason": "Invalid IP address: undefined"
+    },
+    {
+      "category": "jar",
+      "key": "欢视",
+      "name": "👓┃欢视┃多线",
+      "api": "csp_AppTT",
+      "status": "runtime-uncertain",
+      "errorType": "audit-preparation-failed",
+      "reason": "Invalid IP address: undefined"
+    },
+    {
+      "category": "jar",
+      "key": "csp_Duopan",
+      "name": "🖍︎┃蜡笔┃云盘",
+      "api": "csp_Duopan",
+      "status": "runtime-uncertain",
+      "errorType": "audit-preparation-failed",
+      "reason": "Invalid IP address: undefined"
+    }
+  ],
+  "elapsedMs": 177
+}

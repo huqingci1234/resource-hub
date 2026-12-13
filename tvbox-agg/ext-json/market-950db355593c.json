@@ -1,0 +1,70 @@
+[
+  {
+    "name": "推荐",
+    "list": [
+      {
+        "name": "手機-64",
+        "url": "https://gh-proxy.org/https://raw.githubusercontent.com/FongMi/Release/okjack/apk/release/mobile-arm64_v8a.apk",
+        "icon": "https://raw.githubusercontent.com/zhoujck/config/main/ext/app_icon.png",
+        "version": "v8a"
+      }
+    ]
+  },
+  {
+    "name": "OK影视",
+    "list": [
+      {
+        "name": "電視-4.X",
+        "url": "https://gh-proxy.org/https://raw.githubusercontent.com/FongMi/Release/okjack/apk/kitkat/leanback.apk",
+        "icon": "",
+        "version": "电视4.4最新版"
+      },
+      {
+        "name": "電視-java",
+        "url": "https://gh-proxy.org/https://raw.githubusercontent.com/zhoujck/config/main/app/leanback-armeabi_v7a.apk",
+        "icon": "https://raw.githubusercontent.com/zhoujck/config/main/ext/app_icon.png",
+        "version": "电视5+最新版"
+      },
+      {
+        "name": "手機-java",
+        "url": "https://gh-proxy.org/https://raw.githubusercontent.com/zhoujck/config/main/app/mobile-arm64_v8a.apk",
+        "icon": "https://raw.githubusercontent.com/zhoujck/config/main/ext/app_icon.png",
+        "version": "手机最新版"
+      }
+    ]
+  },
+  {
+    "name": "FM影视",
+    "list": [
+      {
+        "name": "電視-java-diy",
+        "url": "https://gh-proxy.org/https://github.com/zhoujck/DIY_TvBox/releases/download/fongmi/leanback-armeabi_v7a.apk",
+        "icon": "https://raw.githubusercontent.com/zhoujck/config/main/ext/app_icon.png",
+        "version": "diy版"
+      },
+      {
+        "name": "手機-java-diy",
+        "url": "https://gh-proxy.org/https://github.com/zhoujck/DIY_TvBox/releases/download/fongmi/mobile-arm64_v8a.apk",
+        "icon": "https://raw.githubusercontent.com/zhoujck/config/main/ext/app_icon.png",
+        "version": "diy版"
+      }
+    ]
+  },
+  {
+    "name": "Aerial",
+    "list": [
+      {
+        "name": "Aerial-lite",
+        "url": "https://aerial.qust.me/download/aerial-lite.apk",
+        "icon": "https://raw.githubusercontent.com/pengchujin/aerial-tv/main/docs/brand/icon.png",
+        "version": "安卓4.0版"
+      },
+      {
+        "name": "Aerial-standard",
+        "url": "https://aerial.qust.me/download/aerial-standard.apk",
+        "icon": "https://raw.githubusercontent.com/pengchujin/aerial-tv/main/docs/brand/icon.png",
+        "version": "安卓5.0以上"
+      }
+    ]
+  }
+]
