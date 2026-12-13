@@ -1284,6 +1284,28 @@
       "changeable": 0,
       "hide": 1,
       "jar": "https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/spider.jar"
+    },
+    {
+      "key": "AppZy_wanqing",
+      "name": "晚晴4K",
+      "type": 3,
+      "api": "csp_AppZy",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "ARO+hB5vdFdHClVkrLOIgsdq6Ox6dBaesfwPqkaGkkI/kFSRmoG2vqoBgQJ4rQUfq9S/OqwEWkP8qRb4VM8DrYnl2UGeGnTvJjwdn+dbV8Nh",
+      "jar": "https://raw.githubusercontent.com/alantang1977/aj/main/jar/fish.jar"
+    },
+    {
+      "key": "AppZy_qiushui",
+      "name": "秋水4K",
+      "type": 3,
+      "api": "csp_AppZy",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "AXYmhdoG4mVUI1O/8DD7P+twDiSLZh1j9iNOR/xHURJp2Aw4rTsWEymW/RcJqLNohr1iR09cYEj6cCGDSNc95aBhNQfelqiC0gTqRSXniGO3",
+      "jar": "https://raw.githubusercontent.com/alantang1977/aj/main/jar/fish.jar"
     }
   ]
 }
