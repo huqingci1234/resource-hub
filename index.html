@@ -29,6 +29,16 @@ const $=s=>document.querySelector(s);
 function safeUrl(u){try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:null}catch{return null}}
 function renderText(raw){const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let out=esc(raw||'');out=out.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');out=out.replace(/https?:\/\/[^\s<]+/g,m=>{let trail='';while(/[.,，。；;）)】]$/.test(m)){trail=m.slice(-1)+trail;m=m.slice(0,-1)}const u=safeUrl(m);return u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+m+'</a>'+trail:m+trail});return out.split(/\n/).map(line=>line?'<p>'+line+'</p>':'<p>&nbsp;</p>').join('')}
 function renderDrama(raw){
+ // 自动按日期倒序整理资源区块，避免后台追加新日期后显示到旧日期下面。
+ const source=String(raw||'');
+ const datePattern=/^\*\*(20\d{2}-\d{2}-\d{2})\*\*\s*$/gm;
+ const matches=[...source.matchAll(datePattern)];
+ if(matches.length>1){
+  const prefix=source.slice(0,matches[0].index);
+  const sections=matches.map((m,i)=>({date:m[1],text:source.slice(m.index,matches[i+1]?.index??source.length)}));
+  sections.sort((a,b)=>b.date.localeCompare(a.date));
+  raw=prefix+sections.map(x=>x.text).join('');
+ }
  const lines=(raw||'').split(/\r?\n/);let itemTitle='',body=[],out='';
  const flush=()=>{if(itemTitle){const platformLine=body.find(line=>/^\s*\[\[平台:.+\]\]\s*$/.test(line));const platforms=platformLine?platformLine.trim().slice(5,-2).split(/[、,，]/).map(x=>x.trim()).filter(Boolean):[];const visibleBody=body.filter(line=>line!==platformLine);out+='<article class="resource-item"><h3>'+escapeHtml(itemTitle)+'</h3>'+(platforms.length?'<div class="platform-tags">'+platforms.map(p=>'<span class="platform-tag">'+escapeHtml(p)+'</span>').join('')+'</div>':'')+'<div class="resource-copy">'+renderText(visibleBody.join('\n').trim())+'</div></article>';itemTitle='';body=[];}};
  for(const line of lines){
