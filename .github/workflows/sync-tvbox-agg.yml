@@ -1,0 +1,47 @@
+name: Sync TVBox aggregate resources
+
+on:
+  schedule:
+    # 上游每天北京时间 04:00 更新；本仓库延后 75 分钟同步
+    - cron: "15 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-tvbox-agg.mjs"
+      - ".github/workflows/sync-tvbox-agg.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tvbox-agg
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Sync categorized resources
+        run: node scripts/sync-tvbox-agg.mjs
+      - name: Validate generated JSON
+        run: |
+          node -e "const fs=require('fs'); for(const f of fs.readdirSync('tvbox-agg/json')) JSON.parse(fs.readFileSync('tvbox-agg/json/'+f,'utf8')); JSON.parse(fs.readFileSync('tvbox-agg/index.json','utf8')); JSON.parse(fs.readFileSync('tvbox-agg/jar-index.json','utf8')); console.log('JSON validation passed')"
+      - name: Commit updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tvbox-agg/
+          if git diff --cached --quiet; then
+            echo "No resource changes."
+          else
+            git commit -m "chore: sync categorized TVBox resources"
+            git push
+          fi
