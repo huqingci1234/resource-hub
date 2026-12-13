@@ -103,7 +103,7 @@
     },
     {
       "key": "咕噜",
-      "name": "956979768",
+      "name": "🐧咕噜4K｜免扫码",
       "type": 3,
       "api": "csp_Gulu",
       "searchable": 1,
@@ -396,7 +396,7 @@
     },
     {
       "key": "玩偶",
-      "name": "956979768",
+      "name": "🎞️玩偶哥哥｜4K",
       "type": 3,
       "api": "csp_Wogg",
       "searchable": 1,
@@ -444,7 +444,7 @@
     },
     {
       "key": "指南",
-      "name": "956979768",
+      "name": "💿4K原盘指南",
       "type": 3,
       "api": "csp_4KZhinan",
       "searchable": 1,
@@ -504,7 +504,7 @@
     },
     {
       "key": "移动",
-      "name": "956979768",
+      "name": "🌀移动4K｜免扫码",
       "type": 3,
       "api": "csp_Yidong4K",
       "searchable": 1,
@@ -1306,6 +1306,30 @@
       "filterable": 1,
       "ext": "AXYmhdoG4mVUI1O/8DD7P+twDiSLZh1j9iNOR/xHURJp2Aw4rTsWEymW/RcJqLNohr1iR09cYEj6cCGDSNc95aBhNQfelqiC0gTqRSXniGO3",
       "jar": "https://raw.githubusercontent.com/alantang1977/aj/main/jar/fish.jar"
+    },
+    {
+      "key": "4K影视_免扫",
+      "name": "🎬4K影视｜免扫码",
+      "type": 3,
+      "api": "csp_XBPQ",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": {
+        "主演": "主演：&&</div>",
+        "数组": "<a&&/div></div></a>",
+        "免嗅": "1",
+        "副标题": "note\\\">&&<",
+        "搜索url": "/index.php/vod/search.html?wd={wd}",
+        "搜索数组": "module-card-item-class\\\">&&</a>",
+        "搜索副标题": "note\\\">&&</div>",
+        "线路数组": "data-dropdown-value=&&</div>[不包含:线路1]",
+        "线路标题": "传说+<span>&&</small>[替换:</span><small>>>💕共]+集💕",
+        "播放数组": "<div class=\\\"module-play-list-content&&</div>",
+        "分类url": "https://4k4k.live/vodshow/{cateId}--{by}------{catePg}---{year}.html",
+        "分类": "电影$1#电视剧$2#综艺$3#动漫$4",
+        "筛选": "1"
+      }
     }
   ]
 }
