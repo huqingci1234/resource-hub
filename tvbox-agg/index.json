@@ -2,18 +2,10 @@
   "name": "尤湖沿科技 · TVBox 聚合资源库",
   "upstream": "https://github.com/thevip001/tvbox-agg",
   "upstream_raw": "https://raw.githubusercontent.com/thevip001/tvbox-agg/main/聚合接口/",
-  "updated_at": "2026-12-13T13:00:42.685Z",
+  "updated_at": "2026-12-13T13:01:56.655Z",
   "schedule": "每天北京时间 05:15 自动同步；也可在 GitHub Actions 手动运行。",
   "note": "本目录独立归档，不自动合并进 yuhuyan.json。第三方资源仅保存公开配置及脚本副本，使用前请自行核验兼容性与授权。",
   "categories": {
-    "all": {
-      "file": "json/点播合集.json",
-      "sites": 1448
-    },
-    "cms": {
-      "file": "json/点播-采集站.json",
-      "sites": 49
-    },
     "py": {
       "file": "json/点播-Py站.json",
       "sites": 114
@@ -37,6 +29,10 @@
     "runtime-audit": {
       "file": "json/运行时体检.json",
       "sites": null
+    },
+    "non_cj": {
+      "file": "json/点播-非采集合集.json",
+      "sites": 1399
     }
   },
   "downloads": {
@@ -57,57 +53,21 @@
       "status": "downloaded"
     },
     {
-      "name": "💝分享蜜蜂",
-      "key": "小蜜蜂",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/小蜜蜂.py",
-      "file": "py/小蜜蜂-03578df01d4e.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "💝分享影巢",
-      "key": "分享者影巢.py",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/分享者影巢.py",
-      "file": "py/分享者影巢-40a7cd52759f.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "💝分享壹影",
-      "key": "壹影.py",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/壹影视.py",
-      "file": "py/壹影视-357738868f5f.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "💝分享白洋",
-      "key": "白洋影院",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/白洋影院.py",
-      "file": "py/白洋影院-d799ebe69a9a.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "哔哩",
-      "key": "2",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/哔哩.py",
-      "file": "py/哔哩-f0e14e7303f7.py",
-      "status": "downloaded"
-    },
-    {
       "name": "💝分享马猴",
       "key": "大马猴",
       "category": "py",
       "type": "py",
       "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/大马猴.py",
       "file": "py/大马猴-63b767fdc7e3.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享蜜蜂",
+      "key": "小蜜蜂",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/小蜜蜂.py",
+      "file": "py/小蜜蜂-03578df01d4e.py",
       "status": "downloaded"
     },
     {
@@ -120,6 +80,24 @@
       "status": "downloaded"
     },
     {
+      "name": "💝分享影巢",
+      "key": "分享者影巢.py",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/分享者影巢.py",
+      "file": "py/分享者影巢-40a7cd52759f.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享白洋",
+      "key": "白洋影院",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/白洋影院.py",
+      "file": "py/白洋影院-d799ebe69a9a.py",
+      "status": "downloaded"
+    },
+    {
       "name": "四级老片",
       "key": "wzxxcz_7e26c1c3ed88",
       "category": "py",
@@ -127,6 +105,24 @@
       "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/四级老片.py",
       "status": "failed",
       "error": "HTTP 404"
+    },
+    {
+      "name": "💝分享壹影",
+      "key": "壹影.py",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/壹影视.py",
+      "file": "py/壹影视-357738868f5f.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "哔哩",
+      "key": "2",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/哔哩.py",
+      "file": "py/哔哩-f0e14e7303f7.py",
+      "status": "downloaded"
     },
     {
       "name": "央视片库",
@@ -147,39 +143,21 @@
       "status": "downloaded"
     },
     {
-      "name": "好片严选",
-      "key": "wzxxcz_080b8ac6d79f",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/好片严选.py",
-      "file": "py/好片严选-9b05a05fa664.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "无极影视",
-      "key": "wzxxcz_e1ee5f95a735",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/无极影视.py",
-      "file": "py/无极影视-27f3a1307207.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "河马剧场",
-      "key": "wzxxcz_766ea3cba634",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/河马剧场.py",
-      "file": "py/河马剧场-67f010f2004f.py",
-      "status": "downloaded"
-    },
-    {
       "name": "懂片",
       "key": "wzxxcz_1f4d051b258c",
       "category": "py",
       "type": "py",
       "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/懂片.py",
       "file": "py/懂片-1cc777824df7.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "好片严选",
+      "key": "wzxxcz_080b8ac6d79f",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/好片严选.py",
+      "file": "py/好片严选-9b05a05fa664.py",
       "status": "downloaded"
     },
     {
@@ -192,24 +170,6 @@
       "status": "downloaded"
     },
     {
-      "name": "💝分享酷影",
-      "key": "ky4K",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/酷影聚.py",
-      "file": "py/酷影聚-85ed99c610de.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "💝分享懂片",
-      "key": "懂骗_py",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/懂片.py",
-      "file": "py/懂片-592bb8ed5747.py",
-      "status": "downloaded"
-    },
-    {
       "name": "💝分享豆播",
       "key": "db_agent",
       "category": "py",
@@ -219,30 +179,21 @@
       "status": "downloaded"
     },
     {
-      "name": "💝分享片帝",
-      "key": "片帝.py",
+      "name": "河马剧场",
+      "key": "wzxxcz_766ea3cba634",
       "category": "py",
       "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/片帝4K.py",
-      "file": "py/片帝4K-e1db86ef07e2.py",
+      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/河马剧场.py",
+      "file": "py/河马剧场-67f010f2004f.py",
       "status": "downloaded"
     },
     {
-      "name": "💖分享极速",
-      "key": "py_极速",
+      "name": "无极影视",
+      "key": "wzxxcz_e1ee5f95a735",
       "category": "py",
       "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/极速追剧.py",
-      "file": "py/极速追剧-0eaf3756f176.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "💝分享界影",
-      "key": "jy.py",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/界影视.py",
-      "file": "py/界影视-43e41a7f019a.py",
+      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/无极影视.py",
+      "file": "py/无极影视-27f3a1307207.py",
       "status": "downloaded"
     },
     {
@@ -255,21 +206,21 @@
       "status": "downloaded"
     },
     {
-      "name": "💝分享多多",
-      "key": "分享多多.py",
+      "name": "💝分享片帝",
+      "key": "片帝.py",
       "category": "py",
       "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/dd.py",
-      "file": "py/dd-906fc6d4d93e.py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/片帝4K.py",
+      "file": "py/片帝4K-e1db86ef07e2.py",
       "status": "downloaded"
     },
     {
-      "name": "💝分享AYTM",
-      "key": "腾爱优b站.js",
+      "name": "💝分享酷影",
+      "key": "ky4K",
       "category": "py",
       "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/腾爱优芒B.py",
-      "file": "py/腾爱优芒B-0d620d577ee4.py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/酷影聚.py",
+      "file": "py/酷影聚-85ed99c610de.py",
       "status": "downloaded"
     },
     {
@@ -282,12 +233,66 @@
       "status": "downloaded"
     },
     {
+      "name": "💝分享懂片",
+      "key": "懂骗_py",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/懂片.py",
+      "file": "py/懂片-592bb8ed5747.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享多多",
+      "key": "分享多多.py",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/dd.py",
+      "file": "py/dd-906fc6d4d93e.py",
+      "status": "downloaded"
+    },
+    {
       "name": "💝分享高清",
       "key": "高清点播",
       "category": "py",
       "type": "py",
       "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/高清点播.py",
       "file": "py/高清点播-292ec8eb2897.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "💖分享极速",
+      "key": "py_极速",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/极速追剧.py",
+      "file": "py/极速追剧-0eaf3756f176.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享AYTM",
+      "key": "腾爱优b站.js",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/腾爱优芒B.py",
+      "file": "py/腾爱优芒B-0d620d577ee4.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "EcoHub影视",
+      "key": "wzxxcz_8f8e75196f06",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/EcoHub影视🍀TG @hshsjk9.py",
+      "file": "py/EcoHub影视_TG_hshsjk9-aec5daa230df.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享界影",
+      "key": "jy.py",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/界影视.py",
+      "file": "py/界影视-43e41a7f019a.py",
       "status": "downloaded"
     },
     {
@@ -318,12 +323,12 @@
       "status": "downloaded"
     },
     {
-      "name": "EcoHub影视",
-      "key": "wzxxcz_8f8e75196f06",
+      "name": "小蜜蜂影院",
+      "key": "wzxxcz_7f041f926e81",
       "category": "py",
       "type": "py",
-      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/EcoHub影视🍀TG @hshsjk9.py",
-      "file": "py/EcoHub影视_TG_hshsjk9-aec5daa230df.py",
+      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/小蜜蜂影院.py",
+      "file": "py/小蜜蜂影院-5a1475cd9219.py",
       "status": "downloaded"
     },
     {
@@ -345,30 +350,12 @@
       "status": "downloaded"
     },
     {
-      "name": "小蜜蜂影院",
-      "key": "wzxxcz_7f041f926e81",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/小蜜蜂影院.py",
-      "file": "py/小蜜蜂影院-5a1475cd9219.py",
-      "status": "downloaded"
-    },
-    {
       "name": "爱电影",
       "key": "wzxxcz_73270bd898ec",
       "category": "py",
       "type": "py",
       "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/html/爱电影.py",
       "file": "py/爱电影-2544ad2a7a37.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "麒麟影视",
-      "key": "wzxxcz_ba00ddcdf2c4",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/麒麟影视.py",
-      "file": "py/麒麟影视-f68c55c24ed5.py",
       "status": "downloaded"
     },
     {
@@ -390,6 +377,15 @@
       "status": "downloaded"
     },
     {
+      "name": "麒麟影视",
+      "key": "wzxxcz_ba00ddcdf2c4",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/麒麟影视.py",
+      "file": "py/麒麟影视-f68c55c24ed5.py",
+      "status": "downloaded"
+    },
+    {
       "name": "💝分享糖豆",
       "key": "TangDou_Spider",
       "category": "py",
@@ -408,12 +404,30 @@
       "error": "HTTP 404"
     },
     {
+      "name": "💝分享矮瓜",
+      "key": "py_aigua",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/aigua.py",
+      "file": "py/aigua-4e4c2e7c66bf.py",
+      "status": "downloaded"
+    },
+    {
       "name": "毒舌影视",
       "key": "wzxxcz_f8d1ac53b6b9",
       "category": "py",
       "type": "py",
       "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/毒舌影视.py",
       "file": "py/毒舌影视-8ab672e5fb1f.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享看AI",
+      "key": "kjai4K",
+      "category": "py",
+      "type": "py",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/看剧ai1.py",
+      "file": "py/看剧ai1-d2a56443a729.py",
       "status": "downloaded"
     },
     {
@@ -435,24 +449,6 @@
       "status": "downloaded"
     },
     {
-      "name": "💝分享矮瓜",
-      "key": "py_aigua",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/aigua.py",
-      "file": "py/aigua-4e4c2e7c66bf.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "💝分享看AI",
-      "key": "kjai4K",
-      "category": "py",
-      "type": "py",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/PY/看剧ai1.py",
-      "file": "py/看剧ai1-d2a56443a729.py",
-      "status": "downloaded"
-    },
-    {
       "name": "1234影视",
       "key": "wzxxcz_65d382ea81e6",
       "category": "py",
@@ -460,6 +456,15 @@
       "url": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/1234影视.py",
       "status": "failed",
       "error": "HTTP 404"
+    },
+    {
+      "name": "👖短剧",
+      "key": "6",
+      "category": "py",
+      "type": "py",
+      "url": "https://jsnz.pages.dev/f/29b94aff.py",
+      "file": "py/29b94aff-28a2fa2275a7.py",
+      "status": "downloaded"
     },
     {
       "name": "👖API",
@@ -471,12 +476,12 @@
       "status": "downloaded"
     },
     {
-      "name": "👖有声",
-      "key": "25",
+      "name": "👖音乐",
+      "key": "8",
       "category": "py",
       "type": "py",
-      "url": "https://jsnz.pages.dev/f/e126d1e4.py",
-      "file": "py/e126d1e4-f47b5a9763b6.py",
+      "url": "https://jsnz.pages.dev/f/eded33cf.py",
+      "file": "py/eded33cf-85404ebbc102.py",
       "status": "downloaded"
     },
     {
@@ -489,30 +494,12 @@
       "status": "downloaded"
     },
     {
-      "name": "👖短剧",
-      "key": "6",
+      "name": "👖有声",
+      "key": "25",
       "category": "py",
       "type": "py",
-      "url": "https://jsnz.pages.dev/f/29b94aff.py",
-      "file": "py/29b94aff-28a2fa2275a7.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "💖分享爱听",
-      "key": "py_爱听",
-      "category": "py",
-      "type": "py",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/爱听音乐.py",
-      "file": "py/爱听音乐-aceaed9ecc36.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "💝分享巴卜",
-      "key": "歪比巴卜",
-      "category": "py",
-      "type": "py",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享巴卜.py",
-      "file": "py/分享巴卜-4b204056afcd.py",
+      "url": "https://jsnz.pages.dev/f/e126d1e4.py",
+      "file": "py/e126d1e4-f47b5a9763b6.py",
       "status": "downloaded"
     },
     {
@@ -534,39 +521,12 @@
       "status": "downloaded"
     },
     {
-      "name": "💝分享咕噜",
-      "key": "咕噜",
+      "name": "💖分享爱听",
+      "key": "py_爱听",
       "category": "py",
       "type": "py",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享咕噜.py",
-      "file": "py/分享咕噜-992cb9d93933.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "✨py星芽短剧✨乐哥甄选✨",
-      "key": "py_星芽短剧APP",
-      "category": "py",
-      "type": "py",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/py/星芽短剧.py",
-      "file": "py/星芽短剧-160afd16b2c8.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "偷乐短剧[py]",
-      "key": "py_偷乐",
-      "category": "py",
-      "type": "py",
-      "url": "https://clun.top/py/偷乐短剧.py",
-      "file": "py/偷乐短剧-d182ad9d8a50.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "👖磁力",
-      "key": "12",
-      "category": "py",
-      "type": "py",
-      "url": "https://jsnz.pages.dev/f/baad9656.py",
-      "file": "py/baad9656-0c0ccef9d9c5.py",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/爱听音乐.py",
+      "file": "py/爱听音乐-aceaed9ecc36.py",
       "status": "downloaded"
     },
     {
@@ -579,12 +539,12 @@
       "status": "downloaded"
     },
     {
-      "name": "国外剧情[py]",
-      "key": "py_guowaiju",
+      "name": "👖磁力",
+      "key": "12",
       "category": "py",
       "type": "py",
-      "url": "https://clun.top/py/guowaiju.py",
-      "file": "py/guowaiju-f2cc407ce9be.py",
+      "url": "https://jsnz.pages.dev/f/baad9656.py",
+      "file": "py/baad9656-0c0ccef9d9c5.py",
       "status": "downloaded"
     },
     {
@@ -597,21 +557,66 @@
       "status": "downloaded"
     },
     {
-      "name": "👖音乐",
-      "key": "8",
+      "name": "偷乐短剧[py]",
+      "key": "py_偷乐",
       "category": "py",
       "type": "py",
-      "url": "https://jsnz.pages.dev/f/eded33cf.py",
-      "file": "py/eded33cf-85404ebbc102.py",
+      "url": "https://clun.top/py/偷乐短剧.py",
+      "file": "py/偷乐短剧-d182ad9d8a50.py",
       "status": "downloaded"
     },
     {
-      "name": "高清电影[py]",
-      "key": "py_高清电影",
+      "name": "💝分享巴卜",
+      "key": "歪比巴卜",
       "category": "py",
       "type": "py",
-      "url": "https://clun.top/py/高清电影.py",
-      "file": "py/高清电影-bb057028c497.py",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享巴卜.py",
+      "file": "py/分享巴卜-4b204056afcd.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享咕噜",
+      "key": "咕噜",
+      "category": "py",
+      "type": "py",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享咕噜.py",
+      "file": "py/分享咕噜-992cb9d93933.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "国外剧情[py]",
+      "key": "py_guowaiju",
+      "category": "py",
+      "type": "py",
+      "url": "https://clun.top/py/guowaiju.py",
+      "file": "py/guowaiju-f2cc407ce9be.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "🌟丨星芽丨短剧",
+      "key": "星芽短剧",
+      "category": "py",
+      "type": "py",
+      "url": "https://chigua.eu.org/py/星芽短剧.py",
+      "file": "py/星芽短剧-4c012a66d71b.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "LIBVIO[py]",
+      "key": "py_libvio",
+      "category": "py",
+      "type": "py",
+      "url": "https://clun.top/py/libvio.py",
+      "file": "py/libvio-6d7fb14117e6.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "✨py星芽短剧✨乐哥甄选✨",
+      "key": "py_星芽短剧APP",
+      "category": "py",
+      "type": "py",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/py/星芽短剧.py",
+      "file": "py/星芽短剧-160afd16b2c8.py",
       "status": "downloaded"
     },
     {
@@ -633,15 +638,6 @@
       "status": "downloaded"
     },
     {
-      "name": "🌟丨星芽丨短剧",
-      "key": "星芽短剧",
-      "category": "py",
-      "type": "py",
-      "url": "https://chigua.eu.org/py/星芽短剧.py",
-      "file": "py/星芽短剧-4c012a66d71b.py",
-      "status": "downloaded"
-    },
-    {
       "name": "剧踪[py]",
       "key": "py_juzong",
       "category": "py",
@@ -660,21 +656,12 @@
       "status": "downloaded"
     },
     {
-      "name": "LIBVIO[py]",
-      "key": "py_libvio",
+      "name": "高清电影[py]",
+      "key": "py_高清电影",
       "category": "py",
       "type": "py",
-      "url": "https://clun.top/py/libvio.py",
-      "file": "py/libvio-6d7fb14117e6.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "4KAV[py]",
-      "key": "py_4KAV",
-      "category": "py",
-      "type": "py",
-      "url": "https://clun.top/py/4KAV.py",
-      "file": "py/4KAV-a3c2e2637654.py",
+      "url": "https://clun.top/py/高清电影.py",
+      "file": "py/高清电影-bb057028c497.py",
       "status": "downloaded"
     },
     {
@@ -687,21 +674,21 @@
       "status": "downloaded"
     },
     {
+      "name": "4KAV[py]",
+      "key": "py_4KAV",
+      "category": "py",
+      "type": "py",
+      "url": "https://clun.top/py/4KAV.py",
+      "file": "py/4KAV-a3c2e2637654.py",
+      "status": "downloaded"
+    },
+    {
       "name": "番茄动漫[py]",
       "key": "py_fqdm",
       "category": "py",
       "type": "py",
       "url": "https://clun.top/py/fqdm.py",
       "file": "py/fqdm-fece40099461.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "华视[py]",
-      "key": "py_huavod",
-      "category": "py",
-      "type": "py",
-      "url": "https://clun.top/py/huavod.py",
-      "file": "py/huavod-de73cd0daff3.py",
       "status": "downloaded"
     },
     {
@@ -714,12 +701,21 @@
       "status": "downloaded"
     },
     {
-      "name": "奇优动漫[py]",
-      "key": "py_奇优动漫",
+      "name": "云播",
+      "key": "云播",
       "category": "py",
       "type": "py",
-      "url": "https://clun.top/py/奇优动漫.py",
-      "file": "py/奇优动漫-edb778e3d3bf.py",
+      "url": "https://pan.vron.cn/down.php/50044f29473ab3d13de5d21fdf224154.py",
+      "file": "py/50044f29473ab3d13de5d21fdf224154-25497b7a6d24.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "华视[py]",
+      "key": "py_huavod",
+      "category": "py",
+      "type": "py",
+      "url": "https://clun.top/py/huavod.py",
+      "file": "py/huavod-de73cd0daff3.py",
       "status": "downloaded"
     },
     {
@@ -732,12 +728,21 @@
       "status": "downloaded"
     },
     {
-      "name": "💝分享可可",
-      "key": "py_kkys",
+      "name": "奇优动漫[py]",
+      "key": "py_奇优动漫",
       "category": "py",
       "type": "py",
-      "url": "https://clun.top/py/kkys.py",
-      "file": "py/kkys-8fed158f584d.py",
+      "url": "https://clun.top/py/奇优动漫.py",
+      "file": "py/奇优动漫-edb778e3d3bf.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "高清点播2",
+      "key": "高清点播2",
+      "category": "py",
+      "type": "py",
+      "url": "https://pan.vron.cn/down.php/323eba3848f29250c407a014113c784a.py",
+      "file": "py/323eba3848f29250c407a014113c784a-994e9f52a428.py",
       "status": "downloaded"
     },
     {
@@ -750,30 +755,12 @@
       "status": "downloaded"
     },
     {
-      "name": "嘀嗒影视",
-      "key": "Didahd",
+      "name": "💝分享可可",
+      "key": "py_kkys",
       "category": "py",
       "type": "py",
-      "url": "https://qist.wyfc.qzz.io/py/Didahd.py",
-      "file": "py/Didahd-b2249b917c28.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "欧乐影院 • 外",
-      "key": "OleLive",
-      "category": "py",
-      "type": "py",
-      "url": "https://qist.wyfc.qzz.io/py/OleLive.py",
-      "file": "py/OleLive-ef0e053a8c76.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "ITalkBB • 外",
-      "key": "italkbbtv",
-      "category": "py",
-      "type": "py",
-      "url": "https://qist.wyfc.qzz.io/py/ITalkBBTV.py",
-      "file": "py/ITalkBBTV-12eec4e79c94.py",
+      "url": "https://clun.top/py/kkys.py",
+      "file": "py/kkys-8fed158f584d.py",
       "status": "downloaded"
     },
     {
@@ -795,12 +782,12 @@
       "status": "downloaded"
     },
     {
-      "name": "酷客[py]",
-      "key": "py_8kvod",
+      "name": "如意[py]",
+      "key": "py_Asyouwish",
       "category": "py",
       "type": "py",
-      "url": "https://clun.top/py/8kvod.py",
-      "file": "py/8kvod-52134891af51.py",
+      "url": "https://clun.top/py/ruyishipin.py",
+      "file": "py/ruyishipin-84ec677ef463.py",
       "status": "downloaded"
     },
     {
@@ -813,12 +800,30 @@
       "status": "downloaded"
     },
     {
-      "name": "如意[py]",
-      "key": "py_Asyouwish",
+      "name": "酷客[py]",
+      "key": "py_8kvod",
       "category": "py",
       "type": "py",
-      "url": "https://clun.top/py/ruyishipin.py",
-      "file": "py/ruyishipin-84ec677ef463.py",
+      "url": "https://clun.top/py/8kvod.py",
+      "file": "py/8kvod-52134891af51.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "ITalkBB • 外",
+      "key": "italkbbtv",
+      "category": "py",
+      "type": "py",
+      "url": "https://qist.wyfc.qzz.io/py/ITalkBBTV.py",
+      "file": "py/ITalkBBTV-12eec4e79c94.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "欧乐影院 • 外",
+      "key": "OleLive",
+      "category": "py",
+      "type": "py",
+      "url": "https://qist.wyfc.qzz.io/py/OleLive.py",
+      "file": "py/OleLive-ef0e053a8c76.py",
       "status": "downloaded"
     },
     {
@@ -831,66 +836,12 @@
       "status": "downloaded"
     },
     {
-      "name": "云播",
-      "key": "云播",
+      "name": "嘀嗒影视",
+      "key": "Didahd",
       "category": "py",
       "type": "py",
-      "url": "https://pan.vron.cn/down.php/50044f29473ab3d13de5d21fdf224154.py",
-      "file": "py/50044f29473ab3d13de5d21fdf224154-25497b7a6d24.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "高清点播2",
-      "key": "高清点播2",
-      "category": "py",
-      "type": "py",
-      "url": "https://pan.vron.cn/down.php/323eba3848f29250c407a014113c784a.py",
-      "file": "py/323eba3848f29250c407a014113c784a-994e9f52a428.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "🥇央视丨影视",
-      "key": "央视",
-      "category": "py",
-      "type": "py",
-      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/央视.py",
-      "file": "py/央视-3f739012df3f.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "🥇多多丨影视",
-      "key": "多多",
-      "category": "py",
-      "type": "py",
-      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/duoduo.py",
-      "file": "py/duoduo-f6e57e5fdd7c.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "🥇片库丨影视",
-      "key": "片库",
-      "category": "py",
-      "type": "py",
-      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/pianku4k.py",
-      "file": "py/pianku4k-c91cb8c9b285.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "🥇剧踪丨影视",
-      "key": "剧踪",
-      "category": "py",
-      "type": "py",
-      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/juzong.py",
-      "file": "py/juzong-903eabb815ca.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "歪比巴卜[py]",
-      "key": "py_wbbb",
-      "category": "py",
-      "type": "py",
-      "url": "https://clun.top/py/wbbb.py",
-      "file": "py/wbbb-3559e0ad004a.py",
+      "url": "https://qist.wyfc.qzz.io/py/Didahd.py",
+      "file": "py/Didahd-b2249b917c28.py",
       "status": "downloaded"
     },
     {
@@ -903,12 +854,30 @@
       "status": "downloaded"
     },
     {
-      "name": "🥇红果丨影视",
-      "key": "红果",
+      "name": "🥇央视🔹栏目",
+      "key": "央视影视",
       "category": "py",
       "type": "py",
-      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/hongguo.py",
-      "file": "py/hongguo-64db5eb124d9.py",
+      "url": "https://7337.kstore.vip/xw/py/央视影视.py",
+      "file": "py/央视影视-a9b66a8b2297.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "🥇央视🔹大全",
+      "key": "央库云",
+      "category": "py",
+      "type": "py",
+      "url": "https://7337.kstore.vip/xw/py/央库云.py",
+      "file": "py/央库云-736c5be520cb.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "歪比巴卜[py]",
+      "key": "py_wbbb",
+      "category": "py",
+      "type": "py",
+      "url": "https://clun.top/py/wbbb.py",
+      "file": "py/wbbb-3559e0ad004a.py",
       "status": "downloaded"
     },
     {
@@ -930,21 +899,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🥇央视🔹栏目",
-      "key": "央视影视",
+      "name": "☀瓜子🔹影院",
+      "key": "py_瓜子",
       "category": "py",
       "type": "py",
-      "url": "https://7337.kstore.vip/xw/py/央视影视.py",
-      "file": "py/央视影视-a9b66a8b2297.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "🥇央视🔹大全",
-      "key": "央库云",
-      "category": "py",
-      "type": "py",
-      "url": "https://7337.kstore.vip/xw/py/央库云.py",
-      "file": "py/央库云-736c5be520cb.py",
+      "url": "https://7337.kstore.vip/xw/py/瓜娃子.py",
+      "file": "py/瓜娃子-654d2f1c442d.py",
       "status": "downloaded"
     },
     {
@@ -993,30 +953,57 @@
       "status": "downloaded"
     },
     {
-      "name": "☀瓜子🔹影院",
-      "key": "py_瓜子",
+      "name": "🥇片库丨影视",
+      "key": "片库",
       "category": "py",
       "type": "py",
-      "url": "https://7337.kstore.vip/xw/py/瓜娃子.py",
-      "file": "py/瓜娃子-654d2f1c442d.py",
+      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/pianku4k.py",
+      "file": "py/pianku4k-c91cb8c9b285.py",
       "status": "downloaded"
     },
     {
-      "name": "🥇酷客丨影视",
-      "key": "酷客",
+      "name": "🥇剧踪丨影视",
+      "key": "剧踪",
       "category": "py",
       "type": "py",
-      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/8kvod.py",
-      "file": "py/8kvod-9625e873020e.py",
+      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/juzong.py",
+      "file": "py/juzong-903eabb815ca.py",
       "status": "downloaded"
     },
     {
-      "name": "🏭️┃厂长┃Js",
-      "key": "js_czsapp",
+      "name": "🥇红果丨影视",
+      "key": "红果",
+      "category": "py",
+      "type": "py",
+      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/hongguo.py",
+      "file": "py/hongguo-64db5eb124d9.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "🥇央视丨影视",
+      "key": "央视",
+      "category": "py",
+      "type": "py",
+      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/央视.py",
+      "file": "py/央视-3f739012df3f.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "剧王｜短剧",
+      "key": "剧王短剧",
+      "category": "py",
+      "type": "py",
+      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/JWDJ.py",
+      "file": "py/JWDJ-fe7f5eac31d4.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "🎃┃南瓜┃影视",
+      "key": "nangua",
       "category": "js",
       "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/czspp.js",
-      "file": "js/czspp-482e3fc50c72.js",
+      "url": "https://raw.liucn.cc/box/libs/js/南瓜.js",
+      "file": "js/南瓜-694c5f05d7f1.js",
       "status": "downloaded"
     },
     {
@@ -1047,57 +1034,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🎃┃南瓜┃影视",
-      "key": "nangua",
+      "name": "🏭️┃厂长┃Js",
+      "key": "js_czsapp",
       "category": "js",
       "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/南瓜.js",
-      "file": "js/南瓜-694c5f05d7f1.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "星芽｜短剧",
-      "key": "星芽短剧2",
-      "category": "py",
-      "type": "py",
-      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/XYDJ.py",
-      "file": "py/XYDJ-85c01ca49a65.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "剧王｜短剧",
-      "key": "剧王短剧",
-      "category": "py",
-      "type": "py",
-      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/JWDJ.py",
-      "file": "py/JWDJ-fe7f5eac31d4.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "爱听｜音乐",
-      "key": "爱听音乐",
-      "category": "py",
-      "type": "py",
-      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/other/py/爱听音乐.py",
-      "file": "py/爱听音乐-2043a066c0ef.py",
-      "status": "downloaded"
-    },
-    {
-      "name": "🔥┃低端┃Js",
-      "key": "dr_低端",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/ddys.js",
-      "file": "js/ddys-55116499c44a.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐟┃斗鱼┃直播",
-      "key": "csp_XYQBiu_斗鱼",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/斗鱼直播.js",
-      "file": "js/斗鱼直播-8a1feb51a36c.js",
+      "url": "https://raw.liucn.cc/box/libs/js/czspp.js",
+      "file": "js/czspp-482e3fc50c72.js",
       "status": "downloaded"
     },
     {
@@ -1110,6 +1052,15 @@
       "status": "downloaded"
     },
     {
+      "name": "🔥┃低端┃Js",
+      "key": "dr_低端",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.liucn.cc/box/libs/js/ddys.js",
+      "file": "js/ddys-55116499c44a.js",
+      "status": "downloaded"
+    },
+    {
       "name": "🐵┃师兄┃影视",
       "key": "js_大师兄",
       "category": "js",
@@ -1119,12 +1070,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🧲世界磁力┃Js",
-      "key": "js_4KHDR",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/4khdr.js",
-      "file": "js/4khdr-3436dc42b5ab.js",
+      "name": "爱听｜音乐",
+      "key": "爱听音乐",
+      "category": "py",
+      "type": "py",
+      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/other/py/爱听音乐.py",
+      "file": "py/爱听音乐-2043a066c0ef.py",
       "status": "downloaded"
     },
     {
@@ -1137,12 +1088,39 @@
       "status": "downloaded"
     },
     {
-      "name": "🔥┃骚火┃影视",
-      "key": "js_骚火电影",
+      "name": "🐟┃斗鱼┃直播",
+      "key": "csp_XYQBiu_斗鱼",
       "category": "js",
       "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/saohuo.js",
-      "file": "js/saohuo-22df94143b13.js",
+      "url": "https://raw.liucn.cc/box/libs/js/斗鱼直播.js",
+      "file": "js/斗鱼直播-8a1feb51a36c.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🧲世界磁力┃Js",
+      "key": "js_4KHDR",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.liucn.cc/box/libs/js/4khdr.js",
+      "file": "js/4khdr-3436dc42b5ab.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🥎┃格斗┃直播",
+      "key": "js_武享吧",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.liucn.cc/box/libs/js/武享吧.js",
+      "file": "js/武享吧-ea1719f9f6b4.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "⚽ 88┃看球",
+      "key": "88js",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.liucn.cc/box/libs/js/88看球.js",
+      "file": "js/88看球-c8a03aa02513.js",
       "status": "downloaded"
     },
     {
@@ -1173,30 +1151,12 @@
       "status": "downloaded"
     },
     {
-      "name": "⚽ 88┃看球",
-      "key": "88js",
+      "name": "🔥┃骚火┃影视",
+      "key": "js_骚火电影",
       "category": "js",
       "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/88看球.js",
-      "file": "js/88看球-c8a03aa02513.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🥎┃格斗┃直播",
-      "key": "js_武享吧",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/武享吧.js",
-      "file": "js/武享吧-ea1719f9f6b4.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐯┃虎牙┃直播",
-      "key": "虎牙直播js",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/虎牙直播.js",
-      "file": "js/虎牙直播-a976f295afa6.js",
+      "url": "https://raw.liucn.cc/box/libs/js/saohuo.js",
+      "file": "js/saohuo-22df94143b13.js",
       "status": "downloaded"
     },
     {
@@ -1209,57 +1169,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🎸┃奥迪┃音乐",
-      "key": "js_a8音乐",
+      "name": "🐯┃虎牙┃直播",
+      "key": "虎牙直播js",
       "category": "js",
       "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/a8音乐.js",
-      "file": "js/a8音乐-eda00f47d87a.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🕵‍┃特工┃影视",
-      "key": "js_007",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.liucn.cc/box/libs/js/007.js",
-      "file": "js/007-e52d5599947f.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🍌音频┃DJ音乐[js]",
-      "key": "drpy_js_DJ音乐",
-      "category": "js",
-      "type": "js",
-      "url": "https://tv.203511.xyz/js/DJ音乐.js",
-      "file": "js/DJ音乐-3181b1ddf9e5.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🍆广播┃蜻蜓FM[js]",
-      "key": "drpy_js_蜻蜓FM",
-      "category": "js",
-      "type": "js",
-      "url": "https://tv.203511.xyz/js/蜻蜓FM.js",
-      "file": "js/蜻蜓FM-09071e36a1e0.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🏰┃圣城┃影视2",
-      "key": "圣城影视2",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/SC1080.js",
-      "file": "js/SC1080-cc3b487506ab.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🦜官源┃搜狗[js]",
-      "key": "drpy_js_菜狗",
-      "category": "js",
-      "type": "js",
-      "url": "https://tv.203511.xyz/js/菜狗.js",
-      "file": "js/菜狗-462a99d6e2c3.js",
+      "url": "https://raw.liucn.cc/box/libs/js/虎牙直播.js",
+      "file": "js/虎牙直播-a976f295afa6.js",
       "status": "downloaded"
     },
     {
@@ -1272,12 +1187,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🥇88┃看球[js]",
-      "key": "88js2",
+      "name": "🎸┃奥迪┃音乐",
+      "key": "js_a8音乐",
       "category": "js",
       "type": "js",
-      "url": "https://tv.203511.xyz/js/88看球.js",
-      "file": "js/88看球-508e50fae85a.js",
+      "url": "https://raw.liucn.cc/box/libs/js/a8音乐.js",
+      "file": "js/a8音乐-eda00f47d87a.js",
       "status": "downloaded"
     },
     {
@@ -1290,30 +1205,66 @@
       "status": "downloaded"
     },
     {
-      "name": "🧲世界磁力┃Js2",
-      "key": "js_4KHDR2",
+      "name": "🍌音频┃DJ音乐[js]",
+      "key": "drpy_js_DJ音乐",
       "category": "js",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/4khdr.js",
-      "file": "js/4khdr-8d7e485dddbc.js",
+      "url": "https://tv.203511.xyz/js/DJ音乐.js",
+      "file": "js/DJ音乐-3181b1ddf9e5.js",
       "status": "downloaded"
     },
     {
-      "name": "✡️六维磁力┃Js2",
-      "key": "js_6V2",
+      "name": "🕵‍┃特工┃影视",
+      "key": "js_007",
       "category": "js",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/6V.js",
-      "file": "js/6V-5770cdb8e9cf.js",
+      "url": "https://raw.liucn.cc/box/libs/js/007.js",
+      "file": "js/007-e52d5599947f.js",
       "status": "downloaded"
     },
     {
-      "name": "虎牙直播(JS)",
-      "key": "DRJS_虎牙",
+      "name": "🥇88┃看球[js]",
+      "key": "88js2",
       "category": "js",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/js/虎牙直播.js",
-      "file": "js/虎牙直播-d57a1388cdc5.js",
+      "url": "https://tv.203511.xyz/js/88看球.js",
+      "file": "js/88看球-508e50fae85a.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🦜官源┃搜狗[js]",
+      "key": "drpy_js_菜狗",
+      "category": "js",
+      "type": "js",
+      "url": "https://tv.203511.xyz/js/菜狗.js",
+      "file": "js/菜狗-462a99d6e2c3.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "星芽｜短剧",
+      "key": "星芽短剧2",
+      "category": "py",
+      "type": "py",
+      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/XYDJ.py",
+      "file": "py/XYDJ-85c01ca49a65.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "⏳┃荐片┃Js2",
+      "key": "dr_荐片2",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/荐片.js",
+      "file": "js/荐片-5c66be1a3c28.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🏰┃圣城┃影视2",
+      "key": "圣城影视2",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/SC1080.js",
+      "file": "js/SC1080-cc3b487506ab.js",
       "status": "downloaded"
     },
     {
@@ -1326,21 +1277,57 @@
       "status": "downloaded"
     },
     {
+      "name": "🍆广播┃蜻蜓FM[js]",
+      "key": "drpy_js_蜻蜓FM",
+      "category": "js",
+      "type": "js",
+      "url": "https://tv.203511.xyz/js/蜻蜓FM.js",
+      "file": "js/蜻蜓FM-09071e36a1e0.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "✡️六维磁力┃Js2",
+      "key": "js_6V2",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/6V.js",
+      "file": "js/6V-5770cdb8e9cf.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🚛┃搜狗(官)2",
+      "key": "dr_搜狗2",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/caigou.js",
+      "file": "js/caigou-12050c5e8a10.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "虎牙直播(JS)",
+      "key": "DRJS_虎牙",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/js/虎牙直播.js",
+      "file": "js/虎牙直播-d57a1388cdc5.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🧲世界磁力┃Js2",
+      "key": "js_4KHDR2",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/4khdr.js",
+      "file": "js/4khdr-8d7e485dddbc.js",
+      "status": "downloaded"
+    },
+    {
       "name": "🐟┃斗鱼┃直播2",
       "key": "csp_XYQBiu_斗鱼2",
       "category": "js",
       "type": "js",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/斗鱼直播.js",
       "file": "js/斗鱼直播-6236ec5b3001.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "⏳┃荐片┃Js2",
-      "key": "dr_荐片2",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/荐片.js",
-      "file": "js/荐片-5c66be1a3c28.js",
       "status": "downloaded"
     },
     {
@@ -1362,15 +1349,6 @@
       "status": "downloaded"
     },
     {
-      "name": "⚽ 88┃看球2",
-      "key": "88js3",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/88看球.js",
-      "file": "js/88看球-28de19c0a123.js",
-      "status": "downloaded"
-    },
-    {
       "name": "📚儿童┃启蒙2",
       "key": "dr_兔小贝2",
       "category": "js",
@@ -1380,12 +1358,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🚛┃搜狗(官)2",
-      "key": "dr_搜狗2",
+      "name": "⚽ 88┃看球2",
+      "key": "88js3",
       "category": "js",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/caigou.js",
-      "file": "js/caigou-12050c5e8a10.js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/88看球.js",
+      "file": "js/88看球-28de19c0a123.js",
       "status": "downloaded"
     },
     {
@@ -1425,21 +1403,21 @@
       "status": "downloaded"
     },
     {
-      "name": "🍲┃Lib┃影视2",
-      "key": "js_Lib2",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/libvio.js",
-      "file": "js/libvio-58d396708383.js",
-      "status": "downloaded"
-    },
-    {
       "name": " 🍩┃奇优┃影视2",
       "key": "奇优2",
       "category": "js",
       "type": "js",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/奇优.js",
       "file": "js/奇优-8551b37e4e07.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🍲┃Lib┃影视2",
+      "key": "js_Lib2",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/libvio.js",
+      "file": "js/libvio-58d396708383.js",
       "status": "downloaded"
     },
     {
@@ -1461,21 +1439,21 @@
       "status": "downloaded"
     },
     {
+      "name": "🥇多多丨影视",
+      "key": "多多",
+      "category": "py",
+      "type": "py",
+      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/duoduo.py",
+      "file": "py/duoduo-f6e57e5fdd7c.py",
+      "status": "downloaded"
+    },
+    {
       "name": "👨‍🌾┃农民┃影视2",
       "key": "js_农民2",
       "category": "js",
       "type": "js",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/nongmin.js",
       "file": "js/nongmin-234df1eb412d.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | 18哈[js]",
-      "key": "drpy_js_18哈",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/18哈.js",
-      "file": "js/18哈-a82eefbdbae5.js",
       "status": "downloaded"
     },
     {
@@ -1497,21 +1475,12 @@
       "status": "downloaded"
     },
     {
-      "name": "影视 | 看了么[js]",
-      "key": "drpy_js_看了么",
+      "name": "影视 | 18哈[js]",
+      "key": "drpy_js_18哈",
       "category": "js",
       "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/看了么.js",
-      "file": "js/看了么-8e18141d03ab.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | 567电影院[js]",
-      "key": "drpy_js_567电影院",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/567电影院.js",
-      "file": "js/567电影院-4ba2e9e65766.js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/18哈.js",
+      "file": "js/18哈-a82eefbdbae5.js",
       "status": "downloaded"
     },
     {
@@ -1524,21 +1493,21 @@
       "status": "downloaded"
     },
     {
-      "name": "爱听 • 音乐",
-      "key": "爱听音乐2",
-      "category": "py",
-      "type": "py",
-      "url": "https://cnb.cool/fish2035/xs/-/git/raw/main/py/爱听音乐.py",
-      "file": "py/爱听音乐-faee9df5c74b.py",
+      "name": "影视 | 567电影院[js]",
+      "key": "drpy_js_567电影院",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/567电影院.js",
+      "file": "js/567电影院-4ba2e9e65766.js",
       "status": "downloaded"
     },
     {
-      "name": "🐵┃师兄┃影视2",
-      "key": "js_大师兄2",
+      "name": "🐅小脑斧┃2BT",
+      "key": "drpy_js_两个BT",
       "category": "js",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/大师兄影视.js",
-      "file": "js/大师兄影视-5a3c52a770b1.js",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/两个BT.js",
+      "file": "js/两个BT-1d69b9b29e4f.js",
       "status": "downloaded"
     },
     {
@@ -1551,6 +1520,15 @@
       "status": "downloaded"
     },
     {
+      "name": "影视 | 看了么[js]",
+      "key": "drpy_js_看了么",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/看了么.js",
+      "file": "js/看了么-8e18141d03ab.js",
+      "status": "downloaded"
+    },
+    {
       "name": "影视 | 首播影院[js]",
       "key": "drpy_js_首播影院",
       "category": "js",
@@ -1560,48 +1538,21 @@
       "status": "downloaded"
     },
     {
+      "name": "🐵┃师兄┃影视2",
+      "key": "js_大师兄2",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/大师兄影视.js",
+      "file": "js/大师兄影视-5a3c52a770b1.js",
+      "status": "downloaded"
+    },
+    {
       "name": "搜索 | 磁力熊[js]",
       "key": "drpy_js_磁力熊搜索",
       "category": "js",
       "type": "js",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/cilixiong.js",
       "file": "js/cilixiong-d3a9a3e8067a.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🏐广播┃广播迷FM[js]",
-      "key": "drpy_js_广播迷FM",
-      "category": "js",
-      "type": "js",
-      "url": "https://tv.203511.xyz/js/广播迷FM.js",
-      "file": "js/广播迷FM-5153a423bfc2.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | 南瓜影视[js]",
-      "key": "drpy_js_南瓜影视",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/南瓜影视.js",
-      "file": "js/南瓜影视-87e6a3288c26.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | 69美剧[js]",
-      "key": "drpy_js_69美剧",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/69美剧.js",
-      "file": "js/69美剧-63598c5ac2db.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | 爱迪影视[js]",
-      "key": "drpy_js_爱迪影视",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/爱迪影视.js",
-      "file": "js/爱迪影视-ffb7809bbde8.js",
       "status": "downloaded"
     },
     {
@@ -1623,12 +1574,30 @@
       "status": "downloaded"
     },
     {
-      "name": "🐅小脑斧┃2BT",
-      "key": "drpy_js_两个BT",
+      "name": "影视 | 69美剧[js]",
+      "key": "drpy_js_69美剧",
       "category": "js",
       "type": "js",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/两个BT.js",
-      "file": "js/两个BT-1d69b9b29e4f.js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/69美剧.js",
+      "file": "js/69美剧-63598c5ac2db.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "影视 | 爱迪影视[js]",
+      "key": "drpy_js_爱迪影视",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/爱迪影视.js",
+      "file": "js/爱迪影视-ffb7809bbde8.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🏐广播┃广播迷FM[js]",
+      "key": "drpy_js_广播迷FM",
+      "category": "js",
+      "type": "js",
+      "url": "https://tv.203511.xyz/js/广播迷FM.js",
+      "file": "js/广播迷FM-5153a423bfc2.js",
       "status": "downloaded"
     },
     {
@@ -1641,6 +1610,15 @@
       "status": "downloaded"
     },
     {
+      "name": "🥇酷客丨影视",
+      "key": "酷客",
+      "category": "py",
+      "type": "py",
+      "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/8kvod.py",
+      "file": "py/8kvod-9625e873020e.py",
+      "status": "downloaded"
+    },
+    {
       "name": "💥JRKAN直播(体育)",
       "key": "drpy_js_JRKAN直播",
       "category": "js",
@@ -1650,12 +1628,57 @@
       "status": "downloaded"
     },
     {
+      "name": "🐅小脑斧┃88看球",
+      "key": "88js4",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/88看球.js",
+      "file": "js/88看球-c01c9a909688.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "影视 | 南瓜影视[js]",
+      "key": "drpy_js_南瓜影视",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/南瓜影视.js",
+      "file": "js/南瓜影视-87e6a3288c26.js",
+      "status": "downloaded"
+    },
+    {
       "name": "影视 | 荐片[js]",
       "key": "drpy_js_荐片",
       "category": "js",
       "type": "js",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/荐片.js",
       "file": "js/荐片-e5902243df88.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🐅小脑斧┃荐片",
+      "key": "贱贱",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/jp.js",
+      "file": "js/jp-4d0e02598121.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "影视 | 凌云影视[js]",
+      "key": "drpy_js_凌云影视",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/凌云影视.js",
+      "file": "js/凌云影视-be6d23220299.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "影视 | voflix[js]",
+      "key": "drpy_js_voflix",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/voflix.js",
+      "file": "js/voflix-2c133d9b3583.js",
       "status": "downloaded"
     },
     {
@@ -1677,42 +1700,6 @@
       "status": "downloaded"
     },
     {
-      "name": "影视 | Auete[js]",
-      "key": "drpy_js_Auete",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/Auete.js",
-      "file": "js/Auete-14e3b0dc689c.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | voflix[js]",
-      "key": "drpy_js_voflix",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/voflix.js",
-      "file": "js/voflix-2c133d9b3583.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐅小脑斧┃荐片",
-      "key": "贱贱",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/jp.js",
-      "file": "js/jp-4d0e02598121.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐅小脑斧┃88看球",
-      "key": "88js4",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/88看球.js",
-      "file": "js/88看球-c01c9a909688.js",
-      "status": "downloaded"
-    },
-    {
       "name": "影视 | 两个BT[js]",
       "key": "drpy_js_两个BT2",
       "category": "js",
@@ -1722,21 +1709,12 @@
       "status": "downloaded"
     },
     {
-      "name": "影视 | 凌云影视[js]",
-      "key": "drpy_js_凌云影视",
+      "name": "影视 | Auete[js]",
+      "key": "drpy_js_Auete",
       "category": "js",
       "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/凌云影视.js",
-      "file": "js/凌云影视-be6d23220299.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | 539影视[js]",
-      "key": "drpy_js_539影视",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/539影视.js",
-      "file": "js/539影视-3360a2e021f2.js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/Auete.js",
+      "file": "js/Auete-14e3b0dc689c.js",
       "status": "downloaded"
     },
     {
@@ -1749,12 +1727,12 @@
       "status": "downloaded"
     },
     {
-      "name": "影视 | 阿布影院[js]",
-      "key": "drpy_js_阿布影院",
+      "name": "影视 | 539影视[js]",
+      "key": "drpy_js_539影视",
       "category": "js",
       "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/阿布影院.js",
-      "file": "js/阿布影院-038d89c058ff.js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/539影视.js",
+      "file": "js/539影视-3360a2e021f2.js",
       "status": "downloaded"
     },
     {
@@ -1794,21 +1772,21 @@
       "status": "downloaded"
     },
     {
+      "name": "影视 | 阿布影院[js]",
+      "key": "drpy_js_阿布影院",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/阿布影院.js",
+      "file": "js/阿布影院-038d89c058ff.js",
+      "status": "downloaded"
+    },
+    {
       "name": "⛳听书┃i275听书[js]",
       "key": "drpy_js_i275听书",
       "category": "js",
       "type": "js",
       "url": "https://tv.203511.xyz/js/i275听书.js",
       "file": "js/i275听书-35a9c67ea987.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | 电影先生[js]",
-      "key": "drpy_js_电影先生",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/电影先生.js",
-      "file": "js/电影先生-52678a1f6df0.js",
       "status": "downloaded"
     },
     {
@@ -1821,15 +1799,6 @@
       "status": "downloaded"
     },
     {
-      "name": "影视 | 在线之家[js]",
-      "key": "drpy_js_在线之家",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/在线之家.js",
-      "file": "js/在线之家-37bb0c245bc1.js",
-      "status": "downloaded"
-    },
-    {
       "name": "🇨🇳分享直播",
       "key": "js_好趣",
       "category": "js",
@@ -1839,48 +1808,12 @@
       "status": "downloaded"
     },
     {
-      "name": "💝分享茶杯",
-      "key": "cupfox_in",
+      "name": "影视 | 电影先生[js]",
+      "key": "drpy_js_电影先生",
       "category": "js",
       "type": "js",
-      "url": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/js/茶杯狐.js",
-      "file": "js/茶杯狐-ce84ef4407d2.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "⚜️少儿┃兔小贝[js]",
-      "key": "drpy_js_兔小贝",
-      "category": "js",
-      "type": "js",
-      "url": "https://tv.203511.xyz/js/兔小贝.js",
-      "file": "js/兔小贝-d98ebe30dfbf.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "💖分享瓜子-",
-      "key": "hipy_js_fxzhz",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/JS/分享GZ.js",
-      "file": "js/分享GZ-90e4f8ce11d1.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐅小脑斧┃教育启蒙",
-      "key": "dr_兔小贝3",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/兔小贝.js",
-      "file": "js/兔小贝-9bbef38e0f9d.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "影视 | 低端[js]",
-      "key": "drpy_js_低端",
-      "category": "js",
-      "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/ddys_d.js",
-      "file": "js/ddys_d-fa765fe2b796.js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/电影先生.js",
+      "file": "js/电影先生-52678a1f6df0.js",
       "status": "downloaded"
     },
     {
@@ -1893,39 +1826,66 @@
       "status": "downloaded"
     },
     {
+      "name": "影视 | 在线之家[js]",
+      "key": "drpy_js_在线之家",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/在线之家.js",
+      "file": "js/在线之家-37bb0c245bc1.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "影视 | 低端[js]",
+      "key": "drpy_js_低端",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/ddys_d.js",
+      "file": "js/ddys_d-fa765fe2b796.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🐅小脑斧┃教育启蒙",
+      "key": "dr_兔小贝3",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/兔小贝.js",
+      "file": "js/兔小贝-9bbef38e0f9d.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享茶杯",
+      "key": "cupfox_in",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/js/茶杯狐.js",
+      "file": "js/茶杯狐-ce84ef4407d2.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "💖分享瓜子-",
+      "key": "hipy_js_fxzhz",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/JS/分享GZ.js",
+      "file": "js/分享GZ-90e4f8ce11d1.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "⚜️少儿┃兔小贝[js]",
+      "key": "drpy_js_兔小贝",
+      "category": "js",
+      "type": "js",
+      "url": "https://tv.203511.xyz/js/兔小贝.js",
+      "file": "js/兔小贝-d98ebe30dfbf.js",
+      "status": "downloaded"
+    },
+    {
       "name": "🐟斗鱼直播",
       "key": "csp_XYQBiu_斗鱼3",
       "category": "js",
       "type": "js",
       "url": "https://gitlab.com/fantaiying/ext/-/raw/main/斗鱼直播.js",
       "file": "js/斗鱼直播-0d042f13b7fc.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "荐片P2P",
-      "key": "荐片",
-      "category": "js",
-      "type": "js",
-      "url": "https://gitlab.com/fantaiying/ext/-/raw/main/jp.js",
-      "file": "js/jp-3513f8078501.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🎸┃奥迪┃音乐2",
-      "key": "js_a8音乐2",
-      "category": "js",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/a8音乐.js",
-      "file": "js/a8音乐-22f88b6bd1aa.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "⚽ 88┃看球3",
-      "key": "88js5",
-      "category": "js",
-      "type": "js",
-      "url": "https://gitlab.com/fantaiying/ext/-/raw/main/88看球.js",
-      "file": "js/88看球-fc80e187b852.js",
       "status": "downloaded"
     },
     {
@@ -1938,6 +1898,24 @@
       "status": "downloaded"
     },
     {
+      "name": "影视 | 爱看影院[js]",
+      "key": "drpy_js_爱看影院",
+      "category": "js",
+      "type": "js",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/爱看影院.js",
+      "file": "js/爱看影院-ec5056aa53c3.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🎸┃奥迪┃音乐2",
+      "key": "js_a8音乐2",
+      "category": "js",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/a8音乐.js",
+      "file": "js/a8音乐-22f88b6bd1aa.js",
+      "status": "downloaded"
+    },
+    {
       "name": "🥎┃格斗┃直播2",
       "key": "js_武享吧2",
       "category": "js",
@@ -1947,12 +1925,21 @@
       "status": "downloaded"
     },
     {
-      "name": "影视 | 爱看影院[js]",
-      "key": "drpy_js_爱看影院",
+      "name": "爱听 • 音乐",
+      "key": "爱听音乐2",
+      "category": "py",
+      "type": "py",
+      "url": "https://cnb.cool/fish2035/xs/-/git/raw/main/py/爱听音乐.py",
+      "file": "py/爱听音乐-faee9df5c74b.py",
+      "status": "downloaded"
+    },
+    {
+      "name": "荐片P2P",
+      "key": "荐片",
       "category": "js",
       "type": "js",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/爱看影院.js",
-      "file": "js/爱看影院-ec5056aa53c3.js",
+      "url": "https://gitlab.com/fantaiying/ext/-/raw/main/jp.js",
+      "file": "js/jp-3513f8078501.js",
       "status": "downloaded"
     },
     {
@@ -1965,21 +1952,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🐟斗鱼┃直播",
-      "key": "斗鱼js",
+      "name": "⚽ 88┃看球3",
+      "key": "88js5",
       "category": "js",
       "type": "js",
-      "url": "https://tv.xn--11x555b.top/EXT/斗鱼直播.js",
-      "file": "js/斗鱼直播-dc9a745c90ff.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "📚儿童┃启蒙3",
-      "key": "dr_兔小贝4",
-      "category": "js",
-      "type": "js",
-      "url": "https://tv.xn--11x555b.top/EXT/%E5%85%94%E5%B0%8F%E8%B4%9D.js",
-      "file": "js/兔小贝-1f12cc96b76f.js",
+      "url": "https://gitlab.com/fantaiying/ext/-/raw/main/88看球.js",
+      "file": "js/88看球-fc80e187b852.js",
       "status": "downloaded"
     },
     {
@@ -1992,21 +1970,30 @@
       "status": "downloaded"
     },
     {
+      "name": "📚儿童┃启蒙3",
+      "key": "dr_兔小贝4",
+      "category": "js",
+      "type": "js",
+      "url": "https://tv.xn--11x555b.top/EXT/%E5%85%94%E5%B0%8F%E8%B4%9D.js",
+      "file": "js/兔小贝-1f12cc96b76f.js",
+      "status": "downloaded"
+    },
+    {
+      "name": "🐟斗鱼┃直播",
+      "key": "斗鱼js",
+      "category": "js",
+      "type": "js",
+      "url": "https://tv.xn--11x555b.top/EXT/斗鱼直播.js",
+      "file": "js/斗鱼直播-dc9a745c90ff.js",
+      "status": "downloaded"
+    },
+    {
       "name": "🤣路漫漫┃动漫",
       "key": "路漫漫2",
       "category": "js",
       "type": "js",
       "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/js/LMM.js",
       "file": "js/LMM-a8838d017bb9.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐯虎牙┃直播",
-      "key": "虎牙js",
-      "category": "js",
-      "type": "js",
-      "url": "https://ztha.top/TVBox/lib/虎牙.js",
-      "file": "js/虎牙-1220295313dc.js",
       "status": "downloaded"
     },
     {
@@ -2019,6 +2006,15 @@
       "status": "downloaded"
     },
     {
+      "name": "🐯虎牙┃直播",
+      "key": "虎牙js",
+      "category": "js",
+      "type": "js",
+      "url": "https://ztha.top/TVBox/lib/虎牙.js",
+      "file": "js/虎牙-1220295313dc.js",
+      "status": "downloaded"
+    },
+    {
       "name": "🌾去看动漫",
       "key": "去看吧",
       "category": "js",
@@ -2028,12 +2024,12 @@
       "status": "downloaded"
     },
     {
-      "name": "📺央视｜经典",
-      "key": "央视经典",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/哔哩经典.json",
-      "file": "ext-json/哔哩经典-9022c9e8d344.json",
+      "name": "58┃动漫",
+      "key": "58动漫网",
+      "category": "js",
+      "type": "js",
+      "url": "https://www.yingm.cc/dm/js/58动漫.js",
+      "file": "js/58动漫-cfe9e8952cb9.js",
       "status": "downloaded"
     },
     {
@@ -2052,6 +2048,15 @@
       "type": "ext-json",
       "url": "https://raw.liucn.cc/box/libs/hccx/五五影视.json",
       "file": "ext-json/五五影视-23433564efd2.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "📺央视｜经典",
+      "key": "央视经典",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/哔哩经典.json",
+      "file": "ext-json/哔哩经典-9022c9e8d344.json",
       "status": "downloaded"
     },
     {
@@ -2118,22 +2123,13 @@
       "status": "downloaded"
     },
     {
-      "name": "WebDAV",
-      "key": "WebDAV",
+      "name": "💢┃耐看┃电影",
+      "key": "csp_nkvlog",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/js/webdav.json",
-      "file": "ext-json/webdav-d1e9f39cc9e5.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃美女┃舞蹈",
-      "key": "csp_Bili_Meinvw",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/美女.json",
-      "file": "ext-json/美女-7fcd63861b16.json",
-      "status": "downloaded"
+      "url": "https://raw.liucn.cc/box/libs/hccx/nkvlog.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 253"
     },
     {
       "name": "🎦┃VS┃影院",
@@ -2142,15 +2138,6 @@
       "type": "ext-json",
       "url": "https://raw.liucn.cc/box/libs/xyq/VS影院.json",
       "file": "ext-json/VS影院-619f43ceb78b.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "路漫漫2",
-      "key": "drpy_js_路漫漫",
-      "category": "js",
-      "type": "js",
-      "url": "https://www.yingm.cc/dm/js/路漫漫.js",
-      "file": "js/路漫漫-74e48da3ac09.js",
       "status": "downloaded"
     },
     {
@@ -2163,30 +2150,12 @@
       "status": "downloaded"
     },
     {
-      "name": "💢┃耐看┃电影",
-      "key": "csp_nkvlog",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/nkvlog.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 253"
-    },
-    {
       "name": "🔥┃骚火┃电影",
       "key": "cc_shdy2",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.liucn.cc/box/libs/c/骚火2.json",
       "file": "ext-json/骚火2-ad9cad882101.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "📻┃评书┃合集",
-      "key": "cc_评书",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/c/评书.json",
-      "file": "ext-json/评书-c06746c1a855.json",
       "status": "downloaded"
     },
     {
@@ -2199,30 +2168,30 @@
       "status": "downloaded"
     },
     {
+      "name": "🅱️┃美女┃舞蹈",
+      "key": "csp_Bili_Meinvw",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/美女.json",
+      "file": "ext-json/美女-7fcd63861b16.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "📻┃评书┃合集",
+      "key": "cc_评书",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/c/评书.json",
+      "file": "ext-json/评书-c06746c1a855.json",
+      "status": "downloaded"
+    },
+    {
       "name": "🐯┃胖虎┃影视",
       "key": "csp_胖虎",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.liucn.cc/box/libs/hccx/胖虎.json",
       "file": "ext-json/胖虎-606602e8aae8.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "动漫 | 奇米动漫[js]",
-      "key": "drpy_js_奇米动漫",
-      "category": "js",
-      "type": "js",
-      "url": "https://www.yingm.cc/dm/js/奇米动漫.js",
-      "file": "js/奇米动漫-6e6fa145e6e5.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🧼┃奇优┃影院",
-      "key": "csp_奇优2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/奇优影院.json",
-      "file": "ext-json/奇优影院-90564767927b.json",
       "status": "downloaded"
     },
     {
@@ -2235,12 +2204,30 @@
       "status": "downloaded"
     },
     {
+      "name": "WebDAV",
+      "key": "WebDAV",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/js/webdav.json",
+      "file": "ext-json/webdav-d1e9f39cc9e5.json",
+      "status": "downloaded"
+    },
+    {
       "name": "🅱️┃骚火┃影视",
       "key": "csp_骚火",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.liucn.cc/box/libs/hccx/骚火影视.json",
       "file": "ext-json/骚火影视-ee2dccb8e9e5.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🧼┃奇优┃影院",
+      "key": "csp_奇优2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/奇优影院.json",
+      "file": "ext-json/奇优影院-90564767927b.json",
       "status": "downloaded"
     },
     {
@@ -2271,15 +2258,6 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃苹果┃影视",
-      "key": "csp_苹果",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/苹果影视.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 726"
-    },
-    {
       "name": "🅱️┃非凡┃资源",
       "key": "csp_非凡",
       "category": "jar",
@@ -2287,6 +2265,15 @@
       "url": "https://raw.liucn.cc/box/libs/hccx/非凡资源网.json",
       "status": "failed",
       "error": "Expected double-quoted property name in JSON at position 840"
+    },
+    {
+      "name": "🅱️┃苹果┃影视",
+      "key": "csp_苹果",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/苹果影视.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 726"
     },
     {
       "name": "🅱️┃量子┃资源",
@@ -2307,57 +2294,12 @@
       "error": "Expected double-quoted property name in JSON at position 250"
     },
     {
-      "name": "动漫 | 爱弹幕[js]",
-      "key": "drpy_js_爱弹幕",
-      "category": "js",
-      "type": "js",
-      "url": "https://www.yingm.cc/dm/js/爱弹幕.js",
-      "file": "js/爱弹幕-7419e9c0927c.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🔥白虾整合🔥",
-      "key": "drpy_js_360影视2",
-      "category": "js",
-      "type": "js",
-      "url": "https://wget.la/https://raw.githubusercontent.com/yw88075/tvbox/main/dr/js/360%E5%BD%B1%E8%A7%86.js",
-      "file": "js/360影视-a3b75f16a1f3.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🛳┃港口┃磁力",
-      "key": "XYQH_电影港",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/xyq/港口.json",
-      "file": "ext-json/港口-8b7e9bf22f84.json",
-      "status": "downloaded"
-    },
-    {
       "name": "📺央视｜经典2",
       "key": "央视经典2",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.liucn.cc/box/libs/hccx/哔哩经典.json",
       "file": "ext-json/哔哩经典-d0228191f868.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "📚小学┃课堂",
-      "key": "小学课堂",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/小学课堂.json",
-      "file": "ext-json/小学课堂-394aad6bdeff.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱哔哔┃歌曲",
-      "key": "Biliych",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/biliych.json",
-      "file": "ext-json/biliych-8a5da7c95be2.json",
       "status": "downloaded"
     },
     {
@@ -2370,6 +2312,15 @@
       "status": "downloaded"
     },
     {
+      "name": "🅱哔哔┃歌曲",
+      "key": "Biliych",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/biliych.json",
+      "file": "ext-json/biliych-8a5da7c95be2.json",
+      "status": "downloaded"
+    },
+    {
       "name": "📚少儿┃教育",
       "key": "少儿教育",
       "category": "jar",
@@ -2379,12 +2330,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃体育┃健身",
-      "key": "csp_Bili_TYjs",
+      "name": "🛳┃港口┃磁力",
+      "key": "XYQH_电影港",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/体育.json",
-      "file": "ext-json/体育-17cec83d91d8.json",
+      "url": "https://raw.liucn.cc/box/libs/xyq/港口.json",
+      "file": "ext-json/港口-8b7e9bf22f84.json",
       "status": "downloaded"
     },
     {
@@ -2394,6 +2345,33 @@
       "type": "ext-json",
       "url": "https://raw.liucn.cc/box/libs/初中课堂.json",
       "file": "ext-json/初中课堂-4d64f2659387.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "📚小学┃课堂",
+      "key": "小学课堂",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/小学课堂.json",
+      "file": "ext-json/小学课堂-394aad6bdeff.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "💋┃搭讪┃教程",
+      "key": "csp_Bili_dashan",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/搭讪.json",
+      "file": "ext-json/搭讪-858dc991f4df.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "💃┃搭配┃教程",
+      "key": "csp_Bili__dapei",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/搭配.json",
+      "file": "ext-json/搭配-c174f16864e1.json",
       "status": "downloaded"
     },
     {
@@ -2415,39 +2393,21 @@
       "status": "downloaded"
     },
     {
-      "name": "💃┃搭配┃教程",
-      "key": "csp_Bili__dapei",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/搭配.json",
-      "file": "ext-json/搭配-c174f16864e1.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "💋┃搭讪┃教程",
-      "key": "csp_Bili_dashan",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/搭讪.json",
-      "file": "ext-json/搭讪-858dc991f4df.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃女团┃热舞",
-      "key": "csp_Bili_Nvtuan",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/女团.json",
-      "file": "ext-json/女团-4f521eae0584.json",
-      "status": "downloaded"
-    },
-    {
       "name": "🅱️┃歌手┃合集",
       "key": "csp_Bili_yanchh",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.liucn.cc/box/libs/hccx/歌手.json",
       "file": "ext-json/歌手-0e053d523bff.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🅱️┃体育┃健身",
+      "key": "csp_Bili_TYjs",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/体育.json",
+      "file": "ext-json/体育-17cec83d91d8.json",
       "status": "downloaded"
     },
     {
@@ -2460,12 +2420,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃音悦┃合集",
-      "key": "csp_Bili_Yinl2",
+      "name": "🅱️┃女团┃热舞",
+      "key": "csp_Bili_Nvtuan",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/音悦.json",
-      "file": "ext-json/音悦-1f967b89500f.json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/女团.json",
+      "file": "ext-json/女团-4f521eae0584.json",
       "status": "downloaded"
     },
     {
@@ -2478,13 +2438,13 @@
       "status": "downloaded"
     },
     {
-      "name": "🍁┃久久┃影视",
-      "key": "XYQH_JOJO",
+      "name": "🅱️┃音悦┃合集",
+      "key": "csp_Bili_Yinl2",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/xyq/jojo.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 448"
+      "url": "https://raw.liucn.cc/box/libs/hccx/音悦.json",
+      "file": "ext-json/音悦-1f967b89500f.json",
+      "status": "downloaded"
     },
     {
       "name": "🏵┃韩剧┃高清",
@@ -2505,6 +2465,15 @@
       "status": "downloaded"
     },
     {
+      "name": "🍁┃久久┃影视",
+      "key": "XYQH_JOJO",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/xyq/jojo.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 448"
+    },
+    {
       "name": "🅱️┃┃YYDS┃影视",
       "key": "csp_兔年",
       "category": "jar",
@@ -2512,15 +2481,6 @@
       "url": "https://raw.liucn.cc/box/libs/hccx/YYDS影视.json",
       "status": "failed",
       "error": "Expected double-quoted property name in JSON at position 459"
-    },
-    {
-      "name": "🅱️┃爱看┃影视",
-      "key": "csp_爱看",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/爱看影视.json",
-      "status": "failed",
-      "error": "Unexpected token '/', \"//https://\"... is not valid JSON"
     },
     {
       "name": "🅱️┃初中┃教育",
@@ -2541,6 +2501,24 @@
       "error": "Expected double-quoted property name in JSON at position 267"
     },
     {
+      "name": "🅱️┃爱看┃影视",
+      "key": "csp_爱看",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/爱看影视.json",
+      "status": "failed",
+      "error": "Unexpected token '/', \"//https://\"... is not valid JSON"
+    },
+    {
+      "name": "🅱️┃中医┃药区",
+      "key": "csp_Bili_zyy",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/中医.json",
+      "file": "ext-json/中医-fac40be00002.json",
+      "status": "downloaded"
+    },
+    {
       "name": "🅱️┃戏曲┃合集",
       "key": "csp_Bili_xuqu1",
       "category": "jar",
@@ -2559,30 +2537,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🎬短剧五五",
-      "key": "csp_XYQHiker_短剧五五",
+      "name": "🔥┃热播┃之家",
+      "key": "cc_热播之家",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/短剧五五.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 695"
-    },
-    {
-      "name": "🅱️┃中医┃药区",
-      "key": "csp_Bili_zyy",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/中医.json",
-      "file": "ext-json/中医-fac40be00002.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃球队┃球星",
-      "key": "csp_Bili_FBqx",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/hccx/球队.json",
-      "file": "ext-json/球队-2ae4fcc08990.json",
+      "url": "https://raw.liucn.cc/box/libs/c/热播之家.json",
+      "file": "ext-json/热播之家-a64d3aa52d8c.json",
       "status": "downloaded"
     },
     {
@@ -2595,30 +2555,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🔥┃热播┃之家",
-      "key": "cc_热播之家",
+      "name": "🅱️┃球队┃球星",
+      "key": "csp_Bili_FBqx",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.liucn.cc/box/libs/c/热播之家.json",
-      "file": "ext-json/热播之家-a64d3aa52d8c.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐟斗鱼┃直播2",
-      "key": "斗鱼js2",
-      "category": "js",
-      "type": "js",
-      "url": "https://ztha.top/TVBox/lib/斗鱼直播.js",
-      "file": "js/斗鱼直播-15111c912b24.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🎦┃短剧┃BiL2",
-      "key": "csp_Bili短剧2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/Bili短剧.json",
-      "file": "ext-json/Bili短剧-72ec123de9c4.json",
+      "url": "https://raw.liucn.cc/box/libs/hccx/球队.json",
+      "file": "ext-json/球队-2ae4fcc08990.json",
       "status": "downloaded"
     },
     {
@@ -2631,6 +2573,33 @@
       "error": "Expected double-quoted property name in JSON at position 267"
     },
     {
+      "name": "🛳┃港口┃磁力2",
+      "key": "XYQH_电影港2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/港口.json",
+      "file": "ext-json/港口-cacc8bc5a32a.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🎬短剧五五",
+      "key": "csp_XYQHiker_短剧五五",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/短剧五五.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 695"
+    },
+    {
+      "name": "🎦┃短剧┃BiL2",
+      "key": "csp_Bili短剧2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/Bili短剧.json",
+      "file": "ext-json/Bili短剧-72ec123de9c4.json",
+      "status": "downloaded"
+    },
+    {
       "name": "📚初中┃课堂2",
       "key": "初中课堂2",
       "category": "jar",
@@ -2640,21 +2609,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃哔哩┃合集2",
-      "key": "csp_Bili2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/bili.json",
-      "file": "ext-json/bili-e0f4f8c25154.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🛳┃港口┃磁力2",
-      "key": "XYQH_电影港2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/港口.json",
-      "file": "ext-json/港口-cacc8bc5a32a.json",
+      "name": "路漫漫2",
+      "key": "drpy_js_路漫漫",
+      "category": "js",
+      "type": "js",
+      "url": "https://www.yingm.cc/dm/js/路漫漫.js",
+      "file": "js/路漫漫-74e48da3ac09.js",
       "status": "downloaded"
     },
     {
@@ -2667,21 +2627,12 @@
       "error": "Expected double-quoted property name in JSON at position 437"
     },
     {
-      "name": "58┃动漫",
-      "key": "58动漫网",
-      "category": "js",
-      "type": "js",
-      "url": "https://www.yingm.cc/dm/js/58动漫.js",
-      "file": "js/58动漫-cfe9e8952cb9.js",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃骚火┃影视2",
-      "key": "csp_骚火2",
+      "name": "🅱️┃哔哩┃合集2",
+      "key": "csp_Bili2",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/骚火影视.json",
-      "file": "ext-json/骚火影视-4a78644534dd.json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/bili.json",
+      "file": "ext-json/bili-e0f4f8c25154.json",
       "status": "downloaded"
     },
     {
@@ -2694,6 +2645,24 @@
       "error": "Expected double-quoted property name in JSON at position 253"
     },
     {
+      "name": "🅱️┃骚火┃影视2",
+      "key": "csp_骚火2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/骚火影视.json",
+      "file": "ext-json/骚火影视-4a78644534dd.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "💢┃耐看┃电影4",
+      "key": "csp_nkvod2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/nkvod.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 250"
+    },
+    {
       "name": "🅱️┃非凡┃资源2",
       "key": "csp_非凡2",
       "category": "jar",
@@ -2701,6 +2670,15 @@
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/非凡资源网.json",
       "status": "failed",
       "error": "Expected double-quoted property name in JSON at position 840"
+    },
+    {
+      "name": "📺央视｜大全2",
+      "key": "cctv2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/央视大全.json",
+      "file": "ext-json/央视大全-64176b572be8.json",
+      "status": "downloaded"
     },
     {
       "name": "📚小学┃课堂2",
@@ -2721,21 +2699,21 @@
       "status": "downloaded"
     },
     {
-      "name": "💢┃耐看┃电影4",
-      "key": "csp_nkvod2",
+      "name": "🅱️┃初中┃教育2",
+      "key": "csp_Bili_czxx2",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/nkvod.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 250"
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/初中.json",
+      "file": "ext-json/初中-f62e9552d6f1.json",
+      "status": "downloaded"
     },
     {
-      "name": "📺央视｜大全2",
-      "key": "cctv2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/央视大全.json",
-      "file": "ext-json/央视大全-64176b572be8.json",
+      "name": "🔥白虾整合🔥",
+      "key": "drpy_js_360影视2",
+      "category": "js",
+      "type": "js",
+      "url": "https://wget.la/https://raw.githubusercontent.com/yw88075/tvbox/main/dr/js/360%E5%BD%B1%E8%A7%86.js",
+      "file": "js/360影视-a3b75f16a1f3.js",
       "status": "downloaded"
     },
     {
@@ -2748,12 +2726,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃初中┃教育2",
-      "key": "csp_Bili_czxx2",
+      "name": "🅱️┃戏曲┃合集2",
+      "key": "csp_Bili_xuqu12",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/初中.json",
-      "file": "ext-json/初中-f62e9552d6f1.json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/戏曲.json",
+      "file": "ext-json/戏曲-94dbbb4dc039.json",
       "status": "downloaded"
     },
     {
@@ -2766,21 +2744,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃戏曲┃合集2",
-      "key": "csp_Bili_xuqu12",
+      "name": "🅱️┃音悦┃合集2",
+      "key": "csp_Bili_Yinl22",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/戏曲.json",
-      "file": "ext-json/戏曲-94dbbb4dc039.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃歌手┃合集2",
-      "key": "csp_Bili_yanchh2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/歌手.json",
-      "file": "ext-json/歌手-99c9060ff4a4.json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/音悦.json",
+      "file": "ext-json/音悦-d4f333db933f.json",
       "status": "downloaded"
     },
     {
@@ -2793,21 +2762,21 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃音悦┃合集2",
-      "key": "csp_Bili_Yinl22",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/音悦.json",
-      "file": "ext-json/音悦-d4f333db933f.json",
-      "status": "downloaded"
-    },
-    {
       "name": "AList2",
       "key": "AList2",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/alist1.json",
       "file": "ext-json/alist1-2fe6667f55f9.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🅱️┃歌手┃合集2",
+      "key": "csp_Bili_yanchh2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/歌手.json",
+      "file": "ext-json/歌手-99c9060ff4a4.json",
       "status": "downloaded"
     },
     {
@@ -2820,12 +2789,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🌹笑笑影视",
-      "key": "笑笑影视",
+      "name": "⚔️｜配置｜中心",
+      "key": "配置",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/y/xiaoxiao.json",
-      "file": "ext-json/xiaoxiao-f400fa1245f0.json",
+      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/config/configcenter.json",
+      "file": "ext-json/configcenter-d03e4692c629.json",
       "status": "downloaded"
     },
     {
@@ -2838,21 +2807,21 @@
       "error": "Expected double-quoted property name in JSON at position 304"
     },
     {
-      "name": "⚔️｜配置｜中心",
-      "key": "配置",
+      "name": "🌹笑笑影视",
+      "key": "笑笑影视",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/config/configcenter.json",
-      "file": "ext-json/configcenter-d03e4692c629.json",
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/y/xiaoxiao.json",
+      "file": "ext-json/xiaoxiao-f400fa1245f0.json",
       "status": "downloaded"
     },
     {
-      "name": "❤️｜我的┃阿里",
-      "key": "myali",
+      "name": "❤️｜我的┃百度",
+      "key": "mybaidu",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/config/myali.json",
-      "file": "ext-json/myali-52f4501106ab.json",
+      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/config/mybaidu.json",
+      "file": "ext-json/mybaidu-6e399a3b093f.json",
       "status": "downloaded"
     },
     {
@@ -2865,13 +2834,22 @@
       "status": "downloaded"
     },
     {
-      "name": "❤️｜我的┃百度",
-      "key": "mybaidu",
+      "name": "❤️｜我的┃阿里",
+      "key": "myali",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/config/mybaidu.json",
-      "file": "ext-json/mybaidu-6e399a3b093f.json",
+      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/config/myali.json",
+      "file": "ext-json/myali-52f4501106ab.json",
       "status": "downloaded"
+    },
+    {
+      "name": "番茶动漫(XYQH)",
+      "key": "csp_XYQHiker_番茶动漫",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/番茶动漫.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 816"
     },
     {
       "name": "🏬｜商店｜更新",
@@ -2892,48 +2870,12 @@
       "status": "downloaded"
     },
     {
-      "name": "好影快看(XYQH)",
-      "key": "csp_XYQHiker_好影快看",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/好影快看.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 44"
-    },
-    {
-      "name": "番茶动漫(XYQH)",
-      "key": "csp_XYQHiker_番茶动漫",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/番茶动漫.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 816"
-    },
-    {
       "name": "🍖┃电影牛┃影院2",
       "key": "csp_XYQ电影牛2",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/电影牛.json",
       "file": "ext-json/电影牛-95af6b6f1512.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🦝┃黑狐┃影视2",
-      "key": "csp_黑狐2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/黑狐影视.json",
-      "file": "ext-json/黑狐影视-5e6ed0a0ae1a.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃奇优┃影视2",
-      "key": "csp_奇优3",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/奇优影视.json",
-      "file": "ext-json/奇优影视-62ccabb3b114.json",
       "status": "downloaded"
     },
     {
@@ -2946,48 +2888,30 @@
       "status": "downloaded"
     },
     {
-      "name": "🌾┃VOF┃高清2",
-      "key": "csp_voflix2",
+      "name": "🦝┃黑狐┃影视2",
+      "key": "csp_黑狐2",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/voflix.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 270"
-    },
-    {
-      "name": "📚少儿┃教育2",
-      "key": "少儿教育2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/少儿教育.json",
-      "file": "ext-json/少儿教育-7be1c003896e.json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/黑狐影视.json",
+      "file": "ext-json/黑狐影视-5e6ed0a0ae1a.json",
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃┃YYDS┃影视2",
-      "key": "csp_兔年2",
+      "name": "好影快看(XYQH)",
+      "key": "csp_XYQHiker_好影快看",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/YYDS影视.json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/好影快看.json",
       "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 459"
+      "error": "Expected double-quoted property name in JSON at position 44"
     },
     {
-      "name": "💋┃搭讪┃教程2",
-      "key": "csp_Bili_dashan2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/搭讪.json",
-      "file": "ext-json/搭讪-bbdfaab4ca82.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃球队┃球星2",
-      "key": "csp_Bili_FBqx2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/球队.json",
-      "file": "ext-json/球队-153d88c0c1e7.json",
+      "name": "🐟斗鱼┃直播2",
+      "key": "斗鱼js2",
+      "category": "js",
+      "type": "js",
+      "url": "https://ztha.top/TVBox/lib/斗鱼直播.js",
+      "file": "js/斗鱼直播-15111c912b24.js",
       "status": "downloaded"
     },
     {
@@ -3000,12 +2924,66 @@
       "error": "Unexpected token '/', \"//https://\"... is not valid JSON"
     },
     {
+      "name": "🅱️┃┃YYDS┃影视2",
+      "key": "csp_兔年2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/YYDS影视.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 459"
+    },
+    {
+      "name": "🅱️┃奇优┃影视2",
+      "key": "csp_奇优3",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/奇优影视.json",
+      "file": "ext-json/奇优影视-62ccabb3b114.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "📚少儿┃教育2",
+      "key": "少儿教育2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/少儿教育.json",
+      "file": "ext-json/少儿教育-7be1c003896e.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🌾┃VOF┃高清2",
+      "key": "csp_voflix2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/voflix.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 270"
+    },
+    {
+      "name": "💋┃搭讪┃教程2",
+      "key": "csp_Bili_dashan2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/搭讪.json",
+      "file": "ext-json/搭讪-bbdfaab4ca82.json",
+      "status": "downloaded"
+    },
+    {
       "name": "🅱️┃幼儿┃教育2",
       "key": "csp_Bili_youer2",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/幼儿.json",
       "file": "ext-json/幼儿-3d27d019a34e.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🅱️┃球队┃球星2",
+      "key": "csp_Bili_FBqx2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/球队.json",
+      "file": "ext-json/球队-153d88c0c1e7.json",
       "status": "downloaded"
     },
     {
@@ -3036,15 +3014,6 @@
       "status": "downloaded"
     },
     {
-      "name": "🍁┃久久┃影视2",
-      "key": "XYQH_JOJO2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/jojo.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 448"
-    },
-    {
       "name": "⛈┃素白白┃影视2",
       "key": "csp_XYQ素白白2",
       "category": "jar",
@@ -3060,6 +3029,24 @@
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/c/评书.json",
       "file": "ext-json/评书-f0e7e9ae6fdc.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🍁┃久久┃影视2",
+      "key": "XYQH_JOJO2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/jojo.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 448"
+    },
+    {
+      "name": "动漫 | 爱弹幕[js]",
+      "key": "drpy_js_爱弹幕",
+      "category": "js",
+      "type": "js",
+      "url": "https://www.yingm.cc/dm/js/爱弹幕.js",
+      "file": "js/爱弹幕-7419e9c0927c.js",
       "status": "downloaded"
     },
     {
@@ -3081,21 +3068,21 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃午舞┃影视2",
-      "key": "csp_午舞2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/五五影视.json",
-      "file": "ext-json/五五影视-fe9e7b7fdfcc.json",
-      "status": "downloaded"
-    },
-    {
       "name": "🧼┃奇优┃影院2",
       "key": "csp_奇优4",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/奇优影院.json",
       "file": "ext-json/奇优影院-86330a85d866.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🅱️┃午舞┃影视2",
+      "key": "csp_午舞2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/五五影视.json",
+      "file": "ext-json/五五影视-fe9e7b7fdfcc.json",
       "status": "downloaded"
     },
     {
@@ -3117,21 +3104,12 @@
       "error": "Expected double-quoted property name in JSON at position 273"
     },
     {
-      "name": "🐯虎牙直播(XYQH)",
-      "key": "csp_XYQHiker_虎牙直播",
+      "name": "🅱️┃相声┃小品2",
+      "key": "csp_Bili_xiangsh2",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/虎牙直播.json",
-      "file": "ext-json/虎牙直播-f66cc1eb3205.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃高中┃教育2",
-      "key": "csp_Bili_gaozxx2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/高中.json",
-      "file": "ext-json/高中-521dee988c80.json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/相声.json",
+      "file": "ext-json/相声-bb69afbcb186.json",
       "status": "downloaded"
     },
     {
@@ -3144,30 +3122,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃相声┃小品2",
-      "key": "csp_Bili_xiangsh2",
+      "name": "🅱️┃高中┃教育2",
+      "key": "csp_Bili_gaozxx2",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/相声.json",
-      "file": "ext-json/相声-bb69afbcb186.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🏵┃韩剧┃高清2",
-      "key": "csp_hanjulao2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/hanjulao.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 82"
-    },
-    {
-      "name": "🎦┃VS┃影院2",
-      "key": "csp_XYQHiker_VSYY2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/VS影院.json",
-      "file": "ext-json/VS影院-e8c4836b2542.json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/高中.json",
+      "file": "ext-json/高中-521dee988c80.json",
       "status": "downloaded"
     },
     {
@@ -3180,6 +3140,24 @@
       "status": "downloaded"
     },
     {
+      "name": "🏵┃韩剧┃高清2",
+      "key": "csp_hanjulao2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/hanjulao.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 82"
+    },
+    {
+      "name": "🐯虎牙直播(XYQH)",
+      "key": "csp_XYQHiker_虎牙直播",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/虎牙直播.json",
+      "file": "ext-json/虎牙直播-f66cc1eb3205.json",
+      "status": "downloaded"
+    },
+    {
       "name": "🔥┃热播┃之家2",
       "key": "cc_热播之家2",
       "category": "jar",
@@ -3189,12 +3167,30 @@
       "status": "downloaded"
     },
     {
+      "name": "🎦┃VS┃影院2",
+      "key": "csp_XYQHiker_VSYY2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/xyq/VS影院.json",
+      "file": "ext-json/VS影院-e8c4836b2542.json",
+      "status": "downloaded"
+    },
+    {
       "name": "📻┃相声┃合集2",
       "key": "cc_相声2",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/c/相声.json",
       "file": "ext-json/相声-7f2cfde3d104.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🅱️┃348┃影视2",
+      "key": "csp_日后2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/348影视.json",
+      "file": "ext-json/348影视-7b79b6fff766.json",
       "status": "downloaded"
     },
     {
@@ -3216,15 +3212,6 @@
       "status": "downloaded"
     },
     {
-      "name": "🅱️┃348┃影视2",
-      "key": "csp_日后2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/hccx/348影视.json",
-      "file": "ext-json/348影视-7b79b6fff766.json",
-      "status": "downloaded"
-    },
-    {
       "name": "🅱️┃苹果┃影视2",
       "key": "csp_苹果2",
       "category": "jar",
@@ -3234,48 +3221,12 @@
       "error": "Expected double-quoted property name in JSON at position 726"
     },
     {
-      "name": "❤️｜我的┃阿里2",
-      "key": "myali2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://v6.gh-proxy.org/https://github.com/chitue/dongliTV/blob/main/config/myali.json",
-      "file": "ext-json/myali-3b027ddec0a1.json",
-      "status": "downloaded"
-    },
-    {
       "name": "WebDAV2",
       "key": "WebDAV3",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/webdav.json",
       "file": "ext-json/webdav-ce5558bd3854.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐅小脑斧┃教育小学",
-      "key": "小学课堂3",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/小学课堂.json",
-      "file": "ext-json/小学课堂-e238b7b8d956.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "💝分享农民",
-      "key": "分享农民",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/XBPQ/分享农民.json",
-      "file": "ext-json/分享农民-c4e707312efd.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "搜索 | 豆瓣[jar]",
-      "key": "豆瓣",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/json/douban.json",
-      "file": "ext-json/douban-12f723eb612c.json",
       "status": "downloaded"
     },
     {
@@ -3288,6 +3239,33 @@
       "status": "downloaded"
     },
     {
+      "name": "🐅小脑斧┃教育小学",
+      "key": "小学课堂3",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/小学课堂.json",
+      "file": "ext-json/小学课堂-e238b7b8d956.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "搜索 | 豆瓣[jar]",
+      "key": "豆瓣",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/json/douban.json",
+      "file": "ext-json/douban-12f723eb612c.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "💝分享农民",
+      "key": "分享农民",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/XBPQ/分享农民.json",
+      "file": "ext-json/分享农民-c4e707312efd.json",
+      "status": "downloaded"
+    },
+    {
       "name": "🐅小脑斧┃教育初中",
       "key": "初中课堂4",
       "category": "jar",
@@ -3297,21 +3275,39 @@
       "status": "downloaded"
     },
     {
-      "name": "🏬｜商店｜更新2",
-      "key": "商店3",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://v6.gh-proxy.org/https://github.com/chitue/dongliTV/blob/main/config/market.json",
-      "file": "ext-json/market-bd1dd42bd192.json",
-      "status": "downloaded"
-    },
-    {
       "name": "✨白羊短剧✨乐哥甄选✨",
       "key": "✨白羊短剧✨",
       "category": "jar",
       "type": "ext-json",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/白羊短剧.json",
       "file": "ext-json/白羊短剧-8373af8498c0.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "✨唐人街短剧✨乐哥甄选✨",
+      "key": "✨唐人街影院✨",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/唐人街短剧.json",
+      "file": "ext-json/唐人街短剧-cf548b8ca274.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "✨老王短剧✨乐哥甄选✨",
+      "key": "✨老王影院✨",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/老王短剧.json",
+      "file": "ext-json/老王短剧-ddff2d896040.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "✨微云短剧✨乐哥甄选✨",
+      "key": "✨微云影视✨",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/微云短剧.json",
+      "file": "ext-json/微云短剧-41eb8a2e25c2.json",
       "status": "downloaded"
     },
     {
@@ -3342,33 +3338,6 @@
       "status": "downloaded"
     },
     {
-      "name": "🐠斗鱼直播(XYQH)",
-      "key": "csp_XYQHiker_斗鱼直播",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/斗鱼直播.json",
-      "file": "ext-json/斗鱼直播-bedaddd36099.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "✨老王短剧✨乐哥甄选✨",
-      "key": "✨老王影院✨",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/老王短剧.json",
-      "file": "ext-json/老王短剧-ddff2d896040.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "✨一起看短剧✨乐哥甄选✨",
-      "key": "✨一起看✨",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/一起看短剧.json",
-      "file": "ext-json/一起看短剧-4e258495b50b.json",
-      "status": "downloaded"
-    },
-    {
       "name": "AGE动漫(XYQH)",
       "key": "csp_XYQHiker_age动漫",
       "category": "jar",
@@ -3378,12 +3347,39 @@
       "error": "Expected double-quoted property name in JSON at position 671"
     },
     {
-      "name": "✨微云短剧✨乐哥甄选✨",
-      "key": "✨微云影视✨",
+      "name": "🏬｜商店｜更新2",
+      "key": "商店3",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/微云短剧.json",
-      "file": "ext-json/微云短剧-41eb8a2e25c2.json",
+      "url": "https://v6.gh-proxy.org/https://github.com/chitue/dongliTV/blob/main/config/market.json",
+      "file": "ext-json/market-bd1dd42bd192.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "关注公众号【乐哥影视】",
+      "key": "應用商店",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/lib/market.json",
+      "file": "ext-json/market-51d46eb9a5db.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "❤️｜我的┃阿里2",
+      "key": "myali2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://v6.gh-proxy.org/https://github.com/chitue/dongliTV/blob/main/config/myali.json",
+      "file": "ext-json/myali-3b027ddec0a1.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🐠斗鱼直播(XYQH)",
+      "key": "csp_XYQHiker_斗鱼直播",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/斗鱼直播.json",
+      "file": "ext-json/斗鱼直播-bedaddd36099.json",
       "status": "downloaded"
     },
     {
@@ -3405,15 +3401,6 @@
       "status": "downloaded"
     },
     {
-      "name": "✨唐人街短剧✨乐哥甄选✨",
-      "key": "✨唐人街影院✨",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/唐人街短剧.json",
-      "file": "ext-json/唐人街短剧-cf548b8ca274.json",
-      "status": "downloaded"
-    },
-    {
       "name": "🐅小脑斧┃AList网盘",
       "key": "csp_AList2",
       "category": "jar",
@@ -3429,6 +3416,15 @@
       "type": "ext-json",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/高中课堂.json",
       "file": "ext-json/高中课堂-4bd0a3eb0f67.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "✨网飞短剧✨乐哥甄选✨",
+      "key": "✨网飞短剧✨",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/网飞短剧.json",
+      "file": "ext-json/网飞短剧-13c9bed5cade.json",
       "status": "downloaded"
     },
     {
@@ -3477,21 +3473,12 @@
       "status": "downloaded"
     },
     {
-      "name": "关注公众号【乐哥影视】",
-      "key": "應用商店",
+      "name": "✨天龙短剧✨乐哥甄选✨",
+      "key": "✨天龙影院✨",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/lib/market.json",
-      "file": "ext-json/market-51d46eb9a5db.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "✨网飞短剧✨乐哥甄选✨",
-      "key": "✨网飞短剧✨",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/网飞短剧.json",
-      "file": "ext-json/网飞短剧-13c9bed5cade.json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/天龙短剧.json",
+      "file": "ext-json/天龙短剧-a2e6a9b22fe3.json",
       "status": "downloaded"
     },
     {
@@ -3504,6 +3491,15 @@
       "error": "Expected double-quoted property name in JSON at position 492"
     },
     {
+      "name": "✨一起看短剧✨乐哥甄选✨",
+      "key": "✨一起看✨",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/一起看短剧.json",
+      "file": "ext-json/一起看短剧-4e258495b50b.json",
+      "status": "downloaded"
+    },
+    {
       "name": "低端影视(XYQH)",
       "key": "csp_XYQHiker_低端影视",
       "category": "jar",
@@ -3513,30 +3509,21 @@
       "error": "Expected double-quoted property name in JSON at position 489"
     },
     {
+      "name": "✨追剧短剧2✨乐哥甄选✨",
+      "key": "追剧网1",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/追剧短剧2.json",
+      "file": "ext-json/追剧短剧2-10f3e0f237fd.json",
+      "status": "downloaded"
+    },
+    {
       "name": "✨量子短剧✨乐哥甄选✨",
       "key": "✨量子影视✨",
       "category": "jar",
       "type": "ext-json",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/量子短剧.json",
       "file": "ext-json/量子短剧-607355077bfa.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "✨天龙短剧✨乐哥甄选✨",
-      "key": "✨天龙影院✨",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/天龙短剧.json",
-      "file": "ext-json/天龙短剧-a2e6a9b22fe3.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "飞快影视",
-      "key": "飞快影视",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://clun.top/js/s/飞快.json",
-      "file": "ext-json/飞快-237813c8c3a2.json",
       "status": "downloaded"
     },
     {
@@ -3549,30 +3536,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🧑🏻农民影视",
-      "key": "csp_XYQHiker_农民影视",
+      "name": "🐅小脑斧┃戏曲网",
+      "key": "戏曲杂苑",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/农民影视.json",
-      "file": "ext-json/农民影视-8b94a87ec06d.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "✨追剧短剧2✨乐哥甄选✨",
-      "key": "追剧网1",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/追剧短剧2.json",
-      "file": "ext-json/追剧短剧2-10f3e0f237fd.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "阿里 | up云搜[jar]",
-      "key": "UP云搜",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/token.json",
-      "file": "ext-json/token-b1c66b214a43.json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/哔哩戏曲.json",
+      "file": "ext-json/哔哩戏曲-8069e5741cd5.json",
       "status": "downloaded"
     },
     {
@@ -3594,6 +3563,15 @@
       "status": "downloaded"
     },
     {
+      "name": "阿里 | up云搜[jar]",
+      "key": "UP云搜",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/token.json",
+      "file": "ext-json/token-b1c66b214a43.json",
+      "status": "downloaded"
+    },
+    {
       "name": "🅱️┃好戏┃影视2",
       "key": "csp_好戏2",
       "category": "jar",
@@ -3603,21 +3581,21 @@
       "status": "downloaded"
     },
     {
-      "name": "🐅小脑斧┃戏曲网",
-      "key": "戏曲杂苑",
+      "name": "🧑🏻农民影视",
+      "key": "csp_XYQHiker_农民影视",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/哔哩戏曲.json",
-      "file": "ext-json/哔哩戏曲-8069e5741cd5.json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/农民影视.json",
+      "file": "ext-json/农民影视-8b94a87ec06d.json",
       "status": "downloaded"
     },
     {
-      "name": "快映 • APP",
-      "key": "快映fox",
+      "name": "飞快影视",
+      "key": "飞快影视",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/json/ky4kbgq7b273.json",
-      "file": "ext-json/ky4kbgq7b273-9b245ad28632.json",
+      "url": "https://clun.top/js/s/飞快.json",
+      "file": "ext-json/飞快-237813c8c3a2.json",
       "status": "downloaded"
     },
     {
@@ -3630,12 +3608,30 @@
       "status": "downloaded"
     },
     {
-      "name": "✨八戒短剧✨乐哥甄选✨",
-      "key": "✨八戒短剧✨",
+      "name": "快映 • APP",
+      "key": "快映fox",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/八戒短剧.json",
-      "file": "ext-json/八戒短剧-e8c0b5a19bfa.json",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/json/ky4kbgq7b273.json",
+      "file": "ext-json/ky4kbgq7b273-9b245ad28632.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🐅小脑斧┃教育儿童",
+      "key": "少儿教育4",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/少儿教育.json",
+      "file": "ext-json/少儿教育-4c697d737e4f.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🐅小脑斧┃相声小品",
+      "key": "相声小品",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/哔哩相声.json",
+      "file": "ext-json/哔哩相声-e58eaa510f45.json",
       "status": "downloaded"
     },
     {
@@ -3684,12 +3680,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🐅小脑斧┃教育儿童",
-      "key": "少儿教育4",
+      "name": "✨八戒短剧✨乐哥甄选✨",
+      "key": "✨八戒短剧✨",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/少儿教育.json",
-      "file": "ext-json/少儿教育-4c697d737e4f.json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/八戒短剧.json",
+      "file": "ext-json/八戒短剧-e8c0b5a19bfa.json",
       "status": "downloaded"
     },
     {
@@ -3702,48 +3698,12 @@
       "error": "Expected double-quoted property name in JSON at position 429"
     },
     {
-      "name": "🐅小脑斧┃相声小品",
-      "key": "相声小品",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/lib/哔哩相声.json",
-      "file": "ext-json/哔哩相声-e58eaa510f45.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "✨明星短剧✨乐哥甄选✨",
-      "key": "✨明星短剧✨",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/明星短剧.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 1276"
-    },
-    {
-      "name": "爱看电影(XYQH)",
-      "key": "csp_XYQHiker_爱看电影",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/爱看电影.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 505"
-    },
-    {
       "name": "✨追剧短剧✨乐哥甄选✨",
       "key": "✨追剧网✨",
       "category": "jar",
       "type": "ext-json",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/追剧短剧.json",
       "file": "ext-json/追剧短剧-ca805c80d22e.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "📚外语┃教育",
-      "key": "学外语",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://tv.xn--11x555b.top/lib/waiyu.json",
-      "file": "ext-json/waiyu-4832d691ec57.json",
       "status": "downloaded"
     },
     {
@@ -3756,13 +3716,22 @@
       "status": "downloaded"
     },
     {
-      "name": "🧲哔嘀影视",
-      "key": "csp_XYQHiker_哔嘀影视",
+      "name": "爱看电影(XYQH)",
+      "key": "csp_XYQHiker_爱看电影",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/h/哔嘀影视.json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/爱看电影.json",
       "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 291"
+      "error": "Expected double-quoted property name in JSON at position 505"
+    },
+    {
+      "name": "✨明星短剧✨乐哥甄选✨",
+      "key": "✨明星短剧✨",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/json/明星短剧.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 1276"
     },
     {
       "name": "✨PTT短剧✨乐哥甄选✨",
@@ -3783,13 +3752,13 @@
       "status": "downloaded"
     },
     {
-      "name": "👩‍🌾农民",
-      "key": "农民",
+      "name": "🧲哔嘀影视",
+      "key": "csp_XYQHiker_哔嘀影视",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/yoursmile66/TVBox/main/json/农民影视.json",
-      "file": "ext-json/农民影视-eb92e3bc91ed.json",
-      "status": "downloaded"
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/h/哔嘀影视.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 291"
     },
     {
       "name": "影视解说",
@@ -3801,13 +3770,13 @@
       "status": "downloaded"
     },
     {
-      "name": "🐧企鹅体育",
-      "key": "csp_XPath_企鹅体育3",
+      "name": "📚外语┃教育",
+      "key": "学外语",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://gitlab.com/fantaiying/ext/-/raw/main/企鹅直播.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 267"
+      "url": "https://tv.xn--11x555b.top/lib/waiyu.json",
+      "file": "ext-json/waiyu-4832d691ec57.json",
+      "status": "downloaded"
     },
     {
       "name": "戏曲",
@@ -3816,6 +3785,15 @@
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/larry-biu/tvbox-config/main/assets/bili-0-29a4ac47727bfdd8.json",
       "file": "ext-json/bili-0-29a4ac47727bfdd8-83a1af737189.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "👩‍🌾农民",
+      "key": "农民",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/yoursmile66/TVBox/main/json/农民影视.json",
+      "file": "ext-json/农民影视-eb92e3bc91ed.json",
       "status": "downloaded"
     },
     {
@@ -3828,21 +3806,21 @@
       "status": "downloaded"
     },
     {
+      "name": "🧲磁力熊",
+      "key": "csp_XYQHiker_磁力熊",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/h/磁力熊.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 415"
+    },
+    {
       "name": "演唱会",
       "key": "演唱会",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/larry-biu/tvbox-config/main/assets/bili-2-b8e41005a21b6d71.json",
       "file": "ext-json/bili-2-b8e41005a21b6d71-6117469fca3b.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱哔哔┃合集2",
-      "key": "Bili7",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/bilibili.json",
-      "file": "ext-json/bilibili-93d943e0fa56.json",
       "status": "downloaded"
     },
     {
@@ -3855,13 +3833,13 @@
       "error": "Expected double-quoted property name in JSON at position 467"
     },
     {
-      "name": "🧲磁力熊",
-      "key": "csp_XYQHiker_磁力熊",
+      "name": "🐧企鹅体育",
+      "key": "csp_XPath_企鹅体育3",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/h/磁力熊.json",
+      "url": "https://gitlab.com/fantaiying/ext/-/raw/main/企鹅直播.json",
       "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 415"
+      "error": "Expected double-quoted property name in JSON at position 267"
     },
     {
       "name": "📚高中┃课堂6",
@@ -3870,15 +3848,6 @@
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/高中课堂.json",
       "file": "ext-json/高中课堂-af1773d8fd17.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🌈宝盒VIP专享",
-      "key": "csp_XBPQ_6V",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/h/6Vip.json",
-      "file": "ext-json/6Vip-40d822dc1fb6.json",
       "status": "downloaded"
     },
     {
@@ -3891,21 +3860,21 @@
       "status": "downloaded"
     },
     {
-      "name": "导航www.蜗牛.top",
-      "key": "woniu",
+      "name": "🌈宝盒VIP专享",
+      "key": "csp_XBPQ_6V",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://tv.xn--11x555b.top/4K/json/wnkj.json",
-      "file": "ext-json/wnkj-39c477aa8fc4.json",
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/h/6Vip.json",
+      "file": "ext-json/6Vip-40d822dc1fb6.json",
       "status": "downloaded"
     },
     {
-      "name": "仅限个人试用测试，禁传播贩卖，请24小时后删除",
-      "key": "豆瓣3",
+      "name": "🅱哔哔┃合集2",
+      "key": "Bili7",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://tv.xn--11x555b.top/4K/json/wnkj.json",
-      "file": "ext-json/wnkj-39c477aa8fc4.json",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/bilibili.json",
+      "file": "ext-json/bilibili-93d943e0fa56.json",
       "status": "downloaded"
     },
     {
@@ -3918,12 +3887,12 @@
       "status": "downloaded"
     },
     {
-      "name": "💥｜荐片｜P2P",
-      "key": "jianpian",
+      "name": "仅限个人试用测试，禁传播贩卖，请24小时后删除",
+      "key": "豆瓣3",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/config/jianpian.json",
-      "file": "ext-json/jianpian-963afd699a37.json",
+      "url": "https://tv.xn--11x555b.top/4K/json/wnkj.json",
+      "file": "ext-json/wnkj-39c477aa8fc4.json",
       "status": "downloaded"
     },
     {
@@ -3945,13 +3914,22 @@
       "error": "Expected double-quoted property name in JSON at position 911"
     },
     {
-      "name": "🔭去看吧动漫(XYQH)",
-      "key": "csp_XYQHiker_去看吧动漫",
+      "name": "导航www.蜗牛.top",
+      "key": "woniu",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/去看吧动漫.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 460"
+      "url": "https://tv.xn--11x555b.top/4K/json/wnkj.json",
+      "file": "ext-json/wnkj-39c477aa8fc4.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "💥｜荐片｜P2P",
+      "key": "jianpian",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/config/jianpian.json",
+      "file": "ext-json/jianpian-963afd699a37.json",
+      "status": "downloaded"
     },
     {
       "name": "🌸樱花动漫(XYQH)",
@@ -3963,6 +3941,15 @@
       "error": "Expected double-quoted property name in JSON at position 542"
     },
     {
+      "name": "🔭去看吧动漫(XYQH)",
+      "key": "csp_XYQHiker_去看吧动漫",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/去看吧动漫.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 460"
+    },
+    {
       "name": "🛎风铃动漫(XYQH)",
       "key": "csp_XYQHiker_风铃动漫",
       "category": "jar",
@@ -3970,6 +3957,24 @@
       "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/风铃动漫.json",
       "status": "failed",
       "error": "Expected double-quoted property name in JSON at position 475"
+    },
+    {
+      "name": "🐰兔小贝2(XYQH)",
+      "key": "csp_XYQHiker_兔小贝2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/兔小贝2.json",
+      "file": "ext-json/兔小贝2-569d2faa0b2e.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🙀嗷呜动漫(XYQH)",
+      "key": "csp_XYQHiker_嗷呜动漫",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/嗷呜动漫.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 814"
     },
     {
       "name": "👶🏻播视童趣(XYQH)",
@@ -3990,13 +3995,13 @@
       "error": "Expected double-quoted property name in JSON at position 510"
     },
     {
-      "name": "🙀嗷呜动漫(XYQH)",
-      "key": "csp_XYQHiker_嗷呜动漫",
+      "name": "🎻戏曲多多",
+      "key": "csp_XYQHiker_戏曲多多",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/嗷呜动漫.json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/戏曲多多.json",
       "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 814"
+      "error": "Expected double-quoted property name in JSON at position 1316"
     },
     {
       "name": "🐰兔小贝(XYQH)",
@@ -4008,48 +4013,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🎻戏曲多多",
-      "key": "csp_XYQHiker_戏曲多多",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/戏曲多多.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 1316"
-    },
-    {
       "name": "🐞哔哩综合",
       "key": "csp_Bili3",
       "category": "jar",
       "type": "ext-json",
       "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/biliext/Bili.json",
       "file": "ext-json/Bili-c1da6e13a55b.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐞哔哩初中",
-      "key": "csp_Bili初中",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/biliext/初中课堂.json",
-      "file": "ext-json/初中课堂-785be76e6ef1.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐰兔小贝2(XYQH)",
-      "key": "csp_XYQHiker_兔小贝2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/兔小贝2.json",
-      "file": "ext-json/兔小贝2-569d2faa0b2e.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🐞哔哩高中",
-      "key": "csp_Bili高中",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/biliext/高中课堂.json",
-      "file": "ext-json/高中课堂-12d4405950eb.json",
       "status": "downloaded"
     },
     {
@@ -4062,12 +4031,12 @@
       "status": "downloaded"
     },
     {
-      "name": "🐞哔哩少儿",
-      "key": "csp_Bili少儿",
+      "name": "🐞哔哩初中",
+      "key": "csp_Bili初中",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/biliext/少儿教育.json",
-      "file": "ext-json/少儿教育-a15dae07c65e.json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/biliext/初中课堂.json",
+      "file": "ext-json/初中课堂-785be76e6ef1.json",
       "status": "downloaded"
     },
     {
@@ -4080,6 +4049,33 @@
       "status": "downloaded"
     },
     {
+      "name": "🐞哔哩高中",
+      "key": "csp_Bili高中",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/biliext/高中课堂.json",
+      "file": "ext-json/高中课堂-12d4405950eb.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "🐞哔哩少儿",
+      "key": "csp_Bili少儿",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/biliext/少儿教育.json",
+      "file": "ext-json/少儿教育-a15dae07c65e.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "动漫 | 奇米动漫[js]",
+      "key": "drpy_js_奇米动漫",
+      "category": "js",
+      "type": "js",
+      "url": "https://www.yingm.cc/dm/js/奇米动漫.js",
+      "file": "js/奇米动漫-6e6fa145e6e5.js",
+      "status": "downloaded"
+    },
+    {
       "name": "来看｜影视2",
       "key": "来看影视2",
       "category": "jar",
@@ -4089,12 +4085,30 @@
       "error": "Expected double-quoted property name in JSON at position 663"
     },
     {
-      "name": "樱花｜动漫",
-      "key": "樱花动漫",
+      "name": "☀农民🔹影拭",
+      "key": "农民影视",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/anime/json/YHDM.json",
-      "file": "ext-json/YHDM-b40458f406dc.json",
+      "url": "https://7337.kstore.vip/xw/lib/农民影视.json",
+      "file": "ext-json/农民影视-a6f7e635ec36.json",
+      "status": "downloaded"
+    },
+    {
+      "name": "剧圈｜影视",
+      "key": "剧圈影视",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/json/JQYS.json",
+      "status": "failed",
+      "error": "Expected double-quoted property name in JSON at position 546"
+    },
+    {
+      "name": "🅱️哔哩🔹合集",
+      "key": "哔哩哔哩2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://7337.kstore.vip/xw/js/bili.json",
+      "file": "ext-json/bili-f663fab451ec.json",
       "status": "downloaded"
     },
     {
@@ -4116,38 +4130,20 @@
       "status": "downloaded"
     },
     {
-      "name": "剧圈｜影视",
-      "key": "剧圈影视",
+      "name": "樱花｜动漫",
+      "key": "樱花动漫",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/json/JQYS.json",
-      "status": "failed",
-      "error": "Expected double-quoted property name in JSON at position 546"
-    },
-    {
-      "name": "☀农民🔹影拭",
-      "key": "农民影视",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://7337.kstore.vip/xw/lib/农民影视.json",
-      "file": "ext-json/农民影视-a6f7e635ec36.json",
+      "url": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/anime/json/YHDM.json",
+      "file": "ext-json/YHDM-b40458f406dc.json",
       "status": "downloaded"
     },
     {
-      "name": "🅱️哔哩🔹合集",
-      "key": "哔哩哔哩2",
+      "name": "🌸┃AEG┃动漫",
+      "key": "csp_XYQHiker_age动漫2",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://7337.kstore.vip/xw/js/bili.json",
-      "file": "ext-json/bili-f663fab451ec.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🌽┃韩剧┃在线",
-      "key": "韩剧在线",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://www.iyouhun.com/tv/json/json/韩剧在线.json",
+      "url": "https://www.iyouhun.com/tv/json/json/age.json",
       "status": "failed",
       "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
     },
@@ -4161,15 +4157,6 @@
       "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
     },
     {
-      "name": "🅱️┃哔哩┃少儿",
-      "key": "哔哩少儿",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://www.iyouhun.com/tv/json/json/sejy.json",
-      "status": "failed",
-      "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
-    },
-    {
       "name": "🌸┃路漫┃动漫",
       "key": "csp_XYQHiker_路漫漫2",
       "category": "jar",
@@ -4179,29 +4166,11 @@
       "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
     },
     {
-      "name": "🌸┃巴士┃动漫",
-      "key": "csp_XYQHiker_动漫巴士2",
+      "name": "🌽┃韩剧┃在线",
+      "key": "韩剧在线",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://www.iyouhun.com/tv/json/json/动漫巴士.json",
-      "status": "failed",
-      "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
-    },
-    {
-      "name": "快映 • APP2",
-      "key": "快映fox2",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://qist.wyfc.qzz.io/json/ky4kbgq7b273.json",
-      "file": "ext-json/ky4kbgq7b273-66f90b18e2b9.json",
-      "status": "downloaded"
-    },
-    {
-      "name": "🅱️┃哔哩┃健身",
-      "key": "哔哩健身",
-      "category": "jar",
-      "type": "ext-json",
-      "url": "https://www.iyouhun.com/tv/json/json/bili.json",
+      "url": "https://www.iyouhun.com/tv/json/json/韩剧在线.json",
       "status": "failed",
       "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
     },
@@ -4215,13 +4184,22 @@
       "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
     },
     {
-      "name": "💎┃VIP┃影视",
-      "key": "SVIP影视",
+      "name": "🅱️┃哔哩┃少儿",
+      "key": "哔哩少儿",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://www.iyouhun.com/tv/json/json/vip.json",
+      "url": "https://www.iyouhun.com/tv/json/json/sejy.json",
       "status": "failed",
       "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+    },
+    {
+      "name": "快映 • APP2",
+      "key": "快映fox2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://qist.wyfc.qzz.io/json/ky4kbgq7b273.json",
+      "file": "ext-json/ky4kbgq7b273-66f90b18e2b9.json",
+      "status": "downloaded"
     },
     {
       "name": "🅱️┃哔哩┃合集3",
@@ -4242,11 +4220,11 @@
       "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
     },
     {
-      "name": "🌸┃AEG┃动漫",
-      "key": "csp_XYQHiker_age动漫2",
+      "name": "🅱️┃哔哩┃健身",
+      "key": "哔哩健身",
       "category": "jar",
       "type": "ext-json",
-      "url": "https://www.iyouhun.com/tv/json/json/age.json",
+      "url": "https://www.iyouhun.com/tv/json/json/bili.json",
       "status": "failed",
       "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
     },
@@ -4258,6 +4236,24 @@
       "url": "https://cnb.cool/fish2035/xs/-/git/raw/main/XYQHiker/剧圈影视.json",
       "status": "failed",
       "error": "Expected double-quoted property name in JSON at position 546"
+    },
+    {
+      "name": "💎┃VIP┃影视",
+      "key": "SVIP影视",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://www.iyouhun.com/tv/json/json/vip.json",
+      "status": "failed",
+      "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+    },
+    {
+      "name": "🌸┃巴士┃动漫",
+      "key": "csp_XYQHiker_动漫巴士2",
+      "category": "jar",
+      "type": "ext-json",
+      "url": "https://www.iyouhun.com/tv/json/json/动漫巴士.json",
+      "status": "failed",
+      "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
     }
   ]
 }
