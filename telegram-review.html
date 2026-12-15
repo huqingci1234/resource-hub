@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102039"><title>尤湖沿科技｜资源审核后台</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d2939;background:#f4f6f9}*{box-sizing:border-box}body{margin:0;padding:18px 12px 48px}.wrap{max-width:960px;margin:auto}header{padding:8px 2px 16px}h1{font-size:24px;margin:0 0 5px}.muted,.hint{color:#667085;font-size:13px;line-height:1.7}.panel,.item{background:#fff;border:1px solid #e2e7ef;border-radius:15px;padding:16px;margin:12px 0}.panel h2{font-size:17px;margin:0 0 12px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #d5dce6;border-radius:9px;font:inherit;background:#fff}textarea{min-height:82px;resize:vertical}button{border:0;border-radius:9px;padding:10px 14px;background:#235eb8;color:#fff;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#edf2f8;color:#344054}button.danger{background:#fff0ed;color:#a33b2b}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{padding:10px 12px;border-radius:9px;background:#edf6ff;color:#24527d;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{background:#fff0ed;color:#9b3529}.item h3{font-size:17px;margin:0 0 5px}.item p{white-space:pre-wrap;overflow-wrap:anywhere}.source{display:inline-block;color:#2867c7;font-size:13px;margin:4px 0 10px}.pill{display:inline-block;background:#fff3d7;color:#805600;border-radius:20px;padding:3px 9px;font-size:11px;margin-right:6px}.hidden{display:none!important}.item textarea{min-height:74px}.item .actions button{flex:1}.approved-item{border-top:1px solid #edf0f4;padding:12px 0}.approved-item:first-child{border-top:0}.approved-item strong{display:block}.approved-item .actions{margin-top:7px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}.small{font-size:12px}@media(max-width:600px){.row{grid-template-columns:1fr}.actions{display:grid;grid-template-columns:1fr}.actions button{width:100%}body{padding:12px 9px 36px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>尤湖沿科技｜资源审核后台</h1><div class="muted">公开访客只读已发布资源；管理员登录后可审核、编辑、删除和发布。Telegram 原帖地址只存于受权限保护的私有来源表。</div></header>
+<section class="panel" id="loginPanel">
+<h2>管理员登录</h2>
+<div class="field"><label for="email">管理员邮箱</label><input id="email" type="email" autocomplete="username" placeholder="输入已开通的管理员账号"></div>
+<div class="field"><label for="password">密码</label><input id="password" type="password" autocomplete="current-password" placeholder="管理员密码"></div>
+<div class="hint">仅使用已有管理员账号，不开放访客注册。密码由 Neon Auth 验证，不会写入资源库。</div>
+<div class="actions"><button id="login">登录后台</button></div>
+<div id="loginStatus" class="status">等待管理员登录。</div>
+</section>
+<section class="panel hidden" id="dashboard">
+<div class="topbar"><div><h2>资源管理</h2><div class="muted" id="counts">正在加载…</div></div><button class="secondary" id="logout">退出登录</button></div>
+<div class="actions"><button class="secondary" id="refresh">刷新资源</button><button id="newResource">新增资源</button></div>
+<div id="dashboardStatus" class="status">已连接资源数据库。</div>
+</section>
+<section class="panel hidden" id="pendingPanel"><h2>待审核资源</h2><div id="pending"></div></section>
+<section class="panel hidden" id="publishedPanel"><h2>已发布 / 其他资源</h2><div id="published"></div></section>
+<section class="panel hidden" id="editorPanel">
+<h2 id="editorTitle">新增资源</h2>
+<input id="editId" type="hidden">
+<div class="row"><div class="field"><label>资源名称 *</label><input id="title" maxlength="120" placeholder="资源名称"></div><div class="field"><label>分类</label><input id="category" maxlength="80" placeholder="安卓 / 安卓 TV、Windows、GitHub 开源等"></div></div>
+<div class="field"><label>简介</label><textarea id="summary" maxlength="500" placeholder="简短介绍"></textarea></div>
+<div class="field"><label>详细内容 / 更新说明</label><textarea id="content" maxlength="20000" placeholder="资源说明、更新日志"></textarea></div>
+<div class="row"><div class="field"><label>发布日期</label><input id="date" type="date"></div><div class="field"><label>版本号</label><input id="version" maxlength="80" placeholder="可留空"></div></div>
+<div class="field"><label>公开下载 / 项目地址</label><input id="url" type="url" placeholder="https://..."></div>
+<div class="field"><label>私有来源原帖地址（仅管理员可见）</label><input id="sourceUrl" type="url" placeholder="Telegram 原帖或内部来源地址"></div>
+<div class="field"><label>私有来源备注 / 附件</label><input id="sourceNotes" maxlength="2000" placeholder="附件名、采集备注等"></div>
+<div class="row"><div class="field"><label>发布状态</label><select id="status"><option value="published">直接发布</option><option value="pending">待审核</option><option value="draft">草稿</option><option value="rejected">拒绝</option></select></div><div class="field"><label>来源名称</label><input id="sourceName" maxlength="120" value="尤湖沿科技"></div></div>
+<div class="actions"><button id="save">保存</button><button class="secondary" id="cancel">取消</button></div>
+<div id="editorStatus" class="status">新增资源默认直接发布；Telegram 采集资源必须先审核。</div>
+</section>
+</main>
+<script type="module">
+import { createAuthClient } from "https://esm.sh/@neon/auth@0.8.2";
+
+const AUTH_URL="https://ep-damp-wildflower-be3n4j2v.neonauth.c-9.us-east-2.aws.neon.tech/resources/auth";
+const DATA_API="https://ep-damp-wildflower-be3n4j2v.apirest.c-9.us-east-2.aws.neon.tech/resources/rest/v1";
+const neonAuth=createAuthClient(AUTH_URL);
+const auth=neonAuth.adapter;
+let resources=[],privateSources=[],editingId="";
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle("error",error)}
+async function getJwt(){const jwt=await neonAuth.getJWTToken();if(!jwt)throw new Error("无法获取管理员授权令牌，请重新登录。");return jwt}
+async function api(path,method="GET",body=null){const jwt=await getJwt();const headers={Authorization:"Bearer "+jwt,Accept:"application/json"};if(body!==null){headers["Content-Type"]="application/json";headers.Prefer="return=representation"}const response=await fetch(DATA_API+"/"+path,{method,headers,body:body===null?undefined:JSON.stringify(body)});const text=await response.text();if(!response.ok)throw new Error("资源库请求失败："+response.status+" "+text.slice(0,500));return text?JSON.parse(text):null}
+function sourceFor(id){return privateSources.find(x=>String(x.resource_id)===String(id))||{}}
+async function loadAll(){status("dashboardStatus","正在读取资源与私有来源…");const [r,p]=await Promise.all([api("resources?select=*&order=release_date.desc.nullslast,updated_at.desc&limit=500"),api("resource_private_sources?select=id,resource_id,source_type,source_url,download_url,notes&limit=500")]);resources=Array.isArray(r)?r:[];privateSources=Array.isArray(p)?p:[];render();status("dashboardStatus","同步成功。资源数据来自 Neon 数据库。")}
+function render(){const pending=resources.filter(x=>x.status==="pending");const other=resources.filter(x=>x.status!=="pending");$("counts").textContent="共 "+resources.length+" 条 · 待审核 "+pending.length+" 条 · 已发布 "+resources.filter(x=>x.status==="published").length+" 条";$("pending").innerHTML=pending.length?pending.map(x=>renderCard(x,true)).join(""):'<p class="muted">当前没有待审核资源。</p>';$("published").innerHTML=other.length?other.map(x=>renderCard(x,false)).join(""):'<p class="muted">暂无已发布资源。</p>';["pendingPanel","publishedPanel"].forEach(id=>$(id).classList.remove("hidden"))}
+function renderCard(x,isPending){const src=sourceFor(x.id);const source=src.source_url?'<a class="source" href="'+esc(src.source_url)+'" target="_blank" rel="noopener">查看私有来源原帖</a>':'';const url=x.resource_url?'<a class="source" href="'+esc(x.resource_url)+'" target="_blank" rel="noopener">查看公开资源地址</a>':'';const notes=src.notes?'<div class="muted">采集附件 / 备注：'+esc(src.notes)+'</div>':'';const detail=x.content&&x.content!==x.summary?'<details><summary class="muted">展开完整内容</summary><p>'+esc(x.content)+'</p></details>':'';return '<article class="item" data-id="'+esc(x.id)+'"><span class="pill">'+esc(x.status)+'</span><h3>'+esc(x.title)+'</h3><div class="muted">'+esc(x.release_date||"")+' · '+esc(x.category||"未分类")+' · '+esc(x.source_name||"")+'</div>'+source+url+notes+'<p>'+esc(x.summary||x.content||"")+'</p>'+detail+'<div class="actions">'+(isPending?'<button data-action="approve">批准发布</button><button class="danger" data-action="reject">拒绝</button>':'')+'<button class="secondary" data-action="edit">编辑</button><button class="danger" data-action="delete">删除</button></div></article>'}
+async function setResourceStatus(id,value){await api("resources?id=eq."+encodeURIComponent(id),"PATCH",{status:value});await loadAll()}
+function openEditor(x=null){editingId=x?String(x.id):"";$("editorTitle").textContent=x?"编辑资源":"新增资源";$("editId").value=editingId;$("title").value=x?.title||"";$("category").value=x?.category||"";$("summary").value=x?.summary||"";$("content").value=x?.content||"";$("date").value=x?.release_date||new Date().toISOString().slice(0,10);$("version").value=x?.version||"";$("url").value=x?.resource_url||"";$("status").value=x?.status||"published";$("sourceName").value=x?.source_name||"尤湖沿科技";const src=x?sourceFor(x.id):{};$("sourceUrl").value=src.source_url||"";$("sourceNotes").value=src.notes||"";$("editorPanel").classList.remove("hidden");$("editorPanel").scrollIntoView({behavior:"smooth"});status("editorStatus","保存后会更新数据库。来源原帖地址仍只保存在私有表中。")}
+function closeEditor(){$("editorPanel").classList.add("hidden");editingId=""}
+async function saveEditor(){const title=$("title").value.trim();if(!title){status("editorStatus","请填写资源名称。",true);return}const record={title,category:$("category").value.trim()||"其他资源",summary:$("summary").value.trim(),content:$("content").value.trim(),release_date:$("date").value||null,version:$("version").value.trim(),resource_url:$("url").value.trim(),status:$("status").value,source_name:$("sourceName").value.trim()||"尤湖沿科技"};try{status("editorStatus","正在保存…");let saved;if(editingId){const rows=await api("resources?id=eq."+encodeURIComponent(editingId),"PATCH",record);saved=Array.isArray(rows)?rows[0]:null}else{record.slug=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)+"-"+Date.now().toString(36);const rows=await api("resources","POST",record);saved=Array.isArray(rows)?rows[0]:null}if(!saved?.id)throw new Error("资源已提交，但未返回资源编号。");const sourceUrl=$("sourceUrl").value.trim(),sourceNotes=$("sourceNotes").value.trim(),source=sourceFor(saved.id);if(sourceUrl||sourceNotes){const privateRecord={resource_id:saved.id,source_type:/t\.me\//i.test(sourceUrl)?"telegram":"other",source_url:sourceUrl,download_url:record.resource_url,notes:sourceNotes};if(source.id)await api("resource_private_sources?id=eq."+encodeURIComponent(source.id),"PATCH",privateRecord);else await api("resource_private_sources","POST",privateRecord)}closeEditor();await loadAll();status("dashboardStatus","保存成功："+title)}catch(e){status("editorStatus",e.message,true)}}
+$("login").onclick=async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){status("loginStatus","请填写管理员邮箱和密码。",true);return}try{status("loginStatus","正在验证管理员账号…");const result=await auth.signIn.email({email,password});if(result?.error)throw new Error(result.error.message||"登录失败");await getJwt();$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");await loadAll()}catch(e){status("loginStatus",e.message||"登录失败，请检查账号。",true)}};
+$("logout").onclick=async()=>{try{await auth.signOut()}catch{}resources=[];privateSources=[];["dashboard","pendingPanel","publishedPanel","editorPanel"].forEach(id=>$(id).classList.add("hidden"));$("loginPanel").classList.remove("hidden");status("loginStatus","已退出管理员账号。")};
+$("refresh").onclick=()=>loadAll().catch(e=>status("dashboardStatus",e.message,true));
+$("newResource").onclick=()=>openEditor();
+$("cancel").onclick=closeEditor;
+$("save").onclick=saveEditor;
+$("pending").onclick=async e=>{const button=e.target.closest("button[data-action]");if(!button)return;const card=button.closest(".item"),id=card.dataset.id,item=resources.find(x=>String(x.id)===id);try{if(button.dataset.action==="approve"){await setResourceStatus(id,"published");status("dashboardStatus","已批准发布："+item.title)}else if(button.dataset.action==="reject"){await setResourceStatus(id,"rejected");status("dashboardStatus","已拒绝："+item.title)}else if(button.dataset.action==="edit")openEditor(item);else if(button.dataset.action==="delete"){if(confirm("确定删除这条资源？")){await api("resources?id=eq."+encodeURIComponent(id),"DELETE");await loadAll()}}}catch(err){status("dashboardStatus",err.message,true)}};
+$("published").onclick=async e=>{const button=e.target.closest("button[data-action]");if(!button)return;const card=button.closest(".item"),id=card.dataset.id,item=resources.find(x=>String(x.id)===id);try{if(button.dataset.action==="edit")openEditor(item);else if(button.dataset.action==="delete"&&confirm("确定删除这条资源？")){await api("resources?id=eq."+encodeURIComponent(id),"DELETE");await loadAll()}}catch(err){status("dashboardStatus",err.message,true)}};
+(async()=>{try{const session=await auth.getSession();if(session?.data?.session||session?.data?.user){await getJwt();$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");await loadAll()}}catch{} })();
+</script></body></html>

@@ -1,73 +1,144 @@
-name: Build Youhuyan Resource Share APK
+name: Build Youhuyan Resource Share Android
 
 on:
   workflow_dispatch:
   push:
+    branches:
+      - formal-release
+      - main
     paths:
+      - "android-interface-manager/**"
       - "index.html"
-      - "interface-library/**"
-      - "package.json"
-      - "capacitor.config.json"
+      - "telegram-review.html"
       - ".github/workflows/build-interface-manager-apk.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: youhuyan-resource-apk
+  group: youhuyan-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: android-interface-manager
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "17"
 
-      - name: Install Capacitor
-        run: npm install
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
 
-      - name: Package resource website into the app
+      - name: Set up Node for web UI validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Android web UI scripts
+        working-directory: .
         run: |
-          test -f index.html
-          test -f interface-library/data.json
-          test -f interface-library/admin.html
-          mkdir -p www/interface-library
-          cp index.html www/index.html
-          cp -R interface-library/. www/interface-library/
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
 
-      - name: Generate Android project
-        run: npx cap add android
+          for name in ("index.html", "telegram-review.html"):
+              html = Path(name).read_text(encoding="utf-8")
+              scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", html, flags=re.S | re.I)
+              checked = 0
+              for attrs, script in scripts:
+                  kind = re.search(r"type\s*=\s*['\"]([^'\"]+)", attrs, flags=re.I)
+                  if kind and kind.group(1).lower() not in ("module", "text/javascript", "application/javascript"):
+                      continue
+                  if not script.strip():
+                      continue
+                  checked += 1
+                  path = Path(f"/tmp/{Path(name).stem}-{checked}.mjs")
+                  path.write_text(script, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(path)], check=True)
+              if not checked:
+                  raise SystemExit(f"No executable script found in {name}")
+              print(f"JavaScript syntax OK: {name} ({checked} script(s))")
+          PY
 
-      - name: Sync bundled app
-        run: npx cap sync android
-
-      - name: Build installable APK
-        working-directory: android
+      - name: Prepare optional release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/youhuyan-release.jks"
+            echo "RELEASE_STORE_FILE=$RUNNER_TEMP/youhuyan-release.jks" >> "$GITHUB_ENV"
+            echo "Release keystore loaded from Actions secret."
+          else
+            echo "No release keystore configured; Release APK will remain unsigned."
+          fi
 
-      - name: Verify APK output
+      - name: Build debug and release APKs
+        env:
+          RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          test -s android/app/build/outputs/apk/debug/app-debug.apk
-          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
+          for attempt in 1 2 3; do
+            if gradle assembleDebug assembleRelease --no-daemon --max-workers=1; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Gradle dependency mirror/network retry $attempt/3"
+            sleep 15
+          done
 
-      - name: Upload installable APK
+      - name: Verify APKs
+        working-directory: .
+        run: |
+          DEBUG_APK=android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
+          RELEASE_DIR=android-interface-manager/app/build/outputs/apk/release
+          test -s "$DEBUG_APK"
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose "$DEBUG_APK"
+          $ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$DEBUG_APK" | grep "package: name='com.youhuyan.resourcehub'"
+          RELEASE_APK="$RELEASE_DIR/app-release.apk"
+          if [ ! -s "$RELEASE_APK" ]; then
+            echo "::error::Formal release is blocked: no signed app-release.apk was produced. Add the original keystore and signing secrets before publishing."
+            exit 1
+          fi
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose --print-certs "$RELEASE_APK"
+          $ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$RELEASE_APK" | grep "package: name='com.youhuyan.resourcehub'"
+          $ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$RELEASE_APK" | grep -E "native-code:|package:" || true
+          ls -lh "$DEBUG_APK" "$RELEASE_APK"
+
+      - name: Upload build outputs
         uses: actions/upload-artifact@v4
         with:
-          name: youhuyan-resource-share-android
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: youhuyan-formal-development-apks
+          path: |
+            android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
+            android-interface-manager/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Install and launch on Android emulator
+        timeout-minutes: 8
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: |
+            adb install -r android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.youhuyan.resourcehub/com.youhuyan.interfacemanager.MainActivity
+            adb shell pidof com.youhuyan.resourcehub
+
