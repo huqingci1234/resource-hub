@@ -1,27 +1,37 @@
 {
-  "updated_at": "2026-12-14T09:32:30.242Z",
+  "updated_at": "2026-12-15T15:28:08.036Z",
   "note": "Jar 文件保留上游地址索引，不复制第三方二进制文件。",
-  "count": 98,
+  "count": 96,
   "items": [
     {
-      "name": "📚少儿教育",
+      "name": "💝分享巴卜",
+      "category": "non-cj",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/分享者0.zip"
+    },
+    {
+      "name": "🧲电影港湾",
       "category": "non-cj",
       "url": "https://d.kstore.dev/download/4127/Jar/分享者0.zip"
     },
     {
-      "name": "飞快影视",
+      "name": "❤️｜我的┃夸氪2",
       "category": "non-cj",
-      "url": "https://clun.top/jar/xs.jar"
+      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar"
     },
     {
-      "name": "阿里*云盘",
+      "name": "123*云盘",
       "category": "non-cj",
       "url": "https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar"
     },
     {
-      "name": "💓｜王子｜APP",
+      "name": "✨网飞短剧✨乐哥甄选✨",
       "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar"
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/jar/xyqxbpq.jar"
+    },
+    {
+      "name": "🥇央视🔹大全",
+      "category": "non-cj",
+      "url": "https://7337.kstore.vip/xw/kjtw.jar"
     },
     {
       "name": "快映 • APP2",
@@ -29,37 +39,32 @@
       "url": "https://qist.wyfc.qzz.io/jar/spider.jar"
     },
     {
-      "name": "电影港｜磁力",
-      "category": "non-cj",
-      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaosa.jar"
-    },
-    {
-      "name": "☀瓜子🔹影院",
-      "category": "non-cj",
-      "url": "https://7337.kstore.vip/xw/kjtw.jar"
-    },
-    {
-      "name": "🥇央视丨影视",
-      "category": "non-cj",
-      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/baxian.jar"
-    },
-    {
       "name": "星华｜星源",
       "category": "non-cj",
       "url": "https://11405.kstore.space/xiaye/nm/nm.jar"
     },
     {
-      "name": "电影港 • 磁力2",
+      "name": "🥇片库丨影视",
+      "category": "non-cj",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/baxian.jar"
+    },
+    {
+      "name": "天翼｜搜索",
+      "category": "non-cj",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaosa.jar"
+    },
+    {
+      "name": "巴士 • 动漫2",
       "category": "non-cj",
       "url": "https://cnb.cool/fish2035/xs/-/git/raw/main/spider.jar"
     },
     {
-      "name": "📚儿童┃启蒙5",
+      "name": "🐟斗鱼┃直播3",
       "category": "non-cj",
       "url": "https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar"
     },
     {
-      "name": "🐅小脑斧┃AList网盘",
+      "name": "🐅小脑斧┃戏曲网",
       "category": "non-cj",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xnftv/xnf/main/spider.jar"
     },
@@ -69,49 +74,24 @@
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/fty.jar"
     },
     {
-      "name": "🌞木星┃多线",
-      "category": "non-cj",
-      "url": "https://tv.xn--11x555b.top/jar/woniu0223.txt"
-    },
-    {
       "name": "阿里 | 七夜[jar]",
       "category": "non-cj",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/app.jar"
     },
     {
-      "name": "🌏小灯塔地理",
-      "category": "non-cj",
-      "url": "https://jihulab.com/ymz1231/jar/-/raw/main/Bili.jar"
-    },
-    {
-      "name": "️️👌┃Fre┃影视",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/Panda.jar"
-    },
-    {
-      "name": "🕺┆曼波┆动漫",
-      "category": "non-cj",
-      "url": "https://qiniu.gongxueyun.com/upload/4687120/2026-12-13/leave/772340665_2_1797169239845.jar"
-    },
-    {
-      "name": "🅱️┃美女┃舞蹈2",
-      "category": "non-cj",
-      "url": "https://raw.liucn.cc/box/libs/jar/HCCX.jar"
-    },
-    {
-      "name": "🍖┃电影牛┃影院",
-      "category": "non-cj",
-      "url": "https://raw.liucn.cc/box/libs/jar/XYQH.jar"
-    },
-    {
-      "name": "🧲Mp4电影",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/XYQ1.jar"
-    },
-    {
-      "name": "🍓速映影视",
+      "name": "🌈宝盒VIP专享",
       "category": "non-cj",
       "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/vip.jar"
+    },
+    {
+      "name": "网盘 | 片库2",
+      "category": "non-cj",
+      "url": "https://www.252035.xyz/z/custom_spider.jar"
+    },
+    {
+      "name": "📚小学┃课堂5",
+      "category": "non-cj",
+      "url": "https://raw.liucn.cc/box/fty.jar"
     },
     {
       "name": "💗｜夸社｜网盘2",
@@ -119,59 +99,69 @@
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar"
     },
     {
-      "name": "🏬｜商店｜更新2",
+      "name": "❤️｜我的┃夸氪",
       "category": "non-cj",
       "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/chitue/dongliTV/refs/heads/main/jar/dongli-spider.jar"
     },
     {
-      "name": "🏭┃厂长┃影视2",
+      "name": "🌞木星┃多线",
       "category": "non-cj",
-      "url": "https://jihulab.com/jyqhkd1/kai/-/raw/main/PandaQ240225.jar"
+      "url": "https://tv.xn--11x555b.top/jar/woniu0223.txt"
     },
     {
-      "name": "📻┃评书┃合集",
+      "name": "🔍米搜｜搜索",
       "category": "non-cj",
-      "url": "https://raw.liucn.cc/box/libs/jar/c.jar"
+      "url": "https://img2.gelonghui.com/library/252d4-9c2ceac7-d615-4058-98ab-fe13818b0ce4.png"
     },
     {
-      "name": "📚小学┃课堂2",
-      "category": "non-cj",
-      "url": "https://raw.liucn.cc/box/fty.jar"
-    },
-    {
-      "name": "📻┃评书┃合集2",
+      "name": "🦊┃黑狐┃影视2",
       "category": "non-cj",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/c.jar"
     },
     {
-      "name": "🅿七味",
+      "name": "🙀嗷呜动漫(XYQH)",
       "category": "non-cj",
-      "url": "https://jihulab.com/yoursmile66/TVBox/-/raw/main/Yoursmile.jar"
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar"
     },
     {
-      "name": "七味 • 4K",
+      "name": "🛳┃港口┃磁力2",
       "category": "non-cj",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/spider.jar"
+      "url": "https://raw.liucn.cc/box/libs/jar/XYQH.jar"
     },
     {
-      "name": "SeedHub",
-      "category": "non-cj",
-      "url": "https://android.lushunming.qzz.io/jar/custom_spider.jar"
-    },
-    {
-      "name": "💕祝您观影愉快！",
-      "category": "non-cj",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar"
-    },
-    {
-      "name": "👽玩偶哥哥┃4K弹幕2",
+      "name": "👀瓜子┃不卡",
       "category": "non-cj",
       "url": "https://xiuxiu-pro-new.meitudata.com/posters/dd67600ce22f3791f5147870f097396f.jpg"
     },
     {
-      "name": "🅱️┃歌手┃合集2",
+      "name": "🍚糯米┃弹幕",
+      "category": "non-cj",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/Panda.jar"
+    },
+    {
+      "name": "🅱️┃苹果┃影视2",
       "category": "non-cj",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/HCCX.jar"
+    },
+    {
+      "name": "🅱️┃高中┃教育2",
+      "category": "non-cj",
+      "url": "https://raw.liucn.cc/box/libs/jar/HCCX.jar"
+    },
+    {
+      "name": "我的云盘┃配置",
+      "category": "non-cj",
+      "url": "https://tv.菜妮丝.top/jar/fty1016.jar"
+    },
+    {
+      "name": "🎭┃短剧┃视频",
+      "category": "non-cj",
+      "url": "https://jihulab.com/jyqhkd1/kai/-/raw/main/PandaQ240225.jar"
+    },
+    {
+      "name": "哔哩哔哩",
+      "category": "non-cj",
+      "url": "https://raw.githubusercontent.com/larry-biu/tvbox-config/main/assets/bili-3b39d08338d1fd4e.jar"
     },
     {
       "name": "💋┃爱看┃Bot",
@@ -179,99 +169,79 @@
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/XYQH.jar"
     },
     {
-      "name": "🔭去看吧动漫(XYQH)",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar"
-    },
-    {
-      "name": "网盘 | 云盘[jar]",
-      "category": "non-cj",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"
-    },
-    {
-      "name": "✅骚火┃影视",
-      "category": "non-cj",
-      "url": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/spider2.jar"
-    },
-    {
-      "name": "🔍米搜｜搜索",
-      "category": "non-cj",
-      "url": "https://img2.gelonghui.com/library/33627-30685b98-19f0-4be4-a502-fe9757dde99d.png"
-    },
-    {
-      "name": "🎵库库┃音乐",
-      "category": "non-cj",
-      "url": "https://oss-chat-bucket.oss-cn-beijing.aliyuncs.com/picture/console/chatres/7fd101e440d84afa8608480893e72180oCgWiEVQ.png"
-    },
-    {
       "name": "🅱️┃哔哩┃合集",
-      "category": "non-cj",
-      "url": "https://raw.liucn.cc/box/libs/jar/XBPQ.jar"
-    },
-    {
-      "name": "🅱️┃哔哩┃合集2",
       "category": "non-cj",
       "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/XBPQ.jar"
     },
     {
-      "name": "👽玩偶哥哥┃4K弹幕3",
+      "name": "📻┃评书┃合集2",
+      "category": "non-cj",
+      "url": "https://raw.liucn.cc/box/libs/jar/c.jar"
+    },
+    {
+      "name": "🦢大鹅┃影视2",
+      "category": "non-cj",
+      "url": "https://us02-imgcdn.ymcart.com/29748/2026/12/15/e/0/e0cc7aeaa47a7aac.png"
+    },
+    {
+      "name": "布布 • APP",
+      "category": "non-cj",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/spider.jar"
+    },
+    {
+      "name": "🅿七味",
+      "category": "non-cj",
+      "url": "https://jihulab.com/yoursmile66/TVBox/-/raw/main/Yoursmile.jar"
+    },
+    {
+      "name": "🅱️┃哔哩┃合集2",
+      "category": "non-cj",
+      "url": "https://raw.liucn.cc/box/libs/jar/XBPQ.jar"
+    },
+    {
+      "name": "布布 • APP2",
+      "category": "non-cj",
+      "url": "https://aly2.tuchuangyun.top/autoupload/g1b6f/20261215/AJ7q/0X0/12151105.png"
+    },
+    {
+      "name": "天堂┃十八",
+      "category": "non-cj",
+      "url": "https://raw.giteeusercontent.com/KYSY1/dyy/raw/master/BH1116.jar"
+    },
+    {
+      "name": "🅱️┃哔哩┃高中2",
+      "category": "non-cj",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0604/20/4f195a9210254fbbb6ade0cb28fd8e17.png"
+    },
+    {
+      "name": "🅱️哔哩合集",
+      "category": "non-cj",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/vox.jar"
+    },
+    {
+      "name": "💨荐片┃弹幕",
+      "category": "non-cj",
+      "url": "https://tv.xn--11x555b.top/jar/spider.jar"
+    },
+    {
+      "name": "弹幕 | 校长[jar]",
+      "category": "non-cj",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"
+    },
+    {
+      "name": "🗂我的云盘┃配置2",
       "category": "non-cj",
       "url": "https://ztha.top/TVBox/ztha.jar"
     },
     {
-      "name": "🐟白白┃秒播",
-      "category": "non-cj",
-      "url": "https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06"
-    },
-    {
-      "name": "光影┃不卡",
-      "category": "non-cj",
-      "url": "https://tv.菜妮丝.top/jar/fty1016.jar"
-    },
-    {
-      "name": "高中教育",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/larry-biu/tvbox-config/main/assets/luban-ea4b41508b55c6bb.jar"
-    },
-    {
-      "name": "🚀臻臻┃网盘4K",
-      "category": "non-cj",
-      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaomi.jar"
-    },
-    {
-      "name": "🅱哔哔演唱会┃弹幕3",
-      "category": "non-cj",
-      "url": "https://tv.xn--11x555b.top/jar/woniu.jar"
-    },
-    {
-      "name": "🌈音乐MV┃云星",
+      "name": "🅱哔哩音乐全集",
       "category": "non-cj",
       "url": "https://ylfeng-tvbox.github.io/tgmusic/spider.jar"
     },
     {
-      "name": "🏅┃919┃体育",
+      "name": "🍠┆番薯┆动漫",
       "category": "non-cj",
-      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaobudian.jar"
-    },
-    {
-      "name": "世纪(不能用就点我换源或者搜索)",
-      "category": "non-cj",
-      "url": "https://gh-proxy.com/https://github.com/Supprise0901/api/blob/main/qiaoqiao.jar"
-    },
-    {
-      "name": "📦大师兄|秒播",
-      "category": "non-cj",
-      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/aowu.jar"
-    },
-    {
-      "name": "🛎️┃立白┃影视",
-      "category": "non-cj",
-      "url": "https://ncstatic.clewm.net/rsrc/2025/0725/20/318ccef14687421637f5aa0ba1021e33.png"
-    },
-    {
-      "name": "🌸┃路漫┃动漫",
-      "category": "non-cj",
-      "url": "https://ncstatic.clewm.net/rsrc/2026/0416/12/9c6f4eee384d4e9184f7a751c4d10b16.png"
+      "url": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar"
     },
     {
       "name": "🈴┃云盘┃合集",
@@ -279,44 +249,34 @@
       "url": "https://ncstatic.clewm.net/rsrc/2026/0508/10/56d0b667615145949789418bff9f22a5.png"
     },
     {
-      "name": "樱花｜动漫",
+      "name": "☁TgSearch189┃网盘",
       "category": "non-cj",
-      "url": "https://gitee.com/starlinkapi/jar/raw/master/jar/starlink.jar"
+      "url": "https://android.lushunming.qzz.io/jar/custom_spider.jar"
     },
     {
-      "name": "✨追剧短剧✨乐哥甄选✨",
+      "name": "💥木偶|4K",
       "category": "non-cj",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/jar/xyqxbpq.jar"
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/aowu.jar"
     },
     {
-      "name": "🅱️哔哩一集",
+      "name": "世纪(不能用就点我换源或者搜索)",
       "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/vox.jar"
+      "url": "https://gh-proxy.com/https://github.com/Supprise0901/api/blob/main/qiaoqiao.jar"
     },
     {
-      "name": "关注公众号【乐哥影视】",
-      "category": "non-cj",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/lib/pg.jar"
-    },
-    {
-      "name": "💓指南┃4K💓‍",
-      "category": "non-cj",
-      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/wangxiaoer.jar"
-    },
-    {
-      "name": "布布┃直连",
-      "category": "non-cj",
-      "url": "https://gh-proxy.com/https://github.com/Supprise0901/api/blob/main/tiantian.jar"
-    },
-    {
-      "name": "呜嗷短剧",
-      "category": "non-cj",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt"
-    },
-    {
-      "name": "洽洽｜真六",
+      "name": "木叶｜真六",
       "category": "non-cj",
       "url": "https://cccimg.com/down.php/6bcb3de5f0d7c9b3d4f19cfe9a314ab2.jar"
+    },
+    {
+      "name": "🤪┃剧评┃影视",
+      "category": "non-cj",
+      "url": "https://ncstatic.clewm.net/rsrc/2025/0725/20/318ccef14687421637f5aa0ba1021e33.png"
+    },
+    {
+      "name": "🍉┃瓜子┃影视2",
+      "category": "non-cj",
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0606/11/e73824ddbe2d4f28b3e3ccc699d0f064.png"
     },
     {
       "name": "👹┃戏曲┃大全",
@@ -324,89 +284,44 @@
       "url": "https://ncstatic.clewm.net/rsrc/2026/0601/11/ed8614953ca843e592f6c388b476f02e.png"
     },
     {
-      "name": "✈️TG频道@stymei",
+      "name": "💖耐看点播",
       "category": "non-cj",
-      "url": "https://jsnz.pages.dev/f/8788241d.jar"
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar"
     },
     {
-      "name": "💝分享农民",
+      "name": "♻┃高清┃秒播",
       "category": "non-cj",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/xbpq (3).jar"
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/0416/20/1fe667cd217a0c314b8ca59310dbf45d.jpg"
     },
     {
-      "name": "🐧企鹅体育",
+      "name": "B站 | Bili[jar]",
       "category": "non-cj",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/分享者0.zip"
+      "url": "https://www.252035.xyz/p/pg.jar"
     },
     {
-      "name": "🍬应用商店",
+      "name": "高中教育",
       "category": "non-cj",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/FM.jar"
+      "url": "https://raw.githubusercontent.com/larry-biu/tvbox-config/main/assets/luban-ea4b41508b55c6bb.jar"
     },
     {
-      "name": "🛒本地包更新",
+      "name": "追剧达人┃App",
       "category": "non-cj",
-      "url": "https://11516.kstore.space/jar.php?id=ou&ou=公众号欧歌app"
+      "url": "https://gh-proxy.com/https://github.com/Supprise0901/api/blob/main/tiantian.jar"
     },
     {
-      "name": "🍉┃瓜子┃影视3",
+      "name": "🛸指南┃网盘4K",
       "category": "non-cj",
-      "url": "https://ncstatic.clewm.net/rsrc/2026/0606/11/e73824ddbe2d4f28b3e3ccc699d0f064.png"
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaomi.jar"
     },
     {
-      "name": "✨优短剧✨乐哥甄选✨",
+      "name": "🅱哔哔演唱会┃弹幕4",
       "category": "non-cj",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/jar/sjc.jar"
+      "url": "https://tv.xn--11x555b.top/jar/woniu.jar"
     },
     {
-      "name": "🍧┃坚果┃APP",
+      "name": "🔍兄弟｜搜索",
       "category": "non-cj",
-      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/feimao.jar"
-    },
-    {
-      "name": "💖分享问界",
-      "category": "non-cj",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/XBPQ(2).jar"
-    },
-    {
-      "name": "🌍77影视",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/77.jar"
-    },
-    {
-      "name": "我的｜百度",
-      "category": "non-cj",
-      "url": "https://gitee.com/xiayede/tvbox/raw/master/spider.jar"
-    },
-    {
-      "name": "🔍百酷｜搜索",
-      "category": "non-cj",
-      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/2062a4fae276455781c8fecdc35bb5c1.png"
-    },
-    {
-      "name": "🦐┃皮皮┃影视",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/P4.jar"
-    },
-    {
-      "name": "音乐MV",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/larry-biu/tvbox-config/main/assets/bili-3b39d08338d1fd4e.jar"
-    },
-    {
-      "name": "🎀九六┃直连",
-      "category": "non-cj",
-      "url": "https://jihulab.com/jyqhkd/kd/-/raw/main/fan.txt"
-    },
-    {
-      "name": "⛳低端影视",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/83.jar"
-    },
-    {
-      "name": "📚外语┃教育",
-      "category": "non-cj",
-      "url": "https://tv.xn--11x555b.top/lib/woniu.jar"
+      "url": "https://ncstatic.clewm.net/rsrc/2026/0416/12/9c6f4eee384d4e9184f7a751c4d10b16.png"
     },
     {
       "name": "🌎┃美剧┃影视",
@@ -414,9 +329,104 @@
       "url": "https://xiuxiu-pro.meitudata.com/posters/5199d8f8bcbe3c6d6938ded33cb90596.png"
     },
     {
-      "name": "🎵KTV┃音乐",
+      "name": "面包｜影视",
+      "category": "non-cj",
+      "url": "https://gitee.com/starlinkapi/jar/raw/master/jar/starlink.jar"
+    },
+    {
+      "name": "💝分享农民",
+      "category": "non-cj",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/xbpq (3).jar"
+    },
+    {
+      "name": "🎠TJ┃综合🎠",
+      "category": "non-cj",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/wangxiaoer.jar"
+    },
+    {
+      "name": "🪵┃木偶┃4K",
+      "category": "non-cj",
+      "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/xiaobudian.jar"
+    },
+    {
+      "name": "呜嗷短剧",
+      "category": "non-cj",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt"
+    },
+    {
+      "name": "🍬应用商店",
+      "category": "non-cj",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/FM.jar"
+    },
+    {
+      "name": "关注公众号【乐哥影视】",
+      "category": "non-cj",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/lib/pg.jar"
+    },
+    {
+      "name": "✨优短剧✨乐哥甄选✨",
+      "category": "non-cj",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/jar/sjc.jar"
+    },
+    {
+      "name": "💖分享移动",
+      "category": "non-cj",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/分享者YD.jar"
+    },
+    {
+      "name": "💖分享问界",
+      "category": "non-cj",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/XBPQ(2).jar"
+    },
+    {
+      "name": "✅腐剧┃影视",
+      "category": "non-cj",
+      "url": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/spider2.jar"
+    },
+    {
+      "name": "童趣 • 儿童",
+      "category": "non-cj",
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png"
+    },
+    {
+      "name": "我的｜百度",
+      "category": "non-cj",
+      "url": "https://gitee.com/xiayede/tvbox/raw/master/spider.jar"
+    },
+    {
+      "name": "🧲美剧迷",
+      "category": "non-cj",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/xyq.jar"
+    },
+    {
+      "name": "🎬天翼┃4K",
       "category": "non-cj",
       "url": "https://tv.xn--11x555b.top/jar/wex.jar"
+    },
+    {
+      "name": "✈️TG频道@stymei",
+      "category": "non-cj",
+      "url": "https://jsnz.pages.dev/f/8788241d.jar"
+    },
+    {
+      "name": "3Q┃APP",
+      "category": "non-cj",
+      "url": "https://tv.菜妮丝.top/jar/feimao0528.jar"
+    },
+    {
+      "name": "👀┃快看┃影视",
+      "category": "non-cj",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/P4.jar"
+    },
+    {
+      "name": "🛒本地包更新",
+      "category": "non-cj",
+      "url": "https://11516.kstore.space/jar.php?id=ou&ou=公众号欧歌app"
+    },
+    {
+      "name": "狐狸君",
+      "category": "non-cj",
+      "url": "https://clun.top/jar/xs.jar"
     },
     {
       "name": "💝分享蝴蝶",
@@ -424,7 +434,17 @@
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar"
     },
     {
-      "name": "视界┃多线",
+      "name": "Ⓜ️全球丨影视榜单",
+      "category": "non-cj",
+      "url": "https://7337.kstore.vip/xw/lib/jy.jpg"
+    },
+    {
+      "name": "📚外语┃教育",
+      "category": "non-cj",
+      "url": "https://tv.xn--11x555b.top/lib/woniu.jar"
+    },
+    {
+      "name": "播客┃多线",
       "category": "non-cj",
       "url": "https://tv.菜妮丝.top/jar/fty0903.jar"
     },
@@ -434,37 +454,22 @@
       "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/fantaiying.jar"
     },
     {
-      "name": "🧲美剧迷",
-      "category": "non-cj",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/xyq.jar"
-    },
-    {
-      "name": "🐻小熊┃秒播",
-      "category": "non-cj",
-      "url": "https://oss4liview.moji.com/thd_file/2026/03/16/91b25da2d5952845f799d4dda97ae065.jpg"
-    },
-    {
-      "name": "🅱️哔哩🔹合集",
-      "category": "non-cj",
-      "url": "https://7337.kstore.vip/xw/lib/jy.jpg"
-    },
-    {
       "name": "仅限个人试用测试，禁传播贩卖，请24小时后删除",
       "category": "non-cj",
       "url": "https://tv.xn--11x555b.top/4K/jar/xhpmd.jar"
     },
     {
-      "name": "💖分享移动",
+      "name": "AI弹幕",
       "category": "non-cj",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/分享者YD.jar"
+      "url": "https://wp.kayyw.com/f/mLbwU9/danmu.jar"
     },
     {
-      "name": "🔥电影蜜蜂🔥",
+      "name": "🧲哔嘀影视",
       "category": "non-cj",
-      "url": "https://wget.la/https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
+      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/jar/XYQ1.jar"
     },
     {
-      "name": "💎┃多多┃4 K",
+      "name": "🔍┃觅寻┃盘搜",
       "category": "non-cj",
       "url": "https://nos.netease.com/vcloud-statistic/nrtc/c7d4ffca-14e3-489f-a385-839171aecdcf.png"
     },
@@ -472,21 +477,6 @@
       "name": "去看动漫",
       "category": "non-cj",
       "url": "https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar"
-    },
-    {
-      "name": "🌸文才┃弹幕",
-      "category": "non-cj",
-      "url": "https://tv.xn--11x555b.top/jar/spider.jar"
-    },
-    {
-      "name": "🅱️┃哔哩┃MTV",
-      "category": "non-cj",
-      "url": "https://ncstatic.clewm.net/rsrc/2026/0604/20/4f195a9210254fbbb6ade0cb28fd8e17.png"
-    },
-    {
-      "name": "🎹┃啊哈┃音乐",
-      "category": "non-cj",
-      "url": "https://ncstatic.clewm.net/rsrc/2026/0418/17/1d9136626610437ab0cac0dbe262d1ed.png"
     },
     {
       "name": "🌽┃韩剧┃在线",
