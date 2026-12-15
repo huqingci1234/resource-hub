@@ -50,7 +50,7 @@ jobs:
             echo "Deployment bundle is unchanged."
           else
             git commit -m "build: refresh bundled Neon Telegram collector"
-            git push origin HEAD:formal-release
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
       - name: Upload deployment ZIP
