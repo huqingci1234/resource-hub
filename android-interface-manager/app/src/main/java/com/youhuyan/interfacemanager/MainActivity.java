@@ -43,7 +43,7 @@ import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
     private static final String HOME_DATA_URL = "https://huqingci1234.github.io/resource-hub/interface-library/data.json";
-    private static final String APPROVED_URL = "https://huqingci1234.github.io/resource-hub/approved-resources.json";
+    private static final String APPROVED_URL = "https://br-late-resonance-bexbdj4j-tgcollector.compute.c-9.us-east-2.aws.neon.tech/resources";
     private static final String ADMIN_URL = "https://huqingci1234.github.io/resource-hub/telegram-review.html";
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -321,7 +321,7 @@ public class MainActivity extends Activity {
 
     private void addApprovedCard(LinearLayout parent, JSONObject item) {
         LinearLayout card = makeCard(parent);
-        TextView date = makeText(item.optString("date"), 11, Color.rgb(102,112,133));
+        TextView date = makeText(item.optString("release_date", item.optString("date")), 11, Color.rgb(102,112,133));
         card.addView(date);
         TextView title = makeText(item.optString("title", "未命名资源"), 17, Color.rgb(218, 75, 30));
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -331,12 +331,12 @@ public class MainActivity extends Activity {
         TextView category = makeText(item.optString("category", "待分类"), 12, Color.rgb(40, 112, 80));
         category.setPadding(0, dp(3), 0, dp(5));
         card.addView(category);
-        TextView description = makeText(stripTelegramLinks(item.optString("description")), 14, Color.rgb(52,64,84));
+        TextView description = makeText(stripTelegramLinks(item.optString("summary", item.optString("content", item.optString("description")))), 14, Color.rgb(52,64,84));
         description.setAutoLinkMask(Linkify.WEB_URLS);
         description.setLinkTextColor(Color.rgb(40,103,199));
         description.setMovementMethod(LinkMovementMethod.getInstance());
         card.addView(description);
-        String url = item.optString("url", "");
+        String url = item.optString("resource_url", item.optString("url", ""));
         if (url.startsWith("https://") || url.startsWith("http://")) {
             Button open = makeButton("打开资源地址", true);
             LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(-1, dp(40));
