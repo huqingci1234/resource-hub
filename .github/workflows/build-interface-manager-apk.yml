@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - formal-release
+      - main
     paths:
       - "android-interface-manager/**"
       - "index.html"
@@ -15,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: youhuyan-formal-release-build-v4
+  group: youhuyan-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
