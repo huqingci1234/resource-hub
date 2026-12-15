@@ -42,14 +42,17 @@ def clean_text(value: str) -> str:
 
 def infer_category(text: str, filenames: list[str]) -> str:
     sample = (text + " " + " ".join(filenames)).lower()
-    if any(x in sample for x in ("windows", ".exe", ".msi", ".zip", ".7z")):
-        return "Windows / 工具"
-    if any(x in sample for x in ("android", "安卓", "apk", "arm64", "v8a", "tv版")):
+    has_android = any(x in sample for x in ("android", "安卓", "apk", "arm64", "v8a", "tv版"))
+    has_windows = any(x in sample for x in ("windows", ".exe", ".msi"))
+    if has_android and has_windows:
+        return "多平台"
+    if has_android:
         return "安卓 / 安卓 TV"
+    if has_windows:
+        return "Windows / 工具"
     if "github.com" in sample or "开源" in sample:
         return "GitHub / 开源项目"
     return "待分类"
-
 
 def load_queue() -> list[dict]:
     if not QUEUE_FILE.exists():
@@ -123,6 +126,8 @@ def extract_records(html: str) -> list[dict]:
                 break
         if not title and file_names:
             title = file_names[0]
+        if title and file_ext.search(title):
+            title = re.sub(r"[-_ ](?:v?\d.*)$", "", title, flags=re.I).strip(" -_")
         title = title[:120] or f"Telegram 资源 {post_id}"
 
         records.append({
