@@ -100,6 +100,18 @@ jobs:
           fi
           ls -lh "$DEBUG_APK" "$RELEASE_DIR"/*.apk
 
+      - name: Install and launch on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.youhuyan.resourcehub/com.youhuyan.interfacemanager.MainActivity
+            adb shell pidof com.youhuyan.resourcehub
+
       - name: Upload build outputs
         uses: actions/upload-artifact@v4
         with:
