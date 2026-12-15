@@ -108,7 +108,12 @@ def extract_records(html: str) -> list[dict]:
         if not message_text and not file_names:
             continue
 
-        title = next((line.strip() for line in message_text.splitlines() if line.strip()), "")
+        title = ""
+        for line in message_text.splitlines():
+            candidate = re.sub(r"^[^\\w\\u4e00-\\u9fff]+", "", line.strip()).strip(" ：:，,。")
+            if candidate and not re.search(r"\\b\\d+(?:\\.\\d+)?\\s*(?:KB|MB|GB)\\b|\\bviews?\\b", candidate, re.I):
+                title = candidate
+                break
         if not title and file_names:
             title = file_names[0]
         title = title[:120] or f"Telegram 资源 {post_id}"
@@ -117,7 +122,7 @@ def extract_records(html: str) -> list[dict]:
             "id": f"telegram-{post_id}",
             "title": title,
             "category": infer_category(message_text, file_names),
-            "description": message_text[:5000],
+            "description": (message_text or "\\n".join(file_names))[:5000],
             "resource_links": resource_links,
             "attachments": file_names,
             "published_at": published_at,
