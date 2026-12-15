@@ -26,9 +26,16 @@ function classify(text, files) {
   const sample = (text + " " + files.join(" ")).toLowerCase();
   const android = /android|安卓|\.apk|arm64|v8a|tv版/.test(sample);
   const windows = /windows|\.exe|\.msi/.test(sample);
+  const media = /影视|影視|tvbox|猫源|m3u|iptv|播放源|影视接口/.test(sample);
+  const music = /音乐|音频|music|音乐壳/.test(sample);
   if (android && windows) return "多平台";
+  if (android && media) return "安卓 / 影视";
+  if (android && music) return "安卓 / 音乐";
   if (android) return "安卓 / 安卓 TV";
+  if (windows && media) return "Windows / 影视工具";
   if (windows) return "Windows / 工具";
+  if (media) return "影视 / 播放接口";
+  if (music) return "音乐 / 音频";
   if (/github\.com|开源/.test(sample)) return "GitHub / 开源项目";
   return "待分类";
 }
