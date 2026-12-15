@@ -6,11 +6,12 @@ on:
     branches:
       - formal-release
     paths:
-      - "neon-functions/telegram-collector/**"
+      - "neon-functions/telegram-collector/index.mjs"
+      - "neon-functions/telegram-collector/package.json"
       - ".github/workflows/bundle-neon-telegram.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   bundle:
@@ -33,15 +34,23 @@ jobs:
       - name: Bundle function into a single entrypoint
         run: npx esbuild index.mjs --bundle --platform=node --target=node24 --format=esm --outfile=dist/index.mjs
 
-      - name: Package deployment ZIP and emit base64
+      - name: Package deployment ZIP and save base64 for deployment
         run: |
           cd dist
           zip -q -j tgcollector.zip index.mjs
-          echo "ZIP_B64_BEGIN"
-          base64 -w0 tgcollector.zip
-          echo
-          echo "ZIP_B64_END"
-          ls -lh tgcollector.zip index.mjs
+          base64 -w0 tgcollector.zip > deploy.zip.b64
+          cp deploy.zip.b64 ../deploy.zip.b64
+          ls -lh tgcollector.zip index.mjs deploy.zip.b64
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "youhuyan-resource-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add neon-functions/telegram-collector/deploy.zip.b64
+          if git diff --cached --quiet; then
+            echo "Deployment bundle is unchanged."
+          else
+            git commit -m "build: refresh bundled Neon Telegram collector"
+            git push origin HEAD:formal-release
+          fi
 
       - name: Upload deployment ZIP
         uses: actions/upload-artifact@v4
