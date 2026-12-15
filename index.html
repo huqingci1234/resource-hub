@@ -55,7 +55,7 @@ function renderDrama(raw){
 }
 function renderApprovedResources(items){
  const q=$('#search').value.trim().toLowerCase();
- const visible=(items||[]).filter(x=>(active==='all'||active==='drama-apps')&&(!q||((x.title||'')+' '+(x.category||'')+' '+(x.description||'')).toLowerCase().includes(q))).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const visible=(items||[]).filter(x=>(active==='all'||active==='drama-apps')&&(!q||((x.title||'')+' '+(x.category||'')+' '+(x.summary||x.content||x.description||'')).toLowerCase().includes(q))).slice().sort((a,b)=>(b.release_date||b.date||'').localeCompare(a.release_date||a.date||''));
  if(!visible.length)return '';
  return '<article class="card featured"><h2>最新审核资源</h2><div class="drama-list">'+visible.map(x=>{
   const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
