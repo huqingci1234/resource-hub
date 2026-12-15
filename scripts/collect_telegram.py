@@ -66,10 +66,14 @@ def extract_records(html: str) -> list[dict]:
     if not wraps:
         title = soup.title.get_text(strip=True) if soup.title else "none"
         raise RuntimeError(f"No Telegram message containers found (HTML bytes={len(html)}, title={title}); refusing to report a false successful collection")
+    post_attr_count = sum(1 for node in wraps if node.get("data-post"))
+    text_node_count = sum(1 for node in wraps if node.select_one(".tgme_widget_message_text"))
+    print(f"Telegram HTML diagnostics: wraps={len(wraps)}, data-post={post_attr_count}, message-text={text_node_count}, bytes={len(html)}")
     records: list[dict] = []
 
     for wrap in wraps[-MAX_POSTS:]:
-        post_key = (wrap.get("data-post") or "").strip()
+        post_node = wrap if wrap.get("data-post") else wrap.select_one("[data-post]")
+        post_key = (post_node.get("data-post") or "").strip() if post_node else ""
         if not post_key:
             continue
         post_id = post_key.rsplit("/", 1)[-1]
@@ -125,6 +129,8 @@ def extract_records(html: str) -> list[dict]:
             "review_note": "",
         })
 
+    if not records:
+        raise RuntimeError("Telegram page loaded but no post records could be extracted; refusing to report a successful empty collection")
     return records
 
 
