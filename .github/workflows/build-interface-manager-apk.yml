@@ -15,12 +15,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: youhuyan-formal-release-build-v3
+  group: youhuyan-formal-release-build-v4
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: android-interface-manager
