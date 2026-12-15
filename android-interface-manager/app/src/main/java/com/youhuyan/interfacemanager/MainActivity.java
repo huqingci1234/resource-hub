@@ -286,7 +286,7 @@ public class MainActivity extends Activity {
         Collections.sort(approved, (a, b) -> b.optString("date").compareTo(a.optString("date")));
 
         if (!approved.isEmpty()) {
-            addSectionTitle(list, "最新审核资源");
+            addSectionTitle(list, "尤湖沿和ChatGPT联合更新与维护");
             for (JSONObject item : approved) addApprovedCard(list, item);
         }
 
