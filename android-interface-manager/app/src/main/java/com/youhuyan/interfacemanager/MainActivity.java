@@ -203,9 +203,10 @@ public class MainActivity extends Activity {
                 }
             });
             adminWebView.loadUrl(ADMIN_URL);
-            contentFrame.addView(adminWebView, new FrameLayout.LayoutParams(-1, -1));
         }
+        contentFrame.removeAllViews();
         adminWebView.setVisibility(View.VISIBLE);
+        contentFrame.addView(adminWebView, new FrameLayout.LayoutParams(-1, -1));
     }
 
     private void loadData() {
@@ -227,7 +228,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> {
                     loading = false;
                     statusText.setText("网络暂不可用，显示已加载内容；可点击刷新重试。");
-                    if (interfaceData.length() == 0) showLoadError(error.getMessage());
+                    if (interfaceData.length() == 0 && (adminWebView == null || adminWebView.getVisibility() != View.VISIBLE)) showLoadError(error.getMessage());
                 });
             }
         });
