@@ -13,7 +13,7 @@ on:
       - ".github/workflows/build-interface-manager-apk.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: youhuyan-android-${{ github.ref }}
@@ -141,4 +141,22 @@ jobs:
             adb install -r android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -n com.youhuyan.resourcehub/com.youhuyan.interfacemanager.MainActivity
             adb shell pidof com.youhuyan.resourcehub
+      - name: Publish signed APK as GitHub Release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.4
+          target_commitish: ${{ github.sha }}
+          name: 尤湖沿科技 Android v1.0.4
+          body: |
+            尤湖沿科技资源分享 Android 正式版 v1.0.4
 
+            - ARM64 兼容
+            - Neon 资源库与只读公开资源接口
+            - Telegram @aya_app_tool 自动采集，先审核后发布
+            - 管理员可新增、编辑、删除、审核资源
+            - 最新日期优先展示
+          files: android-interface-manager/app/build/outputs/apk/release/app-release.apk
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
