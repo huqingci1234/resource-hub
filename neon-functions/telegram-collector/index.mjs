@@ -58,11 +58,11 @@ async function collect() {
   let parsed = 0, added = 0;
   for (let i = 0; i < starts.length; i++) {
     const tag = starts[i][0];
-    const key = tag.match(/data-post="([^"]+)"/)?.[1] || "";
+    const block = html.slice(starts[i].index, starts[i + 1]?.index ?? html.length);
+    const key = block.match(/data-post="([^"]+)"/)?.[1] || "";
     if (!key.startsWith(CHANNEL + "/")) continue;
     const postId = key.split("/").pop();
     if (!/^\d+$/.test(postId)) continue;
-    const block = html.slice(starts[i].index, starts[i + 1]?.index ?? html.length);
     const messageHtml = block.match(/<div\b[^>]*class="[^"]*tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1] || "";
     const body = decodeHtml(messageHtml);
     const fullText = decodeHtml(block);
