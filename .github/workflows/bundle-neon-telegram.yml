@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - formal-release
+      - main
     paths:
       - "neon-functions/telegram-collector/index.mjs"
       - "neon-functions/telegram-collector/package.json"
