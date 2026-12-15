@@ -11,7 +11,7 @@
 - 管理入口：应用内打开尤湖沿科技资源审核后台
 - 构建：GitHub Actions 使用本目录下的 Android Gradle 工程，不用 Capacitor 临时生成的网页壳代替。
 
-资源首页从 Neon 的公开只读接口读取已发布内容；管理页面通过 Neon Auth 登录，并通过 Neon Data API 操作资源。访客不需要登录，只有管理员可以审核、编辑和发布。Telegram 原帖地址保存在受 RLS 保护的 `resource_private_sources` 表中，公开接口不返回该字段。
+资源首页从 Neon 的公开只读接口读取已发布内容；管理页面通过 Neon Auth 登录，并通过 Neon Data API 操作资源。访客不需要登录，只有管理员可以审核、编辑和发布。Telegram 原帖来源字段保存在受 RLS 保护的 `resource_private_sources` 表中，公开接口不返回私有来源字段；若没有独立下载地址，公开资源卡片会显示“打开资源”按钮跳转到 Telegram，但不会把原始 URL 作为页面文字展示。
 
 ## 资源与采集后端
 
