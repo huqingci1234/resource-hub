@@ -143,11 +143,24 @@ def main() -> int:
     html = fetch_page()
     incoming = extract_records(html)
     queue = load_queue()
-    known = {str(item.get("source_post_id")) for item in queue}
-    added = [item for item in incoming if item["source_post_id"] not in known]
+    by_post = {str(item.get("source_post_id")): item for item in queue}
+    added: list[dict] = []
+    refreshed = 0
+    for item in incoming:
+        post_id = str(item["source_post_id"])
+        existing = by_post.get(post_id)
+        if existing is None:
+            queue.append(item)
+            by_post[post_id] = item
+            added.append(item)
+        elif existing.get("status", "pending") == "pending":
+            # Refresh extraction fields while preserving moderation state and notes.
+            for key in ("title", "category", "description", "resource_links", "attachments", "published_at"):
+                if item.get(key) and existing.get(key) != item.get(key):
+                    existing[key] = item[key]
+                    refreshed += 1
 
-    if added:
-        queue.extend(added)
+    if added or refreshed:
         queue.sort(
             key=lambda item: item.get("published_at") or item.get("collected_at") or "",
             reverse=True,
@@ -161,6 +174,7 @@ def main() -> int:
     print(f"Recent posts parsed: {len(incoming)}")
     print(f"Queue file: {QUEUE_FILE}")
     print(f"New review items added: {len(added)}")
+    print(f"Pending fields refreshed: {refreshed}")
     print(f"Total queue records: {len(queue)}")
     print("Publication: disabled; all newly collected records remain pending.")
     return 0
