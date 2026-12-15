@@ -22,15 +22,36 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build debug APK
+      - name: Prepare release keystore
+        if: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
+        working-directory: android-interface-manager
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > release-keystore.p12
+      - name: Build signed release APK
+        if: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' && secrets.RELEASE_STORE_PASSWORD != '' && secrets.RELEASE_KEY_ALIAS != '' && secrets.RELEASE_KEY_PASSWORD != '' }}
+        working-directory: android-interface-manager
+        env:
+          RELEASE_STORE_FILE: release-keystore.p12
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          gradle --no-daemon assembleRelease
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/Youhuyan-ResourceShare-Release.apk
+          rm -f release-keystore.p12
+      - name: Build debug fallback
+        if: ${{ secrets.RELEASE_KEYSTORE_BASE64 == '' }}
         working-directory: android-interface-manager
         run: |
           gradle --no-daemon assembleDebug
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/Youhuyan-ResourceShare-ARM64-Compatible.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Youhuyan-ResourceShare-Debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: youhuyan-resource-share-arm64-compatible
-          path: android-interface-manager/dist/Youhuyan-ResourceShare-ARM64-Compatible.apk
+          name: youhuyan-resource-share-release
+          path: android-interface-manager/dist/*.apk
           if-no-files-found: error
           retention-days: 30
