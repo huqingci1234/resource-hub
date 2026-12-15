@@ -58,7 +58,7 @@ function renderApprovedResources(items){
  const visible=(items||[]).filter(x=>(active==='all'||active==='drama-apps')&&(!q||((x.title||'')+' '+(x.category||'')+' '+(x.description||'')).toLowerCase().includes(q))).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  if(!visible.length)return '';
  return '<article class="card featured"><h2>最新审核资源</h2><div class="drama-list">'+visible.map(x=>{
-  const desc=String(x.description||'').replace(/https?:\\/\\/t\\.me\\/[^\\s]+/gi,'[Telegram链接已隐藏]');
+  const desc=String(x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
   const rawUrl=String(x.url||'');let resourceUrl=safeUrl(rawUrl);
   if(resourceUrl){try{if(new URL(resourceUrl).hostname==='t.me')resourceUrl=null}catch{resourceUrl=null}}
   return '<article class="resource-item"><div class="resource-date">'+escapeHtml(x.date||'')+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags"><span class="platform-tag">'+escapeHtml(x.category||'待分类')+'</span></div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+(x.code?'<p class="resource-copy">备注：'+escapeHtml(x.code)+'</p>':'')+'</article>';
