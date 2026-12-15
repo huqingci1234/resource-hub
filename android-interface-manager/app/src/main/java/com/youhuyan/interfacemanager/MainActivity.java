@@ -344,8 +344,9 @@ public class MainActivity extends Activity {
             card.addView(open, buttonParams);
             open.setOnClickListener(v -> openExternal(url));
         }
-        if (!item.optString("code").isEmpty()) {
-            TextView note = makeText("备注：" + item.optString("code"), 12, Color.rgb(102,112,133));
+        String noteText = item.optString("changelog", item.optString("code"));
+        if (!noteText.isEmpty()) {
+            TextView note = makeText("备注：" + noteText, 12, Color.rgb(102,112,133));
             card.addView(note);
         }
     }
