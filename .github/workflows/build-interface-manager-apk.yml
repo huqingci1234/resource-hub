@@ -79,7 +79,15 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: gradle assembleDebug assembleRelease --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            if gradle assembleDebug assembleRelease --no-daemon --max-workers=1; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Gradle dependency mirror/network retry $attempt/3"
+            sleep 15
+          done
 
       - name: Verify APKs
         working-directory: .
