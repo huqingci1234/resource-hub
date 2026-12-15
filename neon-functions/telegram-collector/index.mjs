@@ -93,9 +93,13 @@ async function collect() {
       " SELECT $1,$2,$3,$4,$5,$6,'pending',$7,$8,$9",
       " WHERE NOT EXISTS (SELECT 1 FROM public.resource_private_sources WHERE source_url=$10)",
       " ON CONFLICT (slug) DO NOTHING RETURNING id",
+      "), target AS (",
+      " SELECT id FROM fresh",
+      " UNION ALL",
+      " SELECT id FROM public.resources WHERE slug=$1 AND NOT EXISTS (SELECT 1 FROM fresh)",
       ")",
       "INSERT INTO public.resource_private_sources (resource_id,source_type,source_url,download_url,notes)",
-      "SELECT id,'telegram',$10,$6,$11 FROM fresh",
+      "SELECT id,'telegram',$10,$6,$11 FROM target",
       "ON CONFLICT (source_url) WHERE source_url <> '' DO NOTHING RETURNING resource_id"
     ].join("\n");
     const rows = await sql.query(query, [
