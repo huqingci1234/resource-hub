@@ -92,6 +92,8 @@ def extract_records(html: str) -> list[dict]:
         file_ext = re.compile(r"\.(?:apk|exe|msi|zip|7z|rar|ipa|dmg|json|txt|py|js|jar|pdf)$", re.I)
         for line in full_lines:
             candidate = line.strip(" \t•·")
+            if candidate.startswith(("https://", "http://")):
+                continue
             if file_ext.search(candidate) and candidate not in file_names:
                 file_names.append(candidate[:180])
         for selector in (
