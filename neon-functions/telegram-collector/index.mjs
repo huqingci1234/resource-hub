@@ -104,7 +104,7 @@ async function collect() {
     ].join("\n");
     const rows = await sql.query(query, [
       "telegram-" + postId, title, summary, publicBody || files.join("\n"),
-      classify(publicBody, files), downloadUrl, version, releaseDate, "@" + CHANNEL,
+      classify(publicBody, files), downloadUrl, version, releaseDate, "尤湖沿和ChatGPT联合更新与维护",
       sourceUrl, notes
     ]);
     if (rows.length) added++;
