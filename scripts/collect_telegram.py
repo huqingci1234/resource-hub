@@ -82,8 +82,15 @@ def extract_records(html: str) -> list[dict]:
 
         text_node = wrap.select_one(".tgme_widget_message_text")
         message_text = clean_text(text_node.get_text("\n", strip=True)) if text_node else ""
+        full_lines = [clean_text(line) for line in wrap.get_text("\n", strip=True).splitlines()]
+        full_lines = [line for line in full_lines if line]
 
         file_names: list[str] = []
+        file_ext = re.compile(r"\.(?:apk|exe|msi|zip|7z|rar|ipa|dmg|json|txt|py|js|jar|pdf)$", re.I)
+        for line in full_lines:
+            candidate = line.strip(" \t•·")
+            if file_ext.search(candidate) and candidate not in file_names:
+                file_names.append(candidate[:180])
         for selector in (
             ".tgme_widget_message_document_name",
             ".tgme_widget_message_video",
@@ -92,7 +99,7 @@ def extract_records(html: str) -> list[dict]:
             for node in wrap.select(selector):
                 label = clean_text(node.get("title") or node.get_text(" ", strip=True))
                 if label and label not in file_names:
-                    file_names.append(label)
+                    file_names.append(label[:180])
 
         date_node = wrap.select_one(".tgme_widget_message_date time")
         published_at = date_node.get("datetime") if date_node else None
@@ -110,8 +117,8 @@ def extract_records(html: str) -> list[dict]:
 
         title = ""
         for line in message_text.splitlines():
-            candidate = re.sub(r"^[^\\w\\u4e00-\\u9fff]+", "", line.strip()).strip(" ：:，,。")
-            if candidate and not re.search(r"\\b\\d+(?:\\.\\d+)?\\s*(?:KB|MB|GB)\\b|\\bviews?\\b", candidate, re.I):
+            candidate = re.sub(r"^[^\w\u4e00-\u9fff]+", "", line.strip()).strip(" ：:，,。")
+            if candidate and not re.search(r"\b\d+(?:\.\d+)?\s*(?:KB|MB|GB)\b|\bviews?\b", candidate, re.I):
                 title = candidate
                 break
         if not title and file_names:
@@ -122,7 +129,7 @@ def extract_records(html: str) -> list[dict]:
             "id": f"telegram-{post_id}",
             "title": title,
             "category": infer_category(message_text, file_names),
-            "description": (message_text or "\\n".join(file_names))[:5000],
+            "description": (message_text or "\n".join(file_names))[:5000],
             "resource_links": resource_links,
             "attachments": file_names,
             "published_at": published_at,
@@ -137,7 +144,6 @@ def extract_records(html: str) -> list[dict]:
     if not records:
         raise RuntimeError("Telegram page loaded but no post records could be extracted; refusing to report a successful empty collection")
     return records
-
 
 def main() -> int:
     html = fetch_page()
