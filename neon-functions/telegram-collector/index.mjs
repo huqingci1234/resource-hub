@@ -141,7 +141,9 @@ export default {
       return new Response("Unexpected trigger", { status: 403 });
     }
     try {
-      return Response.json({ ok: true, ...(await collect()) });
+      const result = await collect();
+      console.log("Telegram collection complete", JSON.stringify(result));
+      return Response.json({ ok: true, ...result });
     } catch (error) {
       console.error("Telegram collection failed", error);
       return Response.json({ ok: false, error: "Telegram collection failed" }, { status: 502 });
