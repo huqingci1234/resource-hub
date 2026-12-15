@@ -65,6 +65,7 @@ async function collect() {
     if (!/^\d+$/.test(postId)) continue;
     const messageHtml = block.match(/<div\b[^>]*class="[^"]*tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1] || "";
     const body = decodeHtml(messageHtml);
+    const publicBody = body.replace(/https?:\/\/t\.me\/[^\s<>()]+/gi, "[Telegram链接已隐藏]");
     const fullText = decodeHtml(block);
     const files = [...new Set(fullText.split(/\r?\n/).map(x => x.trim()).filter(x => EXT.test(x) && !/^https?:\/\//i.test(x)))].slice(0, 12);
     if (!body && !files.length) continue;
@@ -73,10 +74,10 @@ async function collect() {
       .map(m => m[1]).filter(x => /^https?:\/\//i.test(x) && !/t\.me\//i.test(x)))];
     const published = block.match(/<time\b[^>]*datetime="([^"]+)"/i)?.[1] || "";
     const releaseDate = published ? published.slice(0, 10) : null;
-    const title = makeTitle(body, files, postId);
+    const title = makeTitle(publicBody, files, postId);
     const sourceUrl = "https://t.me/" + CHANNEL + "/" + postId;
     const downloadUrl = links[0] || "";
-    const summary = (body || files.join("\n")).slice(0, 500);
+    const summary = (publicBody || files.join("\n")).slice(0, 500);
     const version = title.match(/\bv?\d+(?:\.\d+){1,4}(?:[-+][\w.]+)?/i)?.[0] || "";
     const notes = files.length ? "Attachments: " + files.join(" | ") : "";
     const query = [
@@ -91,8 +92,8 @@ async function collect() {
       "ON CONFLICT (source_url) WHERE source_url <> '' DO NOTHING RETURNING resource_id"
     ].join("\n");
     const rows = await sql.query(query, [
-      "telegram-" + postId, title, summary, body || files.join("\n"),
-      classify(body, files), downloadUrl, version, releaseDate, "@" + CHANNEL,
+      "telegram-" + postId, title, summary, publicBody || files.join("\n"),
+      classify(publicBody, files), downloadUrl, version, releaseDate, "@" + CHANNEL,
       sourceUrl, notes
     ]);
     if (rows.length) added++;
