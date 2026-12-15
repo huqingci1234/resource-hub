@@ -11,7 +11,7 @@
 - 管理入口：尤湖沿科技资源审核后台
 - 构建：GitHub Actions 使用本目录下的 Android Gradle 工程构建，不再用 Capacitor 临时生成 Android 工程替代本项目。
 
-**当前仍是原生 Activity + WebView 的过渡实现**：页面主体仍从 GitHub Pages 加载，需要网络；这不等于最终完成的全原生、离线可用客户端。后续正式开发仍需完成原生资源列表、登录/授权安全方案、审核流程和端到端安装验证。
+**当前实现**：资源首页由原生 Android Activity 展示，直接读取公开资源 JSON；管理审核页在应用内 WebView 打开。两部分均需要网络。后续仍需完善本地缓存、登录/授权安全方案、审核体验和真实设备端到端验收。
 
 ## APK 构建
 
@@ -25,7 +25,7 @@
   - `RELEASE_KEY_ALIAS`
   - `RELEASE_KEY_PASSWORD`
 
-签名材料和密码不得写入仓库或聊天消息。用户提到的“GLP3”需要确认它是现有 keystore 文件名、alias，还是签名配置标识后才能使用，不能凭名称猜测。
+GitHub Actions 正式签名配置使用以下 Repository Secrets：`ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`。签名材料和密码不得写入仓库或聊天消息。用户提到的“GLP3”只有在确认它确实是 alias 后，才应填入 `ANDROID_KEY_ALIAS`；不能把它误当作 keystore 文件或密码。
 
 ## Telegram 采集与审核
 
