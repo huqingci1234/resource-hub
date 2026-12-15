@@ -62,16 +62,43 @@ jobs:
                   print(f"JavaScript syntax OK: {name} script {number}")
           PY
 
+      - name: Prepare optional release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/youhuyan-release.jks"
+            echo "RELEASE_STORE_FILE=$RUNNER_TEMP/youhuyan-release.jks" >> "$GITHUB_ENV"
+            echo "Release keystore loaded from Actions secret."
+          else
+            echo "No release keystore configured; Release APK will remain unsigned."
+          fi
+
       - name: Build debug and release APKs
+        env:
+          RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle assembleDebug assembleRelease --no-daemon
 
       - name: Verify APKs
         working-directory: .
         run: |
-          test -s android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
-          test -s android-interface-manager/app/build/outputs/apk/release/app-release-unsigned.apk
-          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
-          ls -lh android-interface-manager/app/build/outputs/apk/debug/app-debug.apk android-interface-manager/app/build/outputs/apk/release/app-release-unsigned.apk
+          DEBUG_APK=android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
+          RELEASE_DIR=android-interface-manager/app/build/outputs/apk/release
+          test -s "$DEBUG_APK"
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose "$DEBUG_APK"
+          $ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$DEBUG_APK" | grep "package: name='com.youhuyan.resourcehub'"
+          if [ -s "$RELEASE_DIR/app-release.apk" ]; then
+            $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose "$RELEASE_DIR/app-release.apk"
+            echo "Release APK is signed."
+          elif [ -s "$RELEASE_DIR/app-release-unsigned.apk" ]; then
+            echo "Release APK exists but is unsigned; not a final release."
+          else
+            echo "Release APK missing." >&2
+            exit 1
+          fi
+          ls -lh "$DEBUG_APK" "$RELEASE_DIR"/*.apk
 
       - name: Upload build outputs
         uses: actions/upload-artifact@v4
@@ -79,6 +106,6 @@ jobs:
           name: youhuyan-formal-development-apks
           path: |
             android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
-            android-interface-manager/app/build/outputs/apk/release/app-release-unsigned.apk
+            android-interface-manager/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
