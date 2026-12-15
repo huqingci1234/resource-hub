@@ -83,7 +83,7 @@ async function collect() {
     const releaseDate = published ? published.slice(0, 10) : null;
     const title = makeTitle(publicBody, files, postId);
     const sourceUrl = "https://t.me/" + CHANNEL + "/" + postId;
-    const downloadUrl = links[0] || "";
+    const downloadUrl = links[0] || sourceUrl;
     const summary = (publicBody || files.join("\n")).slice(0, 500);
     const version = title.match(/\bv?\d+(?:\.\d+){1,4}(?:[-+][\w.]+)?/i)?.[0] || "";
     const notes = files.length ? "Attachments: " + files.join(" | ") : "";
