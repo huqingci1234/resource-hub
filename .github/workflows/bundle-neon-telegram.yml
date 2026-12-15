@@ -1,0 +1,51 @@
+name: Bundle Neon Telegram collector
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - formal-release
+    paths:
+      - "neon-functions/telegram-collector/**"
+      - ".github/workflows/bundle-neon-telegram.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: neon-functions/telegram-collector
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install function dependencies and bundler
+        run: npm install --no-audit --no-fund && npm install --no-save esbuild@0.25.5 --no-audit --no-fund
+
+      - name: Bundle function into a single entrypoint
+        run: npx esbuild index.mjs --bundle --platform=node --target=node24 --format=esm --outfile=dist/index.mjs
+
+      - name: Package deployment ZIP and emit base64
+        run: |
+          cd dist
+          zip -q -j tgcollector.zip index.mjs
+          echo "ZIP_B64_BEGIN"
+          base64 -w0 tgcollector.zip
+          echo
+          echo "ZIP_B64_END"
+          ls -lh tgcollector.zip index.mjs
+
+      - name: Upload deployment ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: tgcollector-function-zip
+          path: neon-functions/telegram-collector/dist/tgcollector.zip
+          retention-days: 7
