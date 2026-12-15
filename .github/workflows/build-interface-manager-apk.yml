@@ -1,4 +1,4 @@
-name: Build Youhuyan Interface Manager APK
+name: Build Youhuyan Resource Share APK
 
 on:
   workflow_dispatch:
@@ -24,10 +24,13 @@ jobs:
           gradle-version: "8.9"
       - name: Build debug APK
         working-directory: android-interface-manager
-        run: gradle --no-daemon assembleDebug
+        run: |
+          gradle --no-daemon assembleDebug
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Youhuyan-ResourceShare-ARM64-Compatible.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: youhuyan-interface-manager-debug-apk
-          path: android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
+          name: youhuyan-resource-share-arm64-compatible
+          path: android-interface-manager/dist/Youhuyan-ResourceShare-ARM64-Compatible.apk
           if-no-files-found: error
           retention-days: 30
