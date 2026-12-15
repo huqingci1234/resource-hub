@@ -44,12 +44,13 @@ import { createAuthClient } from "https://esm.sh/@neon/auth@0.8.2";
 
 const AUTH_URL="https://ep-damp-wildflower-be3n4j2v.neonauth.c-9.us-east-2.aws.neon.tech/resources/auth";
 const DATA_API="https://ep-damp-wildflower-be3n4j2v.apirest.c-9.us-east-2.aws.neon.tech/resources/rest/v1";
-const auth=createAuthClient(AUTH_URL);
+const neonAuth=createAuthClient(AUTH_URL);
+const auth=neonAuth.adapter;
 let resources=[],privateSources=[],editingId="";
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle("error",error)}
-async function getJwt(){const result=await auth.token();const jwt=result?.data?.token||result?.token;if(!jwt)throw new Error("无法获取管理员授权令牌，请重新登录。");return jwt}
+async function getJwt(){const jwt=await neonAuth.getJWTToken();if(!jwt)throw new Error("无法获取管理员授权令牌，请重新登录。");return jwt}
 async function api(path,method="GET",body=null){const jwt=await getJwt();const headers={Authorization:"Bearer "+jwt,Accept:"application/json"};if(body!==null){headers["Content-Type"]="application/json";headers.Prefer="return=representation"}const response=await fetch(DATA_API+"/"+path,{method,headers,body:body===null?undefined:JSON.stringify(body)});const text=await response.text();if(!response.ok)throw new Error("资源库请求失败："+response.status+" "+text.slice(0,500));return text?JSON.parse(text):null}
 function sourceFor(id){return privateSources.find(x=>String(x.resource_id)===String(id))||{}}
 async function loadAll(){status("dashboardStatus","正在读取资源与私有来源…");const [r,p]=await Promise.all([api("resources?select=*&order=release_date.desc.nullslast,updated_at.desc&limit=500"),api("resource_private_sources?select=id,resource_id,source_type,source_url,download_url,notes&limit=500")]);resources=Array.isArray(r)?r:[];privateSources=Array.isArray(p)?p:[];render();status("dashboardStatus","同步成功。资源数据来自 Neon 数据库。")}
