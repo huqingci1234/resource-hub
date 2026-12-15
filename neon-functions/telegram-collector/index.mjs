@@ -110,7 +110,7 @@ export default {
     if (request.method === "GET" && url.pathname === "/resources") {
       try {
         const rows = await sql.query(
-          "SELECT id,slug,title,summary,content,category,resource_url,cover_url,is_pinned,sort_order,created_at,updated_at,version,platforms,release_date,changelog,source_name FROM public.resources WHERE status='published' ORDER BY is_pinned DESC,release_date DESC NULLS LAST,sort_order DESC,updated_at DESC LIMIT 300",
+          "SELECT id,slug,title,summary,content,category,resource_url,cover_url,is_pinned,sort_order,created_at,updated_at,version,platforms,release_date,changelog,source_name FROM public.resources WHERE status='published' ORDER BY release_date DESC NULLS LAST,updated_at DESC,sort_order DESC LIMIT 300",
           []
         );
         return new Response(JSON.stringify(rows), {
