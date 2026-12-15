@@ -21,11 +21,11 @@ QUEUE_FILE = ROOT / "telegram-pending.json"
 CHANNEL = "aya_app_tool"
 CHANNEL_URL = f"https://t.me/s/{CHANNEL}"
 MAX_POSTS = 40
-USER_AGENT = "YouhuyanResourceCollector/1.0 (+https://github.com/huqingci1234/resource-hub)"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 
 def fetch_page() -> str:
-    request = Request(CHANNEL_URL, headers={"User-Agent": USER_AGENT})
+    request = Request(CHANNEL_URL, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml", "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"})
     with urlopen(request, timeout=30) as response:
         if response.status != 200:
             raise RuntimeError(f"Telegram returned HTTP {response.status}")
@@ -63,6 +63,9 @@ def load_queue() -> list[dict]:
 def extract_records(html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     wraps = soup.select("div.tgme_widget_message_wrap")
+    if not wraps:
+        title = soup.title.get_text(strip=True) if soup.title else "none"
+        raise RuntimeError(f"No Telegram message containers found (HTML bytes={len(html)}, title={title}); refusing to report a false successful collection")
     records: list[dict] = []
 
     for wrap in wraps[-MAX_POSTS:]:
@@ -145,6 +148,7 @@ def main() -> int:
 
     print(f"Channel: @{CHANNEL}")
     print(f"Recent posts parsed: {len(incoming)}")
+    print(f"Queue file: {QUEUE_FILE}")
     print(f"New review items added: {len(added)}")
     print(f"Total queue records: {len(queue)}")
     print("Publication: disabled; all newly collected records remain pending.")
