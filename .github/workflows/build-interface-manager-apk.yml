@@ -106,16 +106,15 @@ jobs:
           test -s "$DEBUG_APK"
           $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose "$DEBUG_APK"
           $ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$DEBUG_APK" | grep "package: name='com.youhuyan.resourcehub'"
-          if [ -s "$RELEASE_DIR/app-release.apk" ]; then
-            $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose "$RELEASE_DIR/app-release.apk"
-            echo "Release APK is signed."
-          elif [ -s "$RELEASE_DIR/app-release-unsigned.apk" ]; then
-            echo "Release APK exists but is unsigned; not a final release."
-          else
-            echo "Release APK missing." >&2
+          RELEASE_APK="$RELEASE_DIR/app-release.apk"
+          if [ ! -s "$RELEASE_APK" ]; then
+            echo "::error::Formal release is blocked: no signed app-release.apk was produced. Add the original keystore and signing secrets before publishing."
             exit 1
           fi
-          ls -lh "$DEBUG_APK" "$RELEASE_DIR"/*.apk
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose --print-certs "$RELEASE_APK"
+          $ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$RELEASE_APK" | grep "package: name='com.youhuyan.resourcehub'"
+          $ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$RELEASE_APK" | grep -E "native-code:|package:" || true
+          ls -lh "$DEBUG_APK" "$RELEASE_APK"
 
       - name: Upload build outputs
         uses: actions/upload-artifact@v4
