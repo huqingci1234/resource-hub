@@ -9,7 +9,6 @@ on:
       - "android-interface-manager/**"
       - "index.html"
       - "telegram-review.html"
-      - "neon-functions/telegram-collector/**"
       - ".github/workflows/build-interface-manager-apk.yml"
 
 permissions:
