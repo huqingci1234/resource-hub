@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - formal-release
+      - main
     paths:
       - "scripts/collect_telegram.py"
       - ".github/workflows/collect-telegram.yml"
@@ -26,7 +27,7 @@ jobs:
       - name: Checkout review branch
         uses: actions/checkout@v4
         with:
-          ref: formal-release
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -48,5 +49,5 @@ jobs:
             echo "No new Telegram posts."
           else
             git commit -m "chore: collect Telegram posts for moderation"
-            git push origin HEAD:formal-release
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
