@@ -22,7 +22,7 @@ public class MainActivity extends Activity {
     private ProgressBar progress;
     private Button homeButton, adminButton;
     private static final String HOME_URL = "https://huqingci1234.github.io/resource-hub/";
-    private static final String ADMIN_URL = "https://huqingci1234.github.io/resource-hub/interface-library/admin.html";
+    private static final String ADMIN_URL = "https://huqingci1234.github.io/resource-hub/telegram-review.html";
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
