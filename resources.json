@@ -78,19 +78,6 @@
     "source": "尤湖沿和ChatGPT联合更新与维护"
   },
   {
-    "id": "telegram-19",
-    "title": "MyDouyin v0.3.19",
-    "category": "多平台工具",
-    "description": "十二合一多平台应用，支持 Windows、macOS、TV 和手机，整合短视频、短剧、视频平台及 TVBox 订阅，并提供快捷切换、跨来源搜索和全局历史。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-16",
-    "version": "0.3.19",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
     "id": "telegram-26",
     "title": "提莫听书 v5.0（iOS v3.7.9）",
     "category": "阅读 / 听书",
@@ -112,19 +99,6 @@
     "code": "",
     "date": "2026-12-14",
     "version": "5.8.0",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
-    "id": "telegram-30",
-    "title": "AiniPlayer v1.59.155 + TV 131",
-    "category": "影视 / 本地播放器",
-    "description": "本地文件播放器更新，支持 HGHubX JSON 文件和口令导入，新增手机与电视同一 Wi-Fi 下扫码互传文件，并扩展漫画、小说等内容入口。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-14",
-    "version": "1.59.155",
     "platforms": [],
     "status": "pending",
     "source": "尤湖沿和ChatGPT联合更新与维护"
