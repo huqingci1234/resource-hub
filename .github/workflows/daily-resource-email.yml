@@ -29,7 +29,7 @@ jobs:
       - name: Generate and email daily TXT report
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
-          ALIYUN_SMTP_USER: ${{ secrets.ALIYUN_SMTP_USER }}
-          ALIYUN_SMTP_PASS: ${{ secrets.ALIYUN_SMTP_PASS }}
+          189_SMTP_USER: ${{ secrets.189_SMTP_USER }}
+          189_SMTP_PASS: ${{ secrets.189_SMTP_PASS }}
           DAILY_REPORT_TO: ${{ secrets.DAILY_REPORT_TO }}
         run: node scripts/send-daily-resource-report.mjs
