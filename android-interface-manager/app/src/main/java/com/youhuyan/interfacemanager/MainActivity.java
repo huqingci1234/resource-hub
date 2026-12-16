@@ -214,23 +214,48 @@ public class MainActivity extends Activity {
         loading = true;
         statusText.setText("正在从尤湖沿资源库同步…");
         io.execute(() -> {
+            // Load the GitHub-hosted resource catalogue and the reviewed Neon feed
+            // independently. A temporary failure of the optional feed must never
+            // prevent the main catalogue from appearing.
+            JSONObject newInterface = null;
+            JSONArray newApproved = null;
+            String homeError = null;
+            String approvedError = null;
             try {
-                JSONObject newInterface = fetchJson(HOME_DATA_URL);
-                JSONArray newApproved = fetchArray(APPROVED_URL);
-                runOnUiThread(() -> {
-                    interfaceData = newInterface;
-                    approvedResources = newApproved;
-                    loading = false;
-                    statusText.setText("资源已更新 · " + approvedResources.length() + " 条新审核资源");
-                    if (adminWebView == null || adminWebView.getVisibility() != View.VISIBLE) renderHome();
-                });
+                newInterface = fetchJson(HOME_DATA_URL);
             } catch (Exception error) {
-                runOnUiThread(() -> {
-                    loading = false;
-                    statusText.setText("网络暂不可用，显示已加载内容；可点击刷新重试。");
-                    if (interfaceData.length() == 0 && (adminWebView == null || adminWebView.getVisibility() != View.VISIBLE)) showLoadError(error.getMessage());
-                });
+                homeError = error.getClass().getSimpleName() + ": " + error.getMessage();
             }
+            try {
+                newApproved = fetchArray(APPROVED_URL);
+            } catch (Exception error) {
+                approvedError = error.getClass().getSimpleName() + ": " + error.getMessage();
+            }
+            final JSONObject loadedInterface = newInterface;
+            final JSONArray loadedApproved = newApproved;
+            final String catalogueError = homeError;
+            final String feedError = approvedError;
+            runOnUiThread(() -> {
+                if (loadedInterface != null) interfaceData = loadedInterface;
+                if (loadedApproved != null) approvedResources = loadedApproved;
+                loading = false;
+                if (loadedInterface != null && loadedApproved != null) {
+                    statusText.setText("资源已更新 · " + approvedResources.length() + " 条审核资源");
+                } else if (interfaceData.length() > 0) {
+                    statusText.setText("基础资源已加载；审核资源暂不可用，点击刷新可重试。");
+                } else {
+                    statusText.setText("资源连接失败，点击刷新重试。");
+                }
+                if (adminWebView == null || adminWebView.getVisibility() != View.VISIBLE) {
+                    if (interfaceData.length() == 0) {
+                        String detail = "资源目录：" + (catalogueError == null ? "未返回数据" : catalogueError)
+                            + "\\n审核资源：" + (feedError == null ? "未返回数据" : feedError);
+                        showLoadError(detail);
+                    } else {
+                        renderHome();
+                    }
+                }
+            });
         });
     }
 
