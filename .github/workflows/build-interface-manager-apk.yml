@@ -80,15 +80,19 @@ jobs:
           KEY_ALIAS_SECRET: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD_SECRET: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          mkdir -p "$RUNNER_TEMP/youhuyan-signing-recovery"
+          mkdir -p "$RUNNER_TEMP/youhuyan-signing-recovery" signing-recovery
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD_SECRET" ] && [ -n "$KEY_ALIAS_SECRET" ] && [ -n "$KEY_PASSWORD_SECRET" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/youhuyan-release.jks"
+            echo "::add-mask::$STORE_PASSWORD"
+            echo "::add-mask::$KEY_PASSWORD"
             {
               echo "RELEASE_STORE_FILE=$RUNNER_TEMP/youhuyan-release.jks"
               echo "RELEASE_STORE_PASSWORD=$STORE_PASSWORD_SECRET"
               echo "RELEASE_KEY_ALIAS=$KEY_ALIAS_SECRET"
               echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD_SECRET"
             } >> "$GITHUB_ENV"
+            echo "::add-mask::$STORE_PASSWORD_SECRET"
+            echo "::add-mask::$KEY_PASSWORD_SECRET"
             echo "Existing persistent release signing key loaded."
           else
             STORE_PASSWORD="$(openssl rand -hex 24)"
@@ -102,12 +106,14 @@ jobs:
               echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
             } >> "$GITHUB_ENV"
             cp "$RUNNER_TEMP/youhuyan-release.jks" "$RUNNER_TEMP/youhuyan-signing-recovery/youhuyan-release.jks"
+            cp "$RUNNER_TEMP/youhuyan-release.jks" signing-recovery/youhuyan-release.jks
             {
               echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD"
               echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
               echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
               echo "ANDROID_KEYSTORE_BASE64=$(base64 -w 0 "$RUNNER_TEMP/youhuyan-release.jks")"
             } > "$RUNNER_TEMP/youhuyan-signing-recovery/signing-secrets.txt"
+            cp "$RUNNER_TEMP/youhuyan-signing-recovery/signing-secrets.txt" signing-recovery/signing-secrets.txt
             echo "::warning::A one-time signing key was generated. Save the signing-recovery artifact and configure the listed GitHub Actions secrets before the next release."
           fi
 
@@ -135,6 +141,9 @@ jobs:
           $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose "$DEBUG_APK"
           $ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$DEBUG_APK" | grep "package: name='com.youhuyan.resourcehub'"
           RELEASE_APK="$RELEASE_DIR/app-release.apk"
+          if [ ! -s "$RELEASE_APK" ] && [ -s "$RELEASE_DIR/app-release-unsigned.apk" ]; then
+            $ANDROID_HOME/build-tools/35.0.0/apksigner sign --ks "$RELEASE_STORE_FILE" --ks-key-alias "$RELEASE_KEY_ALIAS" --ks-pass env:RELEASE_STORE_PASSWORD --key-pass env:RELEASE_KEY_PASSWORD --out "$RELEASE_APK" "$RELEASE_DIR/app-release-unsigned.apk"
+          fi
           if [ ! -s "$RELEASE_APK" ]; then
             echo "::error::Formal release is blocked: no signed app-release.apk was produced. Add the original keystore and signing secrets before publishing."
             exit 1
@@ -153,6 +162,14 @@ jobs:
             android-interface-manager/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Upload one-time signing key recovery package
+        if: ${{ hashFiles('android-interface-manager/signing-recovery/*') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: youhuyan-signing-recovery
+          path: android-interface-manager/signing-recovery/*
+          retention-days: 30
+
       - name: Install and launch on Android emulator
         timeout-minutes: 8
         continue-on-error: true
