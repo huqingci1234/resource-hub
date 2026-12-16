@@ -96,7 +96,7 @@ jobs:
             echo "Existing persistent release signing key loaded."
           else
             STORE_PASSWORD="$(openssl rand -hex 24)"
-            KEY_PASSWORD="$(openssl rand -hex 24)"
+            KEY_PASSWORD="$STORE_PASSWORD"
             KEY_ALIAS="youhuyan-release"
             keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/youhuyan-release.jks" -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -alias "$KEY_ALIAS" -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Youhuyan Resource Share, OU=Android, O=Youhuyan, L=Fremont, ST=California, C=US"
             {
