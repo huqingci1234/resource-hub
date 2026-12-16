@@ -39,19 +39,6 @@
     "source": "尤湖沿和ChatGPT联合更新与维护"
   },
   {
-    "id": "telegram-13",
-    "title": "小乖 TV v1.5.1（Windows）",
-    "category": "Windows / 多媒体",
-    "description": "修复部分 4K HEVC 画面显示、Emby 站源地址拼接、画中画进度条和自动更新提示等问题，并增加屏显字号与位置设置。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-16",
-    "version": "1.5.1",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
     "id": "telegram-8",
     "title": "小米影视接口",
     "category": "影视 / 播放接口",
