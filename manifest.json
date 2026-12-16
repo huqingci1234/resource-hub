@@ -1,0 +1,39 @@
+{
+  "name": "尤湖沿科技",
+  "short_name": "尤湖沿科技",
+  "description": "尤湖沿科技资源分享与更新平台",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#2867c7",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "资源审核后台",
+      "short_name": "管理后台",
+      "url": "./telegram-review.html",
+      "icons": [
+        {
+          "src": "./icons/app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
