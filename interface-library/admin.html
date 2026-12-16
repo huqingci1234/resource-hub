@@ -6,7 +6,15 @@
 </style></head><body><main class="wrap">
 <div class="muted">YOUHUYAN · RESOURCE REVIEW</div><h1>尤湖沿资源审核管理</h1><p class="muted">审核 12 月 14—16 日采集资源；公开页面只显示资源名称和说明，不展示 Telegram 原帖或下载跳转链接。</p>
 <section class="panel"><h3>GitHub 授权</h3><p class="notice">粘贴你自己的 GitHub Fine-grained Token，权限只需对 huqingci1234/resource-hub 仓库授予 Contents：Read and write。令牌只保存在当前页面内存中，不会写入网站或浏览器存储。</p><label class="field" for="token">GitHub Token</label><input id="token" type="password" autocomplete="off" placeholder="粘贴 GitHub Token"><div class="row"><button class="btn primary" id="connect">验证并读取待审核资源</button><button class="btn" id="forget">清除授权</button></div><div id="authMsg" class="muted"></div></section>
-<section class="panel hidden" id="workspace"><div class="row"><div><label class="field" for="statusFilter">审核状态</label><select id="statusFilter"><option value="pending">待审核</option><option value="published">已发布</option><option value="all">全部</option></select></div><div><label class="field" for="dateFilter">采集日期</label><select id="dateFilter"><option value="all">全部日期</option><option value="2026-12-16">12 月 16 日</option><option value="2026-12-15">12 月 15 日</option><option value="2026-12-14">12 月 14 日</option></select></div></div><label class="field" for="search">搜索资源</label><input id="search" placeholder="按名称、分类或说明搜索"><div class="panel" style="margin:14px 0 0;background:#0e1b2d"><h3>批量导入日报资源</h3><p class="muted">可选择 TXT/JSON 文件，也可粘贴文本。TXT 每条资源按“标题：/分类：/日期：/版本：/说明：”分行，资源之间空一行或用 --- 分隔。导入后统一进入待审核。</p><input id="importFile" type="file" accept=".txt,.json,text/plain,application/json"><label class="field" for="importText">或粘贴日报内容</label><textarea id="importText" placeholder="标题：资源名称&#10;分类：影视 / 多媒体&#10;日期：2026-12-16&#10;版本：1.0.0&#10;说明：资源更新内容"></textarea><button class="btn primary" id="importBtn">解析并导入待审核</button><span id="importMsg" class="muted"></span></div><div class="stats" id="stats"></div></section>
+<section class="panel hidden" id="workspace"><div class="row"><div><label class="field" for="statusFilter">审核状态</label><select id="statusFilter"><option value="pending">待审核</option><option value="published">已发布</option><option value="all">全部</option></select></div><div><label class="field" for="dateFilter">采集日期</label><select id="dateFilter"><option value="all">全部日期</option><option value="2026-12-16">12 月 16 日</option><option value="2026-12-15">12 月 15 日</option><option value="2026-12-14">12 月 14 日</option></select></div></div><section class="panel" style="margin:14px 0 0;background:#0e1b2d" id="manualPublish">
+<h3>手动发布资源</h3><p class="muted">由你自己填写资源信息，点击发布后直接显示在公开资源页面；不会进入待审核队列。</p>
+<label class="field" for="manualTitle">资源名称 *</label><input id="manualTitle" placeholder="填写资源名称">
+<div class="row"><div><label class="field" for="manualCategory">分类 *</label><input id="manualCategory" placeholder="例如：安卓软件 / Windows / 影视工具"></div><div><label class="field" for="manualDate">发布日期</label><input id="manualDate" type="date"></div></div>
+<div class="row"><div><label class="field" for="manualVersion">版本</label><input id="manualVersion" placeholder="例如：1.2.0"></div><div><label class="field" for="manualPlatforms">适用平台</label><input id="manualPlatforms" placeholder="例如：Android、Windows、电视"></div></div>
+<label class="field" for="manualUrl">资源获取链接</label><input id="manualUrl" type="url" placeholder="https://...">
+<label class="field" for="manualDescription">内容说明 *</label><textarea id="manualDescription" placeholder="介绍资源功能、更新内容和使用说明"></textarea>
+<div class="row"><button class="btn publish" id="manualPublishBtn">保存并立即发布</button><button class="btn" id="manualClearBtn" type="button">清空表单</button></div><div id="manualMsg" class="muted"></div>
+</section><label class="field" for="search">搜索资源</label><input id="search" placeholder="按名称、分类或说明搜索"><div class="panel" style="margin:14px 0 0;background:#0e1b2d"><h3>批量导入日报资源</h3><p class="muted">可选择 TXT/JSON 文件，也可粘贴文本。TXT 每条资源按“标题：/分类：/日期：/版本：/说明：”分行，资源之间空一行或用 --- 分隔。导入后统一进入待审核。</p><input id="importFile" type="file" accept=".txt,.json,text/plain,application/json"><label class="field" for="importText">或粘贴日报内容</label><textarea id="importText" placeholder="标题：资源名称&#10;分类：影视 / 多媒体&#10;日期：2026-12-16&#10;版本：1.0.0&#10;说明：资源更新内容"></textarea><button class="btn primary" id="importBtn">解析并导入待审核</button><span id="importMsg" class="muted"></span></div><div class="stats" id="stats"></div></section>
 <section class="panel hidden" id="editor"><h3 id="editHeading">编辑资源</h3><label class="field" for="title">资源名称</label><input id="title"><div class="row"><div><label class="field" for="category">分类</label><input id="category"></div><div><label class="field" for="date">发布日期</label><input id="date" type="date"></div></div><label class="field" for="version">版本</label><input id="version"><label class="field" for="description">内容说明</label><textarea id="description"></textarea><div class="row"><button class="btn primary" id="save">保存修改（保持当前状态）</button><button class="btn publish" id="savePublish">保存并发布</button><button class="btn" id="cancel">取消</button></div><div id="editMsg" class="muted"></div></section>
 <section class="panel hidden" id="resultsPanel"><div class="row" style="align-items:center"><h3 style="margin:0">资源列表</h3><span class="muted" id="resultCount"></span></div><div class="list" id="items"></div></section>
 <section class="panel"><a class="link" href="./index.html" target="_blank">打开公开资源页面</a>　<span class="muted">发布后刷新公开页面即可查看；待审核内容不会显示给访客。</span></section>
@@ -55,6 +63,22 @@ async function importResources(){
 }
 $('importFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;importFileText=await file.text();$('importText').value=importFileText;$('importMsg').textContent='已读取文件：'+file.name});
 $('importBtn').onclick=importResources;
+
+async function publishManualResource(){
+ const title=$('manualTitle').value.trim(),category=$('manualCategory').value.trim(),description=$('manualDescription').value.trim();
+ if(!title||!category||!description){$('manualMsg').textContent='请填写资源名称、分类和内容说明。';return}
+ const date=$('manualDate').value||new Date().toLocaleDateString('en-CA');
+ const url=$('manualUrl').value.trim();
+ if(url&&!/^https?:\\/\\//i.test(url)){$('manualMsg').textContent='资源链接必须以 http:// 或 https:// 开头。';return}
+ const item={id:'manual-'+Date.now(),title,category,description,url,code:'',date,version:$('manualVersion').value.trim(),platforms:$('manualPlatforms').value.split(/[，,、]/).map(x=>x.trim()).filter(Boolean),status:'published',source:'管理员手动发布'};
+ items.push(item);$('manualMsg').textContent='正在保存并发布…';$('manualPublishBtn').disabled=true;
+ try{await saveAll('管理员手动发布资源：'+title);render();$('manualMsg').textContent='发布成功！已加入公开资源页面。';['manualTitle','manualCategory','manualVersion','manualPlatforms','manualUrl','manualDescription'].forEach(id=>$(id).value='');$('manualDate').value=new Date().toLocaleDateString('en-CA')}
+ catch(e){items=items.filter(x=>String(x.id)!==String(item.id));$('manualMsg').textContent='发布失败：'+e.message}
+ finally{$('manualPublishBtn').disabled=false}
+}
+$('manualPublishBtn').onclick=publishManualResource;
+$('manualClearBtn').onclick=()=>{['manualTitle','manualCategory','manualVersion','manualPlatforms','manualUrl','manualDescription'].forEach(id=>$(id).value='');$('manualMsg').textContent='表单已清空。'};
+
 
 $('connect').onclick=async()=>{token=$('token').value.trim();if(!token){$('authMsg').textContent='请先粘贴 GitHub Token。';return}try{$('authMsg').textContent='正在验证权限…';await load()}catch(e){$('authMsg').textContent='验证失败：'+e.message+'。请确认 Token 对 resource-hub 有 Contents 读写权限。'}};
 $('forget').onclick=()=>{token='';items=[];sha='';$('token').value='';$('workspace').classList.add('hidden');$('editor').classList.add('hidden');$('resultsPanel').classList.add('hidden');$('authMsg').textContent='已清除本次授权。'};
