@@ -51,7 +51,7 @@ for (let i = 0; i < rows.length; i++) {
     `分类：${r.category || "未分类"}`,
     `日期：${r.release_date ? String(r.release_date).slice(0,10) : date}`,
     `版本：${r.version || ""}`,
-    `说明：${[r.summary, r.changelog, r.content].filter(Boolean).join("\\n")}`,
+    `说明：${[r.summary, r.changelog, r.content].filter(Boolean).join("\n")}`,
     `采集状态：${r.status || ""}`,
     `来源：${r.source_name || ""}`,
     `来源链接：${r.source_url}`,
@@ -61,9 +61,9 @@ for (let i = 0; i < rows.length; i++) {
     ""
   );
 }
-const report = lines.join("\\n");
+const report = lines.join("\n");
 const file = `youhuyan-resource-report-${date}.txt`;
-await writeFile(file, "\\uFEFF" + report, "utf8");
+await writeFile(file, "\uFEFF" + report, "utf8");
 
 const transporter = nodemailer.createTransport({
   host: "smtp.aliyun.com",
@@ -78,7 +78,7 @@ await transporter.sendMail({
   from: process.env.ALIYUN_SMTP_USER,
   to: process.env.DAILY_REPORT_TO,
   subject: `尤湖沿每日资源日报 ${date}（${rows.length} 条）`,
-  text: `今日共整理 ${rows.length} 条资源，TXT 附件可直接导入资源审核后台。\\n\\n后台地址：https://huqingci1234.github.io/resource-hub/interface-library/admin.html\\n\\n所有导入资源默认保持待审核状态。`,
+  text: `今日共整理 ${rows.length} 条资源，TXT 附件可直接导入资源审核后台。\n\n后台地址：https://huqingci1234.github.io/resource-hub/interface-library/admin.html\n\n所有导入资源默认保持待审核状态。`,
   attachments: [{ filename: file, path: file, contentType: "text/plain; charset=utf-8" }]
 });
 console.log(`Sent ${rows.length} resources for ${date} to configured mailbox.`);
