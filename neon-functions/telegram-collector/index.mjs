@@ -4,6 +4,81 @@ const sql = neon(process.env.DATABASE_URL);
 const CHANNEL = "aya_app_tool";
 const EXT = /\.(?:apk|exe|msi|zip|7z|rar|ipa|dmg|json|txt|py|js|jar|pdf)$/i;
 
+
+async function verifyAdmin(request) {
+  const token = request.headers.get("x-github-token") || "";
+  if (!token || token.length < 20) return { ok: false, status: 401 };
+  try {
+    const r = await fetch("https://api.github.com/user", {
+      headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "Youhuyan-Resource-Admin" },
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!r.ok) return { ok: false, status: 401 };
+    const user = await r.json();
+    if (String(user.login || "").toLowerCase() !== "huqingci1234") return { ok: false, status: 403 };
+    return { ok: true, login: user.login };
+  } catch { return { ok: false, status: 502 }; }
+}
+function adminCors() {
+  return { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Content-Type, X-GitHub-Token", "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS", "Cache-Control": "no-store" };
+}
+function adminJson(data, status=200) {
+  return new Response(JSON.stringify(data), { status, headers: { ...adminCors(), "Content-Type": "application/json; charset=utf-8" } });
+}
+async function adminRoute(request, url) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: adminCors() });
+  const auth = await verifyAdmin(request);
+  if (!auth.ok) return adminJson({ error: auth.status === 403 ? "此 GitHub 账号无权管理资源" : "GitHub 令牌验证失败或已过期" }, auth.status);
+  try {
+    if (request.method === "GET" && url.pathname === "/admin/resources") {
+      const rows = await sql.query("SELECT id,slug,title,summary,content,category,resource_url,cover_url,is_pinned,sort_order,created_at,updated_at,version,platforms,release_date,changelog,source_name,status FROM public.resources ORDER BY release_date DESC NULLS LAST,updated_at DESC LIMIT 500", []);
+      return adminJson(rows);
+    }
+    if (request.method === "GET" && url.pathname === "/admin/private-sources") {
+      const rows = await sql.query("SELECT id,resource_id,source_type,source_url,download_url,notes FROM public.resource_private_sources ORDER BY id DESC LIMIT 500", []);
+      return adminJson(rows);
+    }
+    if (url.pathname === "/admin/resources" && request.method === "POST") {
+      const x = await request.json();
+      const title = String(x.title || "").trim();
+      if (!title) return adminJson({ error: "资源名称不能为空" }, 400);
+      const slug = String(x.slug || (title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45) || "resource") + "-" + Date.now().toString(36));
+      const rows = await sql.query("INSERT INTO public.resources (slug,title,summary,content,category,resource_url,status,version,release_date,source_name,platforms,is_pinned,changelog) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id,slug,title,status", [slug,title,String(x.summary||""),String(x.content||""),String(x.category||"其他资源"),String(x.resource_url||""),String(x.status||"pending"),String(x.version||""),x.release_date||null,String(x.source_name||"尤湖沿科技"),Array.isArray(x.platforms)?x.platforms:[],!!x.is_pinned,String(x.changelog||"")]);
+      const row=rows[0];
+      if (row && (x.source_url || x.source_notes)) await sql.query("INSERT INTO public.resource_private_sources (resource_id,source_type,source_url,download_url,notes) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING", [row.id,/t\\.me\\//i.test(String(x.source_url||""))?"telegram":"other",String(x.source_url||""),String(x.resource_url||""),String(x.source_notes||"")]);
+      return adminJson(row, 201);
+    }
+    if (url.pathname === "/admin/resources" && request.method === "PATCH") {
+      const id = url.searchParams.get("id");
+      if (!id) return adminJson({ error: "缺少资源编号" }, 400);
+      const x = await request.json();
+      const allowed = ["title","summary","content","category","resource_url","status","version","release_date","source_name","platforms","is_pinned","changelog"];
+      const cols = allowed.filter(k => Object.prototype.hasOwnProperty.call(x,k));
+      if (!cols.length) return adminJson({ error: "没有可更新字段" }, 400);
+      const vals = cols.map(k => x[k]); const sets = cols.map((k,i) => k + "=$" + (i+1));
+      vals.push(id);
+      const rows = await sql.query("UPDATE public.resources SET " + sets.join(",") + ",updated_at=now() WHERE id=$" + vals.length + " RETURNING id,title,status", vals);
+      if (x.source_url !== undefined || x.source_notes !== undefined) {
+        const src = await sql.query("SELECT id FROM public.resource_private_sources WHERE resource_id=$1 LIMIT 1",[id]);
+        const vals2=[id,/t\\.me\\//i.test(String(x.source_url||""))?"telegram":"other",String(x.source_url||""),String(x.resource_url||""),String(x.source_notes||"")];
+        if(src[0]) await sql.query("UPDATE public.resource_private_sources SET source_type=$2,source_url=$3,download_url=$4,notes=$5,updated_at=now() WHERE id=$1", [src[0].id,...vals2.slice(1)]);
+        else if(x.source_url || x.source_notes) await sql.query("INSERT INTO public.resource_private_sources (resource_id,source_type,source_url,download_url,notes) VALUES ($1,$2,$3,$4,$5)", vals2);
+      }
+      return adminJson(rows[0] || { error: "资源不存在" }, rows.length?200:404);
+    }
+    if (url.pathname === "/admin/resources" && request.method === "DELETE") {
+      const id=url.searchParams.get("id"); if(!id)return adminJson({error:"缺少资源编号"},400);
+      await sql.query("DELETE FROM public.resource_private_sources WHERE resource_id=$1",[id]);
+      const rows=await sql.query("DELETE FROM public.resources WHERE id=$1 RETURNING id",[id]);
+      return adminJson({ deleted: !!rows.length }, rows.length?200:404);
+    }
+    return adminJson({ error: "Not found" }, 404);
+  } catch (e) {
+    console.error("Admin API error", e);
+    return adminJson({ error: "管理请求失败，请稍后重试" }, 500);
+  }
+}
+
 function clean(value) {
   return String(value || "")
     .replace(/\u00a0/g, " ")
@@ -115,6 +190,7 @@ async function collect() {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/admin/") || request.method === "OPTIONS") return adminRoute(request, url);
     if (request.method === "GET" && url.pathname === "/health") {
       return Response.json({ ok: true, service: "youhuyan-resource-feed" });
     }
