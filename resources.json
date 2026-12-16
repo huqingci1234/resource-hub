@@ -130,19 +130,6 @@
     "source": "尤湖沿和ChatGPT联合更新与维护"
   },
   {
-    "id": "telegram-3",
-    "title": "GoodBoy v1.6.6 手机版与 TV 版",
-    "category": "影视 / 多媒体",
-    "description": "基于 AVBox 二次开发，包含手机端和电视端版本。本次更新加入小程序、搜索列表跑马灯效果、直播内核独立设置，并优化触摸灵敏度和弹幕校准。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-15",
-    "version": "1.6.6",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
     "id": "telegram-26",
     "title": "提莫听书 v5.0（iOS v3.7.9）",
     "category": "阅读 / 听书",
