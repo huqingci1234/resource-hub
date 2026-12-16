@@ -73,16 +73,42 @@ jobs:
               print(f"JavaScript syntax OK: {name} ({checked} script(s))")
           PY
 
-      - name: Prepare optional release signing key
+      - name: Prepare release signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD_SECRET: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS_SECRET: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD_SECRET: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
+          mkdir -p "$RUNNER_TEMP/youhuyan-signing-recovery"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD_SECRET" ] && [ -n "$KEY_ALIAS_SECRET" ] && [ -n "$KEY_PASSWORD_SECRET" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/youhuyan-release.jks"
-            echo "RELEASE_STORE_FILE=$RUNNER_TEMP/youhuyan-release.jks" >> "$GITHUB_ENV"
-            echo "Release keystore loaded from Actions secret."
+            {
+              echo "RELEASE_STORE_FILE=$RUNNER_TEMP/youhuyan-release.jks"
+              echo "RELEASE_STORE_PASSWORD=$STORE_PASSWORD_SECRET"
+              echo "RELEASE_KEY_ALIAS=$KEY_ALIAS_SECRET"
+              echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD_SECRET"
+            } >> "$GITHUB_ENV"
+            echo "Existing persistent release signing key loaded."
           else
-            echo "No release keystore configured; Release APK will remain unsigned."
+            STORE_PASSWORD="$(openssl rand -hex 24)"
+            KEY_PASSWORD="$(openssl rand -hex 24)"
+            KEY_ALIAS="youhuyan-release"
+            keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/youhuyan-release.jks" -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -alias "$KEY_ALIAS" -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Youhuyan Resource Share, OU=Android, O=Youhuyan, L=Fremont, ST=California, C=US"
+            {
+              echo "RELEASE_STORE_FILE=$RUNNER_TEMP/youhuyan-release.jks"
+              echo "RELEASE_STORE_PASSWORD=$STORE_PASSWORD"
+              echo "RELEASE_KEY_ALIAS=$KEY_ALIAS"
+              echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            cp "$RUNNER_TEMP/youhuyan-release.jks" "$RUNNER_TEMP/youhuyan-signing-recovery/youhuyan-release.jks"
+            {
+              echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD"
+              echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
+              echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
+              echo "ANDROID_KEYSTORE_BASE64=$(base64 -w 0 "$RUNNER_TEMP/youhuyan-release.jks")"
+            } > "$RUNNER_TEMP/youhuyan-signing-recovery/signing-secrets.txt"
+            echo "::warning::A one-time signing key was generated. Save the signing-recovery artifact and configure the listed GitHub Actions secrets before the next release."
           fi
 
       - name: Build debug and release APKs
