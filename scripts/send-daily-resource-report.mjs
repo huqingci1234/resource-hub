@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 import { writeFile } from "node:fs/promises";
 
 const { Client } = pg;
-const required = ["NEON_DATABASE_URL", "ALIYUN_SMTP_USER", "ALIYUN_SMTP_PASS", "DAILY_REPORT_TO"];
+const required = ["NEON_DATABASE_URL", "189_SMTP_USER", "189_SMTP_PASS", "DAILY_REPORT_TO"];
 for (const key of required) {
   if (!process.env[key]) throw new Error(`Missing required secret: ${key}`);
 }
@@ -66,16 +66,16 @@ const file = `youhuyan-resource-report-${date}.txt`;
 await writeFile(file, "\uFEFF" + report, "utf8");
 
 const transporter = nodemailer.createTransport({
-  host: "smtp.aliyun.com",
+  host: "smtp.189.cn",
   port: 465,
   secure: true,
   auth: {
-    user: process.env.ALIYUN_SMTP_USER,
-    pass: process.env.ALIYUN_SMTP_PASS
+    user: process.env.189_SMTP_USER,
+    pass: process.env.189_SMTP_PASS
   }
 });
 await transporter.sendMail({
-  from: process.env.ALIYUN_SMTP_USER,
+  from: process.env.189_SMTP_USER,
   to: process.env.DAILY_REPORT_TO,
   subject: `尤湖沿每日资源日报 ${date}（${rows.length} 条）`,
   text: `今日共整理 ${rows.length} 条资源，TXT 附件可直接导入资源审核后台。\n\n后台地址：https://huqingci1234.github.io/resource-hub/interface-library/admin.html\n\n所有导入资源默认保持待审核状态。`,
