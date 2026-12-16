@@ -26,19 +26,6 @@
     "source": "尤湖沿和ChatGPT联合更新与维护"
   },
   {
-    "id": "telegram-15",
-    "title": "影音 v5.8.0（2026-12-15 更新）",
-    "category": "影视 / 多媒体",
-    "description": "安卓手机与 TV 端更新。电视端优化分类切换、海报滑动和详情页展示；手机端优化界面、设置按钮和页面滑动，并修复搜索返回层级及片名搜索问题。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-16",
-    "version": "5.8.0",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
     "id": "telegram-16",
     "title": "AiniPlayer v1.59.163 + TV 131-tv60",
     "category": "影视 / 本地播放器",
