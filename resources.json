@@ -299,19 +299,6 @@
     "source": "尤湖沿和ChatGPT联合更新与维护"
   },
   {
-    "id": "telegram-38",
-    "title": "OK影视+ 261213（含 TV 端）",
-    "category": "影视 / 多媒体",
-    "description": "手机与 TV 端更新，支持 PY 新格式、HTML 主题和 WebHome 网页首页，并修复本地化逻辑。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-14",
-    "version": "261213",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
     "title": "影视仓TV版6.2.10版",
     "category": "影视仓TV版6.2.10版",
     "description": "更新说明：\n1.默认播放器切换为ijkpro：原生 FFmpeg 内核，冷门封装与分\n片格式兼容性更好\n2.ijkpro 硬解覆盖 H.264/ HEVC /VP8/VP9/ AV1，4K 高码率更流畅\n3.ijkpro 软解改走 GLES2 着色器上屏：支持 full range 片源，BT.2020 片源色彩不再过饱和\n4.字幕能力增强：支持MKV/MP4内嵌字体与ASS特效字幕，硬解直出也能显示字幕\n5.修复「解码方式」选择不保存的问题\n6关闭起播埋点，减少日志开销",
