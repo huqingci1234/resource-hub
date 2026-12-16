@@ -51,7 +51,7 @@ for (let i = 0; i < rows.length; i++) {
     `分类：${r.category || "未分类"}`,
     `日期：${r.release_date ? String(r.release_date).slice(0,10) : date}`,
     `版本：${r.version || ""}`,
-    `说明：${[r.summary, r.changelog, r.content].filter(Boolean).join("\n")}`,
+    `说明：${[r.summary, r.changelog, r.content].filter(Boolean).join("；")}`,
     `采集状态：${r.status || ""}`,
     `来源：${r.source_name || ""}`,
     `来源链接：${r.source_url}`,
