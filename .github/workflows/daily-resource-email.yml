@@ -1,0 +1,35 @@
+name: 尤湖沿每日资源日报邮件
+
+on:
+  schedule:
+    # 每天北京时间 21:00（UTC 13:00）；GitHub Actions 可能有调度延迟
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youhuyan-daily-resource-email
+  cancel-in-progress: false
+
+jobs:
+  send-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install mail and database clients
+        run: npm install --no-save pg nodemailer
+      - name: Generate and email daily TXT report
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          ALIYUN_SMTP_USER: ${{ secrets.ALIYUN_SMTP_USER }}
+          ALIYUN_SMTP_PASS: ${{ secrets.ALIYUN_SMTP_PASS }}
+          DAILY_REPORT_TO: ${{ secrets.DAILY_REPORT_TO }}
+        run: node scripts/send-daily-resource-report.mjs
