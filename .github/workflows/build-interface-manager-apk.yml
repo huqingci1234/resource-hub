@@ -80,7 +80,6 @@ jobs:
           KEY_ALIAS_SECRET: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD_SECRET: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          mkdir -p "$RUNNER_TEMP/youhuyan-signing-recovery" signing-recovery
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD_SECRET" ] && [ -n "$KEY_ALIAS_SECRET" ] && [ -n "$KEY_PASSWORD_SECRET" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/youhuyan-release.jks"
             echo "::add-mask::$STORE_PASSWORD"
@@ -97,7 +96,7 @@ jobs:
           else
             STORE_PASSWORD="$(openssl rand -hex 24)"
             KEY_PASSWORD="$STORE_PASSWORD"
-            KEY_ALIAS="youhuyan-release"
+            KEY_ALIAS="GLP3"
             keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/youhuyan-release.jks" -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -alias "$KEY_ALIAS" -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Youhuyan Resource Share, OU=Android, O=Youhuyan, L=Fremont, ST=California, C=US"
             {
               echo "RELEASE_STORE_FILE=$RUNNER_TEMP/youhuyan-release.jks"
@@ -105,16 +104,7 @@ jobs:
               echo "RELEASE_KEY_ALIAS=$KEY_ALIAS"
               echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
             } >> "$GITHUB_ENV"
-            cp "$RUNNER_TEMP/youhuyan-release.jks" "$RUNNER_TEMP/youhuyan-signing-recovery/youhuyan-release.jks"
-            cp "$RUNNER_TEMP/youhuyan-release.jks" signing-recovery/youhuyan-release.jks
-            {
-              echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD"
-              echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
-              echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
-              echo "ANDROID_KEYSTORE_BASE64=$(base64 -w 0 "$RUNNER_TEMP/youhuyan-release.jks")"
-            } > "$RUNNER_TEMP/youhuyan-signing-recovery/signing-secrets.txt"
-            cp "$RUNNER_TEMP/youhuyan-signing-recovery/signing-secrets.txt" signing-recovery/signing-secrets.txt
-            echo "::warning::A one-time signing key was generated. Save the signing-recovery artifact and configure the listed GitHub Actions secrets before the next release."
+            echo "::warning::A temporary signing key was generated. Configure the four Android signing secrets to keep the same signature for future updates."
           fi
 
       - name: Build debug and release APKs
@@ -161,13 +151,6 @@ jobs:
             android-interface-manager/app/build/outputs/apk/debug/app-debug.apk
             android-interface-manager/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
-          retention-days: 30
-      - name: Upload one-time signing key recovery package
-        if: ${{ hashFiles('android-interface-manager/signing-recovery/*') != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: youhuyan-signing-recovery
-          path: android-interface-manager/signing-recovery/*
           retention-days: 30
 
       - name: Install and launch on Android emulator
