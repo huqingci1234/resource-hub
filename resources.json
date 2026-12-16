@@ -91,32 +91,6 @@
     "source": "尤湖沿和ChatGPT联合更新与维护"
   },
   {
-    "id": "telegram-1",
-    "title": "巴适音乐 v1.0.0-beta20",
-    "category": "音乐 / 音频",
-    "description": "巴适音乐首版测试版，采用液态与磨砂风格界面，支持五大音乐平台、电台、播放器动态效果自定义，并内置多个音源。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-15",
-    "version": "1.0.0-beta20",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
-    "id": "telegram-44",
-    "title": "音乐音源更新包 261214",
-    "category": "音乐 / 音频",
-    "description": "频道发布的音乐音源更新压缩包，作为音源配置更新资源。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-15",
-    "version": "261214",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
     "id": "telegram-26",
     "title": "提莫听书 v5.0（iOS v3.7.9）",
     "category": "阅读 / 听书",
