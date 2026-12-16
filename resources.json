@@ -39,19 +39,6 @@
     "source": "尤湖沿和ChatGPT联合更新与维护"
   },
   {
-    "id": "telegram-24",
-    "title": "万象音乐源（自填密钥版）",
-    "category": "音乐 / 音频",
-    "description": "JavaScript 音乐音源，支持八个音乐平台及 Hi-Res 音质。使用前需要自行申请 API 密钥并填写到脚本指定位置，调用服务需要积分。",
-    "url": "",
-    "code": "",
-    "date": "2026-12-16",
-    "version": "",
-    "platforms": [],
-    "status": "pending",
-    "source": "尤湖沿和ChatGPT联合更新与维护"
-  },
-  {
     "id": "telegram-13",
     "title": "小乖 TV v1.5.1（Windows）",
     "category": "Windows / 多媒体",
