@@ -172,7 +172,7 @@ async function collect() {
     const releaseDate = telegramReleaseDate(published);
     const title = makeTitle(publicBody, files, postId);
     const sourceUrl = "https://t.me/" + CHANNEL + "/" + postId;
-    const downloadUrl = links[0] || sourceUrl;
+    const downloadUrl = links[0] || "";
     const summary = (publicBody || files.join("\n")).slice(0, 500);
     const version = title.match(/\bv?\d+(?:\.\d+){1,4}(?:[-+][\w.]+)?/i)?.[0] || "";
     const notes = files.length ? "Attachments: " + files.join(" | ") : "";
@@ -214,7 +214,7 @@ export default {
     if (request.method === "GET" && url.pathname === "/resources") {
       try {
         const rows = await sql.query(
-          "SELECT id,slug,title,summary,content,category,resource_url,cover_url,is_pinned,sort_order,created_at,updated_at,version,platforms,release_date,changelog,source_name FROM public.resources WHERE status='published' ORDER BY release_date DESC NULLS LAST,(SELECT NULLIF(regexp_replace(source_url, '^.*/', ''), '')::bigint FROM public.resource_private_sources WHERE resource_id=resources.id AND source_type='telegram' LIMIT 1) DESC NULLS LAST,updated_at DESC,sort_order DESC LIMIT 300",
+          "SELECT id,slug,title,summary,content,category,CASE WHEN EXISTS (SELECT 1 FROM public.resource_private_sources ps WHERE ps.resource_id=resources.id AND ps.source_type='telegram') THEN '' ELSE resource_url END AS resource_url,cover_url,is_pinned,sort_order,created_at,updated_at,version,platforms,release_date,changelog,source_name FROM public.resources WHERE status='published' ORDER BY release_date DESC NULLS LAST,(SELECT NULLIF(regexp_replace(source_url, '^.*/', ''), '')::bigint FROM public.resource_private_sources WHERE resource_id=resources.id AND source_type='telegram' LIMIT 1) DESC NULLS LAST,updated_at DESC,sort_order DESC LIMIT 300",
           []
         );
         return new Response(JSON.stringify(rows), {
