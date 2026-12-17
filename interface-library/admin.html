@@ -22,7 +22,7 @@ const API="https://br-late-resonance-bexbdj4j-tgcollector.compute.c-9.us-east-2.
 let token="",resources=[],privateSources=[],editing=null;
 const $=id=>document.getElementById(id);
 function beijingToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
-function dateForInput(value){if(!value)return beijingToday();const raw=String(value);if(/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return raw;const d=new Date(value);return Number.isNaN(d.getTime())?beijingToday():new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}
+function dateForInput(value){if(!value)return beijingToday();const raw=String(value);if(raw.length===10&&raw[4]==="-"&&raw[7]==="-")return raw;const d=new Date(value);return Number.isNaN(d.getTime())?beijingToday():new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}
 function msg(id,s){$(id).textContent=s}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function api(path,method="GET",body){const r=await fetch(API+path,{method,headers:{"X-GitHub-Token":token,"Accept":"application/json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store"});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||("HTTP "+r.status));return data}
