@@ -4,6 +4,20 @@ const sql = neon(process.env.DATABASE_URL);
 const CHANNEL = "aya_app_tool";
 const EXT = /\.(?:apk|exe|msi|zip|7z|rar|ipa|dmg|json|txt|py|js|jar|pdf)$/i;
 
+function beijingDate(value = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(value);
+  const part = (type) => parts.find((x) => x.type === type)?.value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function telegramReleaseDate(value) {
+  if (!value) return null;
+  const instant = new Date(value);
+  return Number.isNaN(instant.getTime()) ? null : beijingDate(instant);
+}
+
 
 async function verifyAdmin(request) {
   const token = request.headers.get("x-github-token") || "";
@@ -43,7 +57,7 @@ async function adminRoute(request, url) {
       const title = String(x.title || "").trim();
       if (!title) return adminJson({ error: "资源名称不能为空" }, 400);
       const slug = String(x.slug || (title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45) || "resource") + "-" + Date.now().toString(36));
-      const rows = await sql.query("INSERT INTO public.resources (slug,title,summary,content,category,resource_url,status,version,release_date,source_name,platforms,is_pinned,changelog) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id,slug,title,status", [slug,title,String(x.summary||""),String(x.content||""),String(x.category||"其他资源"),String(x.resource_url||""),String(x.status||"pending"),String(x.version||""),x.release_date||null,String(x.source_name||"尤湖沿科技"),Array.isArray(x.platforms)?x.platforms:[],!!x.is_pinned,String(x.changelog||"")]);
+      const rows = await sql.query("INSERT INTO public.resources (slug,title,summary,content,category,resource_url,status,version,release_date,source_name,platforms,is_pinned,changelog) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id,slug,title,status", [slug,title,String(x.summary||""),String(x.content||""),String(x.category||"其他资源"),String(x.resource_url||""),String(x.status||"pending"),String(x.version||""),x.release_date||beijingDate(),String(x.source_name||"尤湖沿科技"),Array.isArray(x.platforms)?x.platforms:[],!!x.is_pinned,String(x.changelog||"")]);
       const row=rows[0];
       if (row && (x.source_url || x.source_notes)) await sql.query("INSERT INTO public.resource_private_sources (resource_id,source_type,source_url,download_url,notes) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING", [row.id,/t\\.me\\//i.test(String(x.source_url||""))?"telegram":"other",String(x.source_url||""),String(x.resource_url||""),String(x.source_notes||"")]);
       return adminJson(row, 201);
@@ -155,7 +169,7 @@ async function collect() {
     const links = [...new Set([...messageHtml.matchAll(/<a\b[^>]*href="([^"]+)"/gi)]
       .map(m => m[1]).filter(x => /^https?:\/\//i.test(x) && !/t\.me\//i.test(x)))];
     const published = block.match(/<time\b[^>]*datetime="([^"]+)"/i)?.[1] || "";
-    const releaseDate = published ? published.slice(0, 10) : null;
+    const releaseDate = telegramReleaseDate(published);
     const title = makeTitle(publicBody, files, postId);
     const sourceUrl = "https://t.me/" + CHANNEL + "/" + postId;
     const downloadUrl = links[0] || sourceUrl;
@@ -163,15 +177,18 @@ async function collect() {
     const version = title.match(/\bv?\d+(?:\.\d+){1,4}(?:[-+][\w.]+)?/i)?.[0] || "";
     const notes = files.length ? "Attachments: " + files.join(" | ") : "";
     const query = [
-      "WITH fresh AS (",
+      "WITH existing AS MATERIALIZED (",
+      " SELECT resource_id FROM public.resource_private_sources WHERE source_url=$10 AND source_type='telegram' LIMIT 1",
+      "), fixed AS (",
+      " UPDATE public.resources r SET release_date=$8::date FROM existing e",
+      " WHERE r.id=e.resource_id AND $8 IS NOT NULL AND r.release_date IS DISTINCT FROM $8::date RETURNING r.id",
+      "), fresh AS (",
       " INSERT INTO public.resources (slug,title,summary,content,category,resource_url,status,version,release_date,source_name)",
-      " SELECT $1,$2,$3,$4,$5,$6,'pending',$7,$8,$9",
-      " WHERE NOT EXISTS (SELECT 1 FROM public.resource_private_sources WHERE source_url=$10)",
+      " SELECT $1,$2,$3,$4,$5,$6,'pending',$7,$8,$9 WHERE NOT EXISTS (SELECT 1 FROM existing)",
       " ON CONFLICT (slug) DO NOTHING RETURNING id",
       "), target AS (",
-      " SELECT id FROM fresh",
-      " UNION ALL",
-      " SELECT id FROM public.resources WHERE slug=$1 AND NOT EXISTS (SELECT 1 FROM fresh)",
+      " SELECT id FROM fresh UNION ALL SELECT resource_id AS id FROM existing",
+      " UNION ALL SELECT id FROM public.resources WHERE slug=$1 AND NOT EXISTS (SELECT 1 FROM fresh) AND NOT EXISTS (SELECT 1 FROM existing)",
       ")",
       "INSERT INTO public.resource_private_sources (resource_id,source_type,source_url,download_url,notes)",
       "SELECT id,'telegram',$10,$6,$11 FROM target",
