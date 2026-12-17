@@ -15,7 +15,7 @@
 <label class="field">私有来源原帖地址（仅管理员可见）</label><input id="sourceUrl" type="url" placeholder="Telegram 原帖或内部来源">
 <label class="field">私有来源备注 / 附件</label><input id="sourceNotes" maxlength="2000">
 <div class="row"><div><label class="field">发布状态</label><select id="status"><option value="pending">待审核</option><option value="published">已发布</option><option value="draft">草稿</option><option value="rejected">拒绝</option></select></div><div><label class="field">来源名称</label><input id="sourceName" value="尤湖沿和ChatGPT联合更新与维护"></div></div>
-<label class="field"><input id="pinned" type="checkbox" style="width:auto"> 置顶此资源</label><div class="actions"><button id="save">保存</button><button class="secondary" id="savePublish">保存并发布</button><button class="secondary" id="cancel">取消</button></div><div class="status" id="editStatus">请检查内容后保存。</div></section>
+<label class="field"><input id="pinned" type="checkbox" style="width:auto"> 置顶到首页（显示在影仓合集与接口与质保之间）</label><p class="muted">仅已发布的资源会显示在首页置顶区；待审核资源通过审核后才会展示。可在资源列表中直接取消置顶。</p><div class="actions"><button id="save">保存</button><button class="secondary" id="savePublish">保存并发布</button><button class="secondary" id="cancel">取消</button></div><div class="status" id="editStatus">请检查内容后保存。</div></section>
 <footer class="panel"><a class="link" href="../index.html" target="_blank" rel="noopener">打开公开资源页面</a></footer>
 </main><script>
 const API="https://br-late-resonance-bexbdj4j-tgcollector.compute.c-9.us-east-2.aws.neon.tech";
