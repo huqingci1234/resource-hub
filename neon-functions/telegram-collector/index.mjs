@@ -255,3 +255,5 @@ export default {
     }
   }
 };
+
+// Public feed never exposes Telegram source URLs; see resource_url sanitization above.
