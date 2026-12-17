@@ -66,8 +66,17 @@ function renderAdminPins(items){
  host.innerHTML=pinned.length?'<section class="yhy-admin-pin-list"><strong class="yhy-admin-pin-heading">📌 置顶资源</strong>'+pinned.map(x=>{
   const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
   const rawPinUrl=String(x.resource_url||x.url||'');const u=/^https?:\/\/t\.me\//i.test(rawPinUrl)?null:safeUrl(rawPinUrl);
-  return '<article class="yhy-admin-pin-item"><div class="yhy-admin-pin-meta">'+escapeHtml(x.release_date||x.date||'')+' · '+escapeHtml(x.category||'资源')+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="yhy-admin-pin-desc">'+renderText(desc)+'</div>'+(u?'<div class="actions"><a href="'+u+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+'</article>';
+  return '<article class="yhy-admin-pin-item"><div class="yhy-admin-pin-meta">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+' · '+escapeHtml(x.category||'资源')+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="yhy-admin-pin-desc">'+renderText(desc)+'</div>'+(u?'<div class="actions"><a href="'+u+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+'</article>';
  }).join('')+'</section>':'';
+}
+function displayReleaseDate(value){
+ const raw=String(value||'').trim();
+ if(!raw)return '';
+ const match=raw.match(/^(\\d{4}-\\d{2}-\\d{2})/);
+ if(match)return match[1];
+ const d=new Date(raw);
+ if(Number.isNaN(d.getTime()))return raw;
+ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 }
 function renderApprovedResources(items){
  const q=$('#search').value.trim().toLowerCase();
