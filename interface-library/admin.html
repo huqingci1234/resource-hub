@@ -33,30 +33,30 @@ function render(){const pending=resources.filter(x=>x.status==="pending").length
 function edit(x=null){editing=x?String(x.id):null;const src=x?source(x.id):{};$("editorTitle").textContent=x?"编辑资源":"新增资源";$("title").value=x?.title||"";$("category").value=x?.category||"";$("date").value=dateForInput(x?.release_date);$("version").value=x?.version||"";$("platforms").value=(x?.platforms||[]).join(", ");$("summary").value=x?.summary||"";$("content").value=x?.content||"";$("url").value=x?.resource_url||"";$("sourceUrl").value=src.source_url||"";$("sourceNotes").value=src.notes||"";$("status").value=x?.status||"pending";$("sourceName").value=x?.source_name||"尤湖沿和ChatGPT联合更新与维护";$("pinned").checked=!!x?.is_pinned;$("editor").classList.remove("hidden");$("editor").scrollIntoView({behavior:"smooth"});msg("editStatus","")}
 function autoFormatPaste(){
  const raw=$("rawPaste").value.trim();if(!raw){msg("editStatus","请先粘贴资源介绍。");return}
- const lines=raw.split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean);
- const pick=(patterns)=>{for(let i=0;i<lines.length;i++){const m=lines[i].match(patterns);if(m){const inline=lines[i].replace(patterns,"").replace(/^[:：\\-\\s]+/,"").trim();const next=inline||lines[i+1]||"";return {value:next,index:i}}}return null};
- const titleHit=pick(/^(?:软件名称|资源名称|名称|标题)\\s*[:：]/i);
- const versionHit=pick(/^(?:版本号|版本|version)\\s*[:：]/i);
- const platformHit=pick(/^(?:支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台)\\s*[:：]/i);
- const updateHit=pick(/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\\s*[:：]?/i);
- if(!$("title").value.trim())$("title").value=titleHit?.value||lines[0].replace(/^#+\\s*/,"").slice(0,120);
+ const lines=raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const pick=(patterns)=>{for(let i=0;i<lines.length;i++){const m=lines[i].match(patterns);if(m){const inline=lines[i].replace(patterns,"").replace(/^[:：\-\s]+/,"").trim();const next=inline||lines[i+1]||"";return {value:next,index:i}}}return null};
+ const titleHit=pick(/^(?:软件名称|资源名称|名称|标题)\s*[:：]/i);
+ const versionHit=pick(/^(?:版本号|版本|version)\s*[:：]/i);
+ const platformHit=pick(/^(?:支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台)\s*[:：]/i);
+ const updateHit=pick(/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i);
+ if(!$("title").value.trim())$("title").value=titleHit?.value||lines[0].replace(/^#+\s*/,"").slice(0,120);
  if(versionHit&&!$("version").value.trim())$("version").value=versionHit.value;
- if(platformHit&&!$("platforms").value.trim())$("platforms").value=platformHit.value.replace(/[、，；;\\/|]+/g,", ");
- const excluded=/^(?:软件名称|资源名称|名称|标题|版本号|版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\\s*[:：]?/i;
+ if(platformHit&&!$("platforms").value.trim())$("platforms").value=platformHit.value.replace(/[、，；;\/|]+/g,", ");
+ const excluded=/^(?:软件名称|资源名称|名称|标题|版本号|版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i;
  const updateIndex=updateHit?updateHit.index:-1;
  let intro=[],updates=[];
  for(let i=0;i<lines.length;i++){
   const line=lines[i];
   if(i===0&&!titleHit&&line===$("title").value)continue;
   if(excluded.test(line))continue;
-  if(updateIndex>=0&&i>updateIndex)updates.push(line);else if(!/^https?:\\/\\//i.test(line))intro.push(line);
+  if(updateIndex>=0&&i>updateIndex)updates.push(line);else if(!/^https?:\/\//i.test(line))intro.push(line);
  }
- const updateText=updates.join("\\n").trim();
- const introText=intro.join("\\n").trim();
+ const updateText=updates.join("\n").trim();
+ const introText=intro.join("\n").trim();
  const platformText=$("platforms").value.trim();
- let summary=[introText,platformText?"支持设备："+platformText:"",updateText?"更新内容：\\n"+updateText:""].filter(Boolean).join("\\n\\n");
+ let summary=[introText,platformText?"支持设备："+platformText:"",updateText?"更新内容：\n"+updateText:""].filter(Boolean).join("\n\n");
  $("summary").value=summary.slice(0,500);
- const formatted=[$("title").value.trim(),$("version").value.trim()?"版本："+$("version").value.trim():"",platformText?"支持设备："+platformText:"",introText,updateText?"更新内容：\\n"+updateText:""].filter(Boolean).join("\\n\\n");
+ const formatted=[$("title").value.trim(),$("version").value.trim()?"版本："+$("version").value.trim():"",platformText?"支持设备："+platformText:"",introText,updateText?"更新内容：\n"+updateText:""].filter(Boolean).join("\n\n");
  $("content").value=formatted.slice(0,20000);
  if(updateText&&summary.length>500)msg("editStatus","已整理；简介字段最多500字，较长的更新内容已完整保留在详细内容中。");
  else msg("editStatus","自动整理完成：已识别内容并填入简介/详细内容，请检查后保存。");
