@@ -1,7 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 
 const sql = neon(process.env.DATABASE_URL);
-const CHANNEL = "aya_app_tool";
+const CHANNELS = ["aya_app_tool", "PPANZU", "yydsys"];
 const EXT = /\.(?:apk|exe|msi|zip|7z|rar|ipa|dmg|json|txt|py|js|jar|pdf)$/i;
 
 function beijingDate(value = new Date()) {
@@ -138,7 +138,7 @@ function makeTitle(text, files, postId) {
   if (EXT.test(title)) title = title.replace(/[-_ ](?:v?\d.*)$/i, "").replace(/\.[^.]+$/, "").trim();
   return (title || "Telegram 资源 " + postId).slice(0, 120);
 }
-async function collect() {
+async function collectChannel(CHANNEL) {
   const response = await fetch("https://t.me/s/" + CHANNEL, {
     headers: {
       "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
@@ -181,7 +181,7 @@ async function collect() {
       " SELECT resource_id FROM public.resource_private_sources WHERE source_url=$10 AND source_type='telegram' LIMIT 1",
       "), fixed AS (",
       " UPDATE public.resources r SET release_date=$8::date FROM existing e",
-      " WHERE r.id=e.resource_id AND $8 IS NOT NULL AND r.release_date IS DISTINCT FROM $8::date RETURNING r.id",
+      " WHERE r.id=e.resource_id AND $8::date IS NOT NULL AND r.release_date IS DISTINCT FROM $8::date RETURNING r.id",
       "), fresh AS (",
       " INSERT INTO public.resources (slug,title,summary,content,category,resource_url,status,version,release_date,source_name)",
       " SELECT $1,$2,$3,$4,$5,$6,'pending',$7,$8,$9 WHERE NOT EXISTS (SELECT 1 FROM existing)",
@@ -202,6 +202,12 @@ async function collect() {
     if (rows.length) added++;
   }
   return { parsed, added, channel: "@" + CHANNEL, autoPublished: 0 };
+}
+
+async function collect() {
+  const results = [];
+  for (const channel of CHANNELS) results.push(await collectChannel(channel));
+  return { channels: results, parsed: results.reduce((n, x) => n + x.parsed, 0), added: results.reduce((n, x) => n + x.added, 0), autoPublished: 0 };
 }
 
 export default {
