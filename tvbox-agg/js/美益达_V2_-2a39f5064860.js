@@ -1,0 +1,132 @@
+var rule = {
+    title: "美益达[V2]",
+    host: "https://www.myd666.tv/api.php/v1.vod",
+    url: "video?tid=fyclassfyfilter&limit=20&pg=fypage",
+    filter_url: "&class={{fl.class}}&area={{fl.area}}&lang={{fl.lang}}&letter={{fl.letter}}&year={{fl.year}}&by={{fl.by}}",
+    filter: {
+        "1": [
+            {
+                key: "class",
+                name: "剧情",
+                value: [{ n: "全部", v: "" }, { n: "动作", v: "动作" }, { n: "喜剧", v: "喜剧" }, { n: "爱情", v: "爱情" }, { n: "科幻", v: "科幻" }, { n: "恐怖", v: "恐怖" }, { n: "剧情", v: "剧情" }, { n: "战争", v: "战争" }, { n: "家庭", v: "家庭" }, { n: "奇幻", v: "奇幻" }, { n: "魔幻", v: "魔幻" }, { n: "冒险", v: "冒险" }, { n: "歌舞", v: "歌舞" }, { n: "院线", v: "院线" }, { n: "悬疑", v: "悬疑" }, { n: "惊悚", v: "惊悚" }, { n: "犯罪", v: "犯罪" }, { n: "警匪", v: "警匪" }, { n: "枪战", v: "枪战" }, { n: "网络电影", v: "网络电影" }, { n: "古装", v: "古装" }, { n: "灾难", v: "灾难" }, { n: "传记", v: "传记" }, { n: "华语", v: "华语" }, { n: "纪实", v: "纪实" }, { n: "青春", v: "青春" }, { n: "历史", v: "历史" }]
+            },
+            {
+                key: "area",
+                name: "地区",
+                value: [{ n: "全部", v: "" }, { n: "大陆", v: "大陆" }, { n: "香港", v: "香港" }, { n: "台湾", v: "台湾" }, { n: "美国", v: "美国" }, { n: "法国", v: "法国" }, { n: "英国", v: "英国" }, { n: "日本", v: "日本" }, { n: "韩国", v: "韩国" }, { n: "德国", v: "德国" }, { n: "泰国", v: "泰国" }, { n: "印度", v: "印度" }, { n: "意大利", v: "意大利" }, { n: "西班牙", v: "西班牙" }, { n: "加拿大", v: "加拿大" }, { n: "其他", v: "其他" }]
+            },
+            {
+                key: "lang",
+                name: "语言",
+                value: [{ n: "全部", v: "" }, { n: "国语", v: "国语" }, { n: "英语", v: "英语" }, { n: "粤语", v: "粤语" }, { n: "闽南语", v: "闽南语" }, { n: "韩语", v: "韩语" }, { n: "日语", v: "日语" }, { n: "法语", v: "法语" }, { n: "德语", v: "德语" }, { n: "其它", v: "其它" }]
+            },
+            {
+                key: "year",
+                name: "年份",
+                value: [{ n: "全部", v: "" }, { n: "2024", v: "2024" }, { n: "2023", v: "2023" }, { n: "2022", v: "2022" }, { n: "2021", v: "2021" }, { n: "2020", v: "2020" }, { n: "2019", v: "2019" }, { n: "2018", v: "2018" }, { n: "2017", v: "2017" }, { n: "2016", v: "2016" }, { n: "2015", v: "2015" }, { n: "2014", v: "2014" }, { n: "2013", v: "2013" }, { n: "2012", v: "2012" }, { n: "2011", v: "2011" }, { n: "2010", v: "2010" }]
+            },
+            {
+                key: "by",
+                name: "排序",
+                value: [{ n: "时间", v: "time" }, { n: "人气", v: "hits" }, { n: "评分", v: "score" }]
+            }
+        ],
+        "2": [
+            {
+                key: "class",
+                name: "剧情",
+                value: [{ n: "全部", v: "" }, { n: "国产", v: "国产" }, { n: "香港", v: "香港" }, { n: "台湾", v: "台湾" }, { n: "韩国", v: "韩国" }, { n: "日本", v: "日本" }, { n: "泰国", v: "泰国" }, { n: "海外", v: "海外" }, { n: "欧美", v: "欧美" }, { n: "家庭", v: "家庭" }, { n: "悬疑", v: "悬疑" }, { n: "犯罪", v: "犯罪" }, { n: "惊悚", v: "惊悚" }, { n: "爱情", v: "爱情" }, { n: "剧情", v: "剧情" }, { n: "青春", v: "青春" }, { n: "古装", v: "古装" }, { n: "奇幻", v: "奇幻" }, { n: "都市", v: "都市" }, { n: "情感", v: "情感" }, { n: "言情", v: "言情" }, { n: "玄幻", v: "玄幻" }, { n: "芒果出品", v: "芒果出品" }, { n: "校园", v: "校园" }, { n: "励志", v: "励志" }, { n: "农村", v: "农村" }]
+            },
+            {
+                key: "area",
+                name: "地区",
+                value: [{ n: "全部", v: "" }, { n: "大陆", v: "大陆" }, { n: "韩国", v: "韩国" }, { n: "香港", v: "香港" }, { n: "台湾", v: "台湾" }, { n: "日本", v: "日本" }, { n: "美国", v: "美国" }, { n: "泰国", v: "泰国" }, { n: "英国", v: "英国" }, { n: "新加坡", v: "新加坡" }]
+            },
+            {
+                key: "lang",
+                name: "语言",
+                value: [{ n: "全部", v: "" }, { n: "国语", v: "国语" }, { n: "英语", v: "英语" }, { n: "粤语", v: "粤语" }, { n: "闽南语", v: "闽南语" }, { n: "韩语", v: "韩语" }, { n: "日语", v: "日语" }, { n: "其它", v: "其它" }]
+            },
+            {
+                key: "year",
+                name: "年份",
+                value: [{ n: "全部", v: "" }, { n: "2024", v: "2024" }, { n: "2023", v: "2023" }, { n: "2022", v: "2022" }, { n: "2021", v: "2021" }, { n: "2020", v: "2020" }, { n: "2019", v: "2019" }, { n: "2018", v: "2018" }, { n: "2017", v: "2017" }, { n: "2016", v: "2016" }, { n: "2015", v: "2015" }, { n: "2014", v: "2014" }, { n: "2013", v: "2013" }, { n: "2012", v: "2012" }, { n: "2011", v: "2011" }, { n: "2010", v: "2010" }]
+            },
+            {
+                key: "by",
+                name: "排序",
+                value: [{ n: "时间", v: "time" }, { n: "人气", v: "hits" }, { n: "评分", v: "score" }]
+            }
+        ],
+        "3": [
+            {
+                key: "class",
+                name: "剧情",
+                value: [{ n: "全部", v: "" }, { n: "大陆综艺", v: "大陆综艺" }, { n: "港台综艺", v: "港台综艺" }, { n: "日韩综艺", v: "日韩综艺" }, { n: "欧美综艺", v: "欧美综艺" }, { n: "真人秀", v: "真人秀" }, { n: "相声", v: "相声" }, { n: "脱口秀", v: "脱口秀" }, { n: "喜剧", v: "喜剧" }, { n: "搞笑", v: "搞笑" }, { n: "访谈", v: "访谈" }, { n: "情感", v: "情感" }, { n: "文化", v: "文化" }, { n: "明星", v: "明星" }, { n: "旅游", v: "旅游" }, { n: "教育", v: "教育" }, { n: "亲子", v: "亲子" }, { n: "美食", v: "美食" }, { n: "游戏", v: "游戏" }, { n: "养成", v: "养成" }, { n: "音乐", v: "音乐" }, { n: "生活", v: "生活" }, { n: "竞演", v: "竞演" }, { n: "晚会", v: "晚会" }]
+            },
+            {
+                key: "area",
+                name: "地区",
+                value: [{ n: "全部", v: "" }, { n: "大陆", v: "大陆" }, { n: "香港", v: "香港" }, { n: "台湾", v: "台湾" }, { n: "韩国", v: "韩国" }, { n: "美国", v: "美国" }]
+            },
+            {
+                key: "lang",
+                name: "语言",
+                value: [{ n: "全部", v: "" }, { n: "国语", v: "国语" }, { n: "英语", v: "英语" }, { n: "粤语", v: "粤语" }, { n: "闽南语", v: "闽南语" }, { n: "韩语", v: "韩语" }, { n: "日语", v: "日语" }, { n: "其它", v: "其它" }]
+            },
+            {
+                key: "year",
+                name: "年份",
+                value: [{ n: "全部", v: "" }, { n: "2024", v: "2024" }, { n: "2023", v: "2023" }, { n: "2022", v: "2022" }, { n: "2021", v: "2021" }, { n: "2020", v: "2020" }, { n: "2019", v: "2019" }, { n: "2018", v: "2018" }, { n: "2017", v: "2017" }, { n: "2016", v: "2016" }, { n: "2015", v: "2015" }, { n: "2014", v: "2014" }, { n: "2013", v: "2013" }, { n: "2012", v: "2012" }, { n: "2011", v: "2011" }, { n: "2010", v: "2010" }]
+            },
+            {
+                key: "by",
+                name: "排序",
+                value: [{ n: "时间", v: "time" }, { n: "人气", v: "hits" }, { n: "评分", v: "score" }]
+            }
+        ],
+        "4": [
+            {
+                key: "class",
+                name: "剧情",
+                value: [{ n: "全部", v: "" }, { n: "国产动漫", v: "国产动漫" }, { n: "港台动漫", v: "港台动漫" }, { n: "日韩动漫", v: "日韩动漫" }, { n: "欧美动漫", v: "欧美动漫" }, { n: "热血", v: "热血" }, { n: "冒险", v: "冒险" }, { n: "玄幻", v: "玄幻" }, { n: "武侠", v: "武侠" }, { n: "动漫", v: "动漫" }, { n: "动作", v: "动作" }, { n: "动画", v: "动画" }, { n: "奇幻", v: "奇幻" }, { n: "古装", v: "古装" }, { n: "搞笑", v: "搞笑" }, { n: "励志", v: "励志" }, { n: "青春", v: "青春" }, { n: "校园", v: "校园" }, { n: "恋爱", v: "恋爱" }, { n: "漫画改编", v: "漫画改编" }, { n: "TV版", v: "TV版" }, { n: "治愈", v: "治愈" }, { n: "职场", v: "职场" }, { n: "日常", v: "日常" }, { n: "益智", v: "益智" }, { n: "合家欢", v: "合家欢" }]
+            },
+            {
+                key: "area",
+                name: "地区",
+                value: [{ n: "全部", v: "" }, { n: "大陆", v: "大陆" }, { n: "日本", v: "日本" }, { n: "美国", v: "美国" }]
+            },
+            {
+                key: "lang",
+                name: "语言",
+                value: [{ n: "全部", v: "" }, { n: "国语", v: "国语" }, { n: "英语", v: "英语" }, { n: "粤语", v: "粤语" }, { n: "闽南语", v: "闽南语" }, { n: "韩语", v: "韩语" }, { n: "日语", v: "日语" }, { n: "其它", v: "其它" }]
+            },
+            {
+                key: "year",
+                name: "年份",
+                value: [{ n: "全部", v: "" }, { n: "2024", v: "2024" }, { n: "2023", v: "2023" }, { n: "2022", v: "2022" }, { n: "2021", v: "2021" }, { n: "2020", v: "2020" }, { n: "2019", v: "2019" }, { n: "2018", v: "2018" }, { n: "2017", v: "2017" }, { n: "2016", v: "2016" }, { n: "2015", v: "2015" }, { n: "2014", v: "2014" }, { n: "2013", v: "2013" }, { n: "2012", v: "2012" }, { n: "2011", v: "2011" }, { n: "2010", v: "2010" }]
+            },
+            {
+                key: "by",
+                name: "排序",
+                value: [{ n: "时间", v: "time" }, { n: "人气", v: "hits" }, { n: "评分", v: "score" }]
+            }
+        ]
+    },
+    detailUrl: "/detail?vod_id=fyid",
+    searchUrl: "/search?text=**&pg=fypage",
+    searchable: 2,
+    quickSearch: 0,
+    filterable: 1,
+    headers: { "User-Agent": "okhttp/4.1.0" },
+    timeout: 5000,
+    class_name: "电影&电视剧&综艺&动漫",
+    class_url: "1&2&3&4",
+    play_parse: true,
+    lazy: "js:\n\t\tlet play_Url = '';\n\t\tif (/\\.m3u8|\\.mp4/.test(input)) {\n\t\t\tinput = {\n\t\t\t\tjx: 0,\n\t\t\t\turl: input,\n\t\t\t\tparse: 0\n\t\t\t}\n\t\t} else if (/,/.test(input) && /url=/.test(input)) {\n\t\t\tinput = input.split('url=');\n\t\t\tplay_Url = input[0].split(',')[0];\n\t\t\tinput = {\n\t\t\t\tjx: 0,\n\t\t\t\turl: input[1],\n\t\t\t\tplayUrl: play_Url,\n\t\t\t\tparse: 1\n\t\t\t}\n\t\t} else if (/url=|id=/.test(input)) {\n\t\t\tinput = {\n\t\t\t\tjx: 0,\n\t\t\t\turl: JSON.parse(request(input)).url,\n\t\t\t\tparse: 0\n\t\t\t}\n        } else if (/youku|iqiyi|v\\.qq\\.com|pptv|sohu|le\\.com|1905\\.com|mgtv|bilibili|ixigua/.test(input)) {\n\t\t\tplay_Url = /bilibili/.test(input) ? 'https://jx.xmflv.com/?url=' : 'https://jx.777jiexi.com/player/?url='; // type0的parse\n\t\t\t// play_Url = /bilibili/.test(input) ? 'https://jx.xmflv.com/?url=' : 'json:http://pandown.pro/app/kkdy.php?url='; // type1的parse可加'json:'直接解析url (除了蜂蜜的'影视TV'，其它的壳皆可用)\n\t\t\tinput = {\n\t\t\t\tjx: 0,\n\t\t\t\turl: input,\n\t\t\t\tplayUrl: play_Url,\n\t\t\t\tparse: 1,\n\t\t\t\theader: JSON.stringify({\n\t\t\t\t\t'user-agent': 'Mozilla/5.0',\n\t\t\t\t}),\n\t\t\t}\n\t\t} else {\n\t\t\tinput\n\t\t}\n    ",
+    limit: 6,
+    "推荐": "js:\n        let d = [];\n        let jsondata = [];\n        let videoList = [];\n        if (/v1\\.vod/.test(HOST)) {\n            if(HOST.endsWith('/')){\n                jsondata = JSON.parse(request(HOST + 'vodPhbAll'));\n            } else {\n                jsondata = JSON.parse(request(HOST + '/vodPhbAll'));\n            }\n            videoList = jsondata.data.list;\n        } else {\n            if(HOST.endsWith('/')){\n                jsondata = JSON.parse(request(HOST + 'index_video'));\n            } else {\n                jsondata = JSON.parse(request(HOST + '/index_video'));\n            }\n            videoList = /xgapp/.test(HOST) ? jsondata.data : jsondata.list;\n        }\n        // log('videoList =========> '+stringify(videoList));\n        videoList.forEach((it,idex) => {\n            let vlist = /v1\\.vod/.test(HOST) ? videoList[idex].vod_list : videoList[idex].vlist ;\n            vlist.forEach(it => {\n                d.push({\n                    url:it.vod_id,\n                    title:it.vod_name,\n                    img:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n                    desc:it.vod_remarks,\n                });\n            });\n        });\n        setResult(d);\n    ",
+    "一级": "js:\n        let d = [];\n        let jsondata = [];\n        let videoList = [];\n        if (/v1\\.vod/.test(HOST)) {\n            input = input.replace('video','v1.vod').replace('tid','type').replace('pg=','page=');\n            jsondata = JSON.parse(request(input));\n            videoList = jsondata.data.list;\n        } else {\n            input = HOST + '/'+ input.split('/')[4];\n            jsondata = JSON.parse(request(input));\n            videoList = jsondata.list || jsondata.data;\n        }\n        // log('videoList =========> '+stringify(videoList));\n        videoList.forEach(it => {\n            d.push({\n                url:it.vod_id,\n                title:it.vod_name,\n                img:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n                desc:it.vod_remarks,\n            });\n        });\n        setResult(d);\n    ",
+    "二级": "js: \n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = HOST + '/'+ input.split('/')[3];\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3].replace('detail','video_detail').replace('vod_id','id');\n\t\t}\n\t\ttry {\n\t\t\tlet html = request(input);\n\t\t\thtml = JSON.parse(html);\n\t\t\tlet node = /xgapp/.test(HOST) ? html.data.vod_info : html.data;\n\t\t\tVOD = {\n\t\t\t\tvod_id: node.vod_id,\n\t\t\t\tvod_name: node.vod_name,\n\t\t\t\tvod_pic: node.vod_pic,\n\t\t\t\ttype_name: node.vod_class,\n\t\t\t\tvod_year: node.vod_year,\n\t\t\t\tvod_area: node.vod_area,\n\t\t\t\tvod_remarks: node.vod_remarks,\n\t\t\t\tvod_actor: node.vod_actor,\n\t\t\t\tvod_director: node.vod_director,\n\t\t\t\tvod_content: node.vod_content.strip()\n\t\t\t};\n\t\t\tif (typeof play_url === 'undefined') {\n\t\t\t\tvar play_url = ''\n\t\t\t}\n\t\t\tvar name = {\n\t\t\t\t'bfzym3u8': '暴风',\n\t\t\t\t'1080zyk': '优质',\n\t\t\t\t'kuaikan': '快看',\n\t\t\t\t'lzm3u8': '量子',\n\t\t\t\t'ffm3u8': '非凡',\n\t\t\t\t'haiwaikan': '海外看',\n\t\t\t\t'gsm3u8': '光速',\n\t\t\t\t'zuidam3u8': '最大',\n\t\t\t\t'bjm3u8': '八戒',\n\t\t\t\t'snm3u8': '索尼',\n\t\t\t\t'wolong': '卧龙',\n\t\t\t\t'xlm3u8': '新浪',\n\t\t\t\t'yhm3u8': '樱花',\n\t\t\t\t'tkm3u8': '天空',\n\t\t\t\t'jsm3u8': '极速',\n\t\t\t\t'wjm3u8': '无尽',\n\t\t\t\t'sdm3u8': '闪电',\n\t\t\t\t'kcm3u8': '快车',\n\t\t\t\t'jinyingm3u8': '金鹰',\n\t\t\t\t'fsm3u8': '飞速',\n\t\t\t\t'tpm3u8': '淘片',\n\t\t\t\t'lem3u8': '鱼乐',\n\t\t\t\t'dbm3u8': '百度',\n\t\t\t\t'tomm3u8': '番茄',\n\t\t\t\t'ukm3u8': 'U酷',\n\t\t\t\t'ikm3u8': '爱坤',\n\t\t\t\t'hnzym3u8': '红牛资源',\n\t\t\t\t'hnm3u8': '红牛',\n\t\t\t\t'68zy_m3u8': '68',\n\t\t\t\t'kdm3u8': '酷点',\n\t\t\t\t'bdxm3u8': '北斗星',\n\t\t\t\t'qhm3u8': '奇虎',\n\t\t\t\t'hhm3u8': '豪华',\n\t\t\t\t'kbm3u8': '快播'\n\t\t\t};\n\t\t\tlet episodes = /v1\\.vod/.test(HOST)?node.vod_play_list:node.vod_url_with_player;\n\t\t\tif (episodes != '') {\n\t\t\t\tlet playMap = {};\n\t\t\t\tlet arr = [];\n\t\t\t\tepisodes.forEach(ep => {\n\t\t\t\t\tlet from = [];\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tfrom = ep.player_info.from||ep.player_info.show||ep.from||ep.show;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tfrom = ep.code||ep.name;\n\t\t\t\t\t}\n\t\t\t\t\tif (!playMap.hasOwnProperty(from)) {\n\t\t\t\t\t\tplayMap[from] = []\n\t\t\t\t\t}\n\t\t\t\t\tlet parse_api = '';\n\t\t\t\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\t\t\t\tparse_api = ep.player_info.parse != null ? ep.player_info.parse : ep.player_info.parse2;\n\t\t\t\t\t\t// parse_api = /,/.test(parse_api) ? parse_api.split(',')[1] : parse_api;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tparse_api = ep.parse_api;\n\t\t\t\t\t}\n\t\t\t\t\tlog('parse_api =========> '+parse_api);\n\t\t\t\t\tif (parse_api != null && !/\\.m3u8|\\.mp4/.test(ep.url)) {\n\t\t\t\t\t\tparse_api = parse_api.replaceAll('..','.') ;\n\t\t\t\t\t\tep.url = ep.url.replaceAll('$','$'+parse_api);\n\t\t\t\t\t}\n\t\t\t\t\tif (from != null) playMap[from].push(ep.url)\n\t\t\t\t});\n\t\t\t\tfor (var key in playMap) {\n\t\t\t\t\tif ('bfzym3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 1\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('1080zyk' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 2\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('kuaikan' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 3\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('lzm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 4\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('ffm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 5\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('snm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 6\n\t\t\t\t\t\t})\n\t\t\t\t\t} else if ('qhm3u8' == key) {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key],\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 7\n\t\t\t\t\t\t})\n\t\t\t\t\t} else {\n\t\t\t\t\t\tarr.push({\n\t\t\t\t\t\t\tflag: name[key] ? name[key] : key,\n\t\t\t\t\t\t\turl: playMap[key],\n\t\t\t\t\t\t\tsort: 8\n\t\t\t\t\t\t})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tarr.sort((a, b) => a.sort - b.sort);\n\t\t\t\tlet playFrom = [];\n\t\t\t\tlet playList = [];\n\t\t\t\tarr.map(val => {\n\t\t\t\t\tif (!/undefined/.test(val.flag)) {\n\t\t\t\t\t\tplayFrom.push(val.flag);\n\t\t\t\t\t\tplayList.push(val.url);\n\t\t\t\t\t}\n\t\t\t\t})\n\t\t\t\tVOD.vod_play_from = playFrom.join('$$$');\n\t\t\t\tVOD.vod_play_url = playList.join('$$$');\n\t\t\t} else {\n\t\t\t\tVOD.vod_play_from = node.vod_play_from;\n\t\t\t\tVOD.vod_play_url = node.vod_play_url;\n\t\t\t}\n\t\t} catch (e) {\n\t\t\tlog(\"获取二级详情页发生错误:\" + e.message);\n\t\t}\n\t",
+    "搜索": "js:\n\t\tlet d = [];\n\t\tlet jsondata = [];\n\t\tlet videoList = [];\n\t\tif (/v1\\.vod/.test(HOST)) {\n\t\t\tinput = (HOST + '/'+ input.split('/')[3]).replace('/search','').replace('text=','wd=').replace('pg=','page=');\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.data.list;\n\t\t} else {\n\t\t\tinput = HOST + '/'+ input.split('/')[3]\n\t\t\tjsondata = JSON.parse(request(input));\n\t\t\tvideoList = jsondata.list || jsondata.data;\n\t\t}\n\t\t// log('videoList =========> '+stringify(videoList));\n\t\tvideoList.forEach(it => {\n\t\t\td.push({\n\t\t\t\turl:it.vod_id,\n\t\t\t\ttitle:it.vod_name,\n\t\t\t\timg:it.vod_pic.startsWith('http') ? it.vod_pic : it.vod_pic.startsWith('//') ? 'https:' + it.vod_pic : it.vod_pic.startsWith('/') ? getHome(HOST) + it.vod_pic : getHome(HOST) + '/' + it.vod_pic,\n\t\t\t\tdesc:it.vod_remarks,\n\t\t\t});\n\t\t});\n\t\tsetResult(d);\n\t"
+};
