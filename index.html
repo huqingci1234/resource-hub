@@ -25,6 +25,21 @@
   }
 }
 </style>
+
+<style id="yhy-desktop-clean-header">
+/* 电脑端首页精简：去掉英文装饰、宣传口号，只保留站点名称和实际操作 */
+@media (min-width: 681px) {
+  .hero:before,
+  .hero .brand,
+  .hero p,
+  header .brand { display:none !important; content:none !important; }
+  .top { padding:16px 0 8px !important; }
+  .hero { padding:10px 0 12px !important; }
+  .hero h1 { margin:0 0 12px !important; }
+  .toolbar { margin-top:0 !important; }
+  .footer p { display:none !important; }
+}
+</style>
 </head><body><div class="wrap"><header class="top"><section class="hero"><h1 id="pageTitle">尤湖沿环球资源站</h1><div class="toolbar"><input id="search" class="search" placeholder="搜索类目或内容…"><button class="btn" id="refresh">刷新内容</button><button class="btn" id="installApp" type="button">安装到手机桌面</button></div></section></header>
 <div id="yhy-update-pin" aria-label="置顶资源更新公告" role="button" tabindex="0">
   <div class="yhy-pin-title">📌 尤湖沿资源更新公告 <span style="font-size:12px;font-weight:600">（点击公告区域查看完整内容）</span></div>
