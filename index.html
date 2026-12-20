@@ -301,4 +301,54 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(91,170,255,.18),transpare
 }
 </style>
 
+
+<style id="yhy-ambient-motion">
+/* 背景氛围升级：只让外围光环流动，正文与卡片保持静止 */
+html,body{min-height:100%;background:#101a32!important}
+body{
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(48,132,220,.34),transparent 34%),
+  radial-gradient(ellipse at 92% 18%,rgba(133,83,210,.30),transparent 32%),
+  radial-gradient(ellipse at 52% 92%,rgba(24,160,151,.20),transparent 38%),
+  linear-gradient(145deg,#101a32 0%,#182744 48%,#121d35 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(rgba(183,211,255,.22) .8px,transparent .8px);
+ background-size:26px 26px;opacity:.20;
+}
+.wrap{position:relative;isolation:isolate}
+.wrap:before{
+ content:"";position:absolute;inset:-3px;z-index:-1;pointer-events:none;
+ padding:2px;border-radius:27px;
+ background:conic-gradient(from 0deg,rgba(78,190,255,.10) 0deg,rgba(78,190,255,.10) 205deg,#56dcff 238deg,#a78bfa 270deg,#52e0c4 305deg,rgba(78,190,255,.10) 340deg,rgba(78,190,255,.10) 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ filter:drop-shadow(0 0 8px rgba(74,190,255,.28));
+ animation:yhy-orbit-ring 18s linear infinite;
+}
+@keyframes yhy-orbit-ring{to{transform:rotate(360deg)}}
+.hero{
+ background:linear-gradient(125deg,rgba(255,255,255,.97),rgba(235,245,255,.96) 55%,rgba(245,237,255,.96))!important;
+ border-color:rgba(190,214,245,.9)!important;
+ box-shadow:0 16px 42px rgba(2,12,32,.22),inset 0 1px 0 #fff!important;
+}
+.card,.resource-item,#nav,#yhy-interface-warranty,#yhy-admin-pins .yhy-admin-pin-list{
+ box-shadow:0 12px 32px rgba(2,12,32,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,250,255,.97))!important}
+.resource-item{background:linear-gradient(145deg,#fff,#f8fbff)!important}
+#nav{background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(239,246,255,.97))!important}
+#yhy-update-pin{box-shadow:0 10px 30px rgba(2,12,32,.18)!important}
+.footer{color:#b7c9e2!important;border-color:rgba(190,214,245,.22)!important}
+@media(max-width:680px){
+ .wrap:before{inset:-2px;border-radius:21px;padding:1.5px}
+ body{background-attachment:scroll!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .wrap:before{animation:none!important}
+}
+</style>
+
 </body></html>
