@@ -194,4 +194,93 @@ $('#refresh').onclick=()=>{load(true);loadApproved()};$('#search').oninput=draw;
   }
 })();
 </script>
+
+<!-- 2026-12 环球资源站体验升级：仅覆盖前台样式与交互，不改资源数据及接口 -->
+<style id="yhy-ui-refresh">
+:root{color-scheme:light;--bg:#f3f7fc;--panel:rgba(255,255,255,.94);--line:#dce6f2;--text:#1c2d42;--muted:#64758b;--blue:#246bd1;--cyan:#168b83}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(91,170,255,.18),transparent 34%),radial-gradient(ellipse at 92% 10%,rgba(167,130,255,.15),transparent 30%),linear-gradient(180deg,#f5f9ff 0%,#eef4fb 55%,#f8faff 100%);color:var(--text)}
+.wrap{width:min(1120px,calc(100% - 30px))}
+.top{padding:26px 0 12px}
+.hero{padding:22px 24px 24px;border:1px solid rgba(255,255,255,.95);border-radius:22px;background:linear-gradient(115deg,rgba(255,255,255,.96),rgba(239,247,255,.94) 58%,rgba(248,242,255,.95));box-shadow:0 12px 34px rgba(47,89,140,.09)}
+.hero:before{content:"RESOURCE HUB  ·  尤湖沿科技";display:block;margin-bottom:9px;color:#4380bd;font-size:11px;font-weight:850;letter-spacing:.16em}
+.hero h1{margin:0;font-size:clamp(27px,5vw,40px);font-weight:900;letter-spacing:.02em;color:#183b60}
+.hero p{color:#62758c}
+.toolbar{margin-top:18px}
+.search{min-height:48px;border-radius:14px;background:#fff;border-color:#d8e4f1;box-shadow:inset 0 1px 2px rgba(30,60,90,.03)}
+.search:focus{border-color:#6aa6e8;box-shadow:0 0 0 4px rgba(53,132,218,.12)}
+.btn{min-height:44px;border-radius:13px;background:#fff;border-color:#d8e4f1;color:#294563;font-weight:700;transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(45,91,145,.1)}
+#nav{display:flex!important;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scrollbar-width:thin}
+#nav .catbtn{width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 15px;border:1px solid #d9e5f2;background:rgba(255,255,255,.86);color:#49627d;font-size:13px;font-weight:750;border-radius:999px}
+#nav .catbtn.active,#nav .catbtn:hover{background:linear-gradient(110deg,#e5f2ff,#f0edff);border-color:#a9c9ec;color:#245b98}
+.layout{display:block;padding:8px 0 44px}
+.content{min-width:0}
+.card{border:1px solid #dce6f1;border-radius:19px;background:rgba(255,255,255,.95);box-shadow:0 7px 22px rgba(37,73,116,.055);padding:22px;margin-bottom:16px}
+.card h2{color:#214d79}
+.card.featured{border-color:#cbdcf0;background:linear-gradient(145deg,#fff,#f7fbff);box-shadow:0 10px 28px rgba(44,91,146,.08)}
+.card.featured h2{background:linear-gradient(90deg,#168b83,#426fce,#8b63c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.featured .bodytext strong,.bodytext strong,.resource-copy strong{color:#243e5b;font-weight:850}
+.resource-date{margin:20px 0 9px;border-left:4px solid #3a9b84;border-radius:8px;background:linear-gradient(90deg,#e9f7f2,#f4fbf8);color:#28745e;font-size:15px;font-weight:850}
+.resource-item{border:1px solid #e0e9f3;border-radius:15px;background:#fff;padding:17px;box-shadow:0 3px 12px rgba(35,70,110,.035)}
+.resource-item h3{color:#245783;font-size:18px;font-weight:850}
+.resource-copy{color:#52647a}
+.resource-copy a,.bodytext a{color:#176bc1;text-decoration:none;border-bottom:1px solid rgba(23,107,193,.28)}
+.resource-copy a:hover,.bodytext a:hover{color:#0e4f91;border-bottom-color:currentColor}
+.platform-tag{border-color:#cfe7df;background:#eff9f5;color:#28745e;font-weight:800}
+#yhy-update-pin{border:1px solid #cbdcf0;background:linear-gradient(110deg,#eaf5ff,#f2efff 58%,#fff3f7);box-shadow:0 7px 22px rgba(43,91,145,.09);border-radius:16px;padding:14px 17px}
+#yhy-update-pin .yhy-pin-title{color:#205783;font-size:15px}
+#yhy-update-pin .yhy-pin-content{font-size:13px;color:#39536e}
+#yhy-admin-pins .yhy-admin-pin-list{border-color:#cbdcf0;background:linear-gradient(110deg,#edf6ff,#f7f2ff);box-shadow:0 6px 18px rgba(43,91,145,.06)}
+#yhy-interface-warranty{border-color:#d8e5f1;background:linear-gradient(110deg,#f5faff,#fff)}
+.footer{border-color:#dce6f1;color:#75859a}
+#yhy-update-dialog{border:1px solid #d9e6f3}
+.empty{border-style:dashed}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 22px)}
+ .top{padding-top:12px}
+ .hero{padding:18px 15px;border-radius:18px}
+ .toolbar{gap:8px}
+ .search{flex-basis:100%;min-width:0}
+ .btn{flex:1;padding:9px 10px;font-size:13px}
+ .card{padding:15px;border-radius:16px}
+ .resource-item{padding:14px}
+ .resource-item h3{font-size:17px}
+ #yhy-update-pin{padding:11px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<script id="yhy-ui-refresh-script">
+(function(){
+  // 显示分类快捷导航，并补充“全部资源”入口。
+  var oldDraw=window.draw;
+  if(typeof oldDraw==="function"){
+    window.draw=function(){
+      oldDraw();
+      var nav=document.getElementById("nav");
+      if(!nav)return;
+      nav.hidden=false;
+      if(!nav.querySelector('[data-id="__all__"]')){
+        var all=document.createElement("button");
+        all.className="catbtn"+(window.active==="all"?" active":"");
+        all.dataset.id="__all__";
+        all.textContent="全部资源";
+        all.addEventListener("click",function(){window.active="all";window.draw();});
+        nav.insertBefore(all,nav.firstChild);
+      }
+    };
+    window.draw();
+  }
+  // 公告首次仍可查看；关闭后记住选择，避免每次进入都弹出。
+  var key="yhy-update-dismissed-v2";
+  var overlay=document.getElementById("yhy-update-overlay");
+  try{if(localStorage.getItem(key)==="1"&&overlay)overlay.style.display="none";}catch(e){}
+  function remember(){try{localStorage.setItem(key,"1");}catch(e){}}
+  ["yhy-update-close","yhy-update-dismiss"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.addEventListener("click",remember);
+  });
+  if(overlay)overlay.addEventListener("click",function(e){if(e.target===overlay)remember();});
+})();
+</script>
+
 </body></html>
