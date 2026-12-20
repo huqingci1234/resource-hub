@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102039"><title>尤湖沿科技｜资源审核管理</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#edf4ff;background:#0b1220}*{box-sizing:border-box}body{margin:0;padding:16px 10px 44px;background:radial-gradient(ellipse at 18% 0%,#1b3856,transparent 42%),#0b1220}.wrap{max-width:980px;margin:auto}h1{font-size:25px;margin:0 0 5px}.muted{color:#9aabc4;font-size:13px;line-height:1.65}.panel,.item{background:#142137;border:1px solid #2b3d58;border-radius:15px;padding:15px;margin:12px 0}.field{display:block;margin:10px 0 5px;font-weight:650;font-size:13px}input,textarea,select{width:100%;padding:11px;border:1px solid #354a68;border-radius:9px;background:#0d1829;color:#edf4ff;font:inherit}textarea{min-height:90px;resize:vertical}button{border:1px solid #2b8bd5;border-radius:9px;padding:9px 13px;background:#1766a8;color:white;font:inherit;cursor:pointer;margin:4px 5px 4px 0}.secondary{background:#1d3857;border-color:#3a5879}.publish{background:#14583f;border-color:#23835d}.danger{background:#4b2630;border-color:#75404b}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.status{padding:10px;border-radius:9px;background:#0d1a2c;color:#b9cce3;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat,.tag{border:1px solid #354a68;background:#0d1a2c;border-radius:9px;padding:6px 10px;font-size:12px}.list{display:grid;gap:10px}.item{margin:0;padding:13px}.item h3{font-size:16px;margin:0 0 5px}.meta{color:#9aabc4;font-size:12px;margin:5px 0}.desc{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e4f4;font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:110px}.link{color:#83c4ff}@media(max-width:600px){.row{grid-template-columns:1fr}.actions{display:grid;grid-template-columns:1fr 1fr}.actions button{width:100%;min-width:0}body{padding:12px 8px 34px}}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#edf4ff;background:#0b1220}*{box-sizing:border-box}body{margin:0;padding:16px 10px 44px;background:radial-gradient(ellipse at 18% 0%,#1b3856,transparent 42%),#0b1220}.wrap{max-width:980px;margin:auto}h1{font-size:25px;margin:0 0 5px}.muted{color:#9aabc4;font-size:13px;line-height:1.65}.panel,.item{background:#142137;border:1px solid #2b3d58;border-radius:15px;padding:15px;margin:12px 0}.field{display:block;margin:10px 0 5px;font-weight:650;font-size:13px}input,textarea,select{width:100%;padding:11px;border:1px solid #354a68;border-radius:9px;background:#0d1829;color:#edf4ff;font:inherit}textarea{min-height:90px;resize:vertical}button{border:1px solid #2b8bd5;border-radius:9px;padding:9px 13px;background:#1766a8;color:white;font:inherit;cursor:pointer;margin:4px 5px 4px 0}.secondary{background:#1d3857;border-color:#3a5879}.publish{background:#14583f;border-color:#23835d}.danger{background:#4b2630;border-color:#75404b}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.status{padding:10px;border-radius:9px;background:#0d1a2c;color:#b9cce3;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat,.tag{border:1px solid #354a68;background:#0d1a2c;border-radius:9px;padding:6px 10px;font-size:12px}.list{display:grid;gap:10px}.item{margin:0;padding:13px}.item h3{font-size:16px;margin:0 0 5px}.meta{color:#9aabc4;font-size:12px;margin:5px 0}.desc{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e4f4;font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:110px}.link{color:#83c4ff}.preview{border:1px solid #3977a8;background:#10243a;border-radius:12px;padding:12px;margin-top:12px}.preview h4{margin:0 0 8px}.preview p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#d7e4f4;margin:6px 0}.preview .preview-links{padding-left:18px}.preview-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}@media(max-width:600px){.row{grid-template-columns:1fr}.actions{display:grid;grid-template-columns:1fr 1fr}.actions button{width:100%;min-width:0}body{padding:12px 8px 34px}}
 </style></head><body><main class="wrap">
 <header><h1>尤湖沿科技｜资源审核管理</h1><div class="muted">GitHub 令牌验证 · Neon 资源库 · 审核通过后自动同步公开资源站</div></header>
 <section class="panel" id="loginPanel"><h3>GitHub 令牌登录</h3><p class="muted">粘贴 GitHub Personal Access Token。令牌只保存在当前页面内存中，刷新或关闭页面即清除；不会保存到网站或数据库。仅允许 GitHub 账号 huqingci1234 管理。</p><label class="field" for="token">GitHub Token</label><input id="token" type="password" autocomplete="off" placeholder="粘贴 GitHub Token"><div class="actions"><button id="connect">验证令牌并进入后台</button></div><div class="status" id="loginStatus">等待令牌验证。</div></section>
 <section class="panel hidden" id="dashboard"><div class="row"><div><h3>资源管理</h3><div class="muted" id="counts">加载中…</div></div><div class="actions"><button class="secondary" id="refresh">刷新资源</button><button class="secondary" id="logout">退出登录</button><button id="newResource">新增资源</button></div></div><div class="status" id="dashStatus">已连接。</div><div class="row"><div><label class="field">状态筛选</label><select id="filter"><option value="pending">待审核</option><option value="published">已发布</option><option value="all">全部</option><option value="rejected">已拒绝</option><option value="draft">草稿</option></select></div><div><label class="field">搜索</label><input id="search" placeholder="搜索名称、分类或说明"></div></div><div class="list" id="items"></div></section>
 <section class="panel hidden" id="editor"><h3 id="editorTitle">新增资源</h3><input id="editId" type="hidden">
-<label class="field">一键粘贴原始资源介绍</label><textarea id="rawPaste" maxlength="20000" placeholder="把软件介绍、支持设备、版本和更新日志整段粘贴到这里……"></textarea><div class="actions"><button type="button" id="formatPaste">自动整理内容</button><button type="button" class="secondary" id="clearPaste">清空粘贴框</button></div><p class="muted">自动识别名称、版本、支持设备/平台和更新内容；更新内容会合并进简介。整理后可继续手动修改，再保存或发布。</p>
+<label class="field">一键粘贴原始资源介绍</label><textarea id="rawPaste" maxlength="20000" placeholder="把软件介绍、支持设备、版本和更新日志整段粘贴到这里……"></textarea><div class="actions"><button type="button" id="aiFormatPaste">AI 智能整理</button><button type="button" class="secondary" id="formatPaste">本地规则整理</button><button type="button" class="secondary" id="clearPaste">清空粘贴框</button></div><p class="muted">AI 整理只在你主动点击时调用。结果先预览，确认后才填入编辑框；不会自动保存或发布。原始粘贴内容会保留。</p><div id="aiPreview" class="preview hidden"><h4>AI 整理结果预览</h4><div id="aiPreviewBody"></div><div class="preview-actions"><button type="button" id="confirmAi">确认并填入编辑框</button><button type="button" class="secondary" id="cancelAi">取消预览</button></div></div>
 <label class="field">资源名称 *</label><input id="title" maxlength="120">
 <div class="row"><div><label class="field">分类</label><input id="category" placeholder="安卓 / 安卓 TV、Windows 等"></div><div><label class="field">发布日期（北京时间，可随时修改）</label><input id="date" type="date"></div></div>
 <div class="row"><div><label class="field">版本号</label><input id="version"></div><div><label class="field">适用平台（逗号分隔）</label><input id="platforms"></div></div>
@@ -20,7 +20,8 @@
 <footer class="panel"><a class="link" href="../index.html" target="_blank" rel="noopener">打开公开资源页面</a></footer>
 </main><script>
 const API="https://br-late-resonance-bexbdj4j-tgcollector.compute.c-9.us-east-2.aws.neon.tech";
-let token="",resources=[],privateSources=[],editing=null;
+const AI_WORKER="https://youhyouhuyan-ai-format.89181207.workers.dev/";
+let token="",resources=[],privateSources=[],editing=null,aiPreview=null;
 const $=id=>document.getElementById(id);
 function beijingToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
 function dateForInput(value){if(!value)return beijingToday();const raw=String(value);if(raw.length===10&&raw[4]==="-"&&raw[7]==="-")return raw;const d=new Date(value);return Number.isNaN(d.getTime())?beijingToday():new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}
@@ -61,11 +62,72 @@ function autoFormatPaste(){
  if(updateText&&summary.length>500)msg("editStatus","已整理；简介字段最多500字，较长的更新内容已完整保留在详细内容中。");
  else msg("editStatus","自动整理完成：已识别内容并填入简介/详细内容，请检查后保存。");
 }
+function originalUrls(text){return [...new Set((String(text||"").match(/https?:\/\/[^\s<>"'，。；、]+/gi)||[]).map(u=>u.replace(/[),.，。；;]+$/g,"")))];}
+function aiField(value){return Array.isArray(value)?value.join(", "):String(value??"").trim();}
+function showAiPreview(data,raw){
+ aiPreview={data,raw,urls:originalUrls(raw)};
+ const links=Array.isArray(data.links)?data.links:[];
+ const linkHtml=links.map(x=>{const u=typeof x==="string"?x:(x.url||"");const kind=typeof x==="string"?"资源链接":({download:"下载链接",backup:"备用链接",official:"官方网站",other:"其他链接"}[x.type]||"资源链接");return u?'<li>'+esc(kind)+'：<a class="link" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>':""}).join("");
+ $("aiPreviewBody").innerHTML=
+  '<p><b>名称：</b>'+esc(data.title||"未识别")+'</p>'+
+  '<p><b>版本：</b>'+esc(data.version||"未识别")+'</p>'+
+  '<p><b>适用平台：</b>'+esc(aiField(data.platforms)||"未识别")+'</p>'+
+  '<p><b>简介：</b>'+esc(data.summary||"未生成")+'</p>'+
+  '<p><b>详细内容：</b>'+esc(data.content||"未生成")+'</p>'+
+  (linkHtml?'<p><b>识别到的链接：</b></p><ul class="preview-links">'+linkHtml+'</ul>':"")+
+  '<p class="muted">原文中检测到 '+aiPreview.urls.length+' 个网址；确认时会再次检查，确保原始网址保留。</p>';
+ $("aiPreview").classList.remove("hidden");
+}
+async function aiFormatPaste(){
+ const raw=$("rawPaste").value.trim();
+ if(!raw){msg("editStatus","请先粘贴资源介绍。");return}
+ if(!token){msg("editStatus","请先登录后台，再使用 AI 整理。");return}
+ const b=$("aiFormatPaste");b.disabled=true;b.textContent="AI 整理中…";
+ msg("editStatus","正在安全验证管理员身份并整理内容；原文不会被覆盖…");
+ try{
+  const response=await fetch(AI_WORKER,{method:"POST",headers:{"Content-Type":"application/json","X-GitHub-Token":token},body:JSON.stringify({raw})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.success===false)throw new Error(result.error||("Worker 请求失败（HTTP "+response.status+"）"));
+  const data=result.data||result.result||result;
+  if(!data||typeof data!=="object")throw new Error("AI 返回内容格式不正确。");
+  showAiPreview(data,raw);
+  msg("editStatus","AI 整理完成。请检查预览；点击“确认并填入编辑框”后才会修改表单。");
+ }catch(e){msg("editStatus","AI 整理失败："+e.message+"。原始粘贴内容未改变。")}
+ finally{b.disabled=false;b.textContent="AI 智能整理"}
+}
+function confirmAiPreview(){
+ if(!aiPreview)return;
+ const d=aiPreview.data,urls=aiPreview.urls;
+ if(d.title)$("title").value=String(d.title).slice(0,120);
+ if(d.version)$("version").value=String(d.version);
+ if(d.platforms)$("platforms").value=aiField(d.platforms);
+ if(d.summary)$("summary").value=String(d.summary).slice(0,500);
+ let content=String(d.content||"").trim();
+ const linkLines=[];
+ const seen=new Set();
+ for(const item of (Array.isArray(d.links)?d.links:[])){
+  const u=typeof item==="string"?item:String(item?.url||"");
+  if(!u||!urls.includes(u)||seen.has(u))continue;
+  seen.add(u);
+  const type=typeof item==="string"?"other":item.type;
+  const label=({download:"下载链接",backup:"备用链接",official:"官方网站",other:"其他链接"}[type]||"资源链接");
+  linkLines.push(label+"："+u);
+ }
+ const missing=urls.filter(u=>!content.includes(u));
+ if(missing.length)linkLines.push("原始资源链接："+missing.join("\n"));
+ if(linkLines.length)content+=(content?"\n\n":"")+linkLines.join("\n");
+ $("content").value=content.slice(0,20000);
+ const download=(Array.isArray(d.links)?d.links:[]).find(x=>typeof x==="object"&&x.type==="download"&&urls.includes(x.url));
+ const firstLink=download?.url||urls[0]||"";
+ if(firstLink&&!$("url").value.trim())$("url").value=firstLink;
+ $("aiPreview").classList.add("hidden");aiPreview=null;
+ msg("editStatus","已将 AI 结果填入编辑框。请逐项检查，保存或发布仍需你手动操作。");
+}
 async function save(publish=false){const title=$("title").value.trim();if(!title){msg("editStatus","请填写资源名称。");return}const data={title,category:$("category").value.trim()||"其他资源",release_date:$("date").value||null,version:$("version").value.trim(),platforms:$("platforms").value.split(/[，,、]/).map(x=>x.trim()).filter(Boolean),summary:$("summary").value.trim(),content:$("content").value.trim(),resource_url:$("url").value.trim(),source_url:$("sourceUrl").value.trim(),source_notes:$("sourceNotes").value.trim(),status:publish?"published":$("status").value,source_name:$("sourceName").value.trim(),is_pinned:$("pinned").checked};try{msg("editStatus","正在保存…");if(editing)await api("/admin/resources?id="+encodeURIComponent(editing),"PATCH",data);else await api("/admin/resources","POST",data);$("editor").classList.add("hidden");await load();msg("dashStatus",publish?"已保存并发布："+title:"保存成功："+title)}catch(e){msg("editStatus","保存失败："+e.message)}}
 $("connect").onclick=async()=>{token=$("token").value.trim();if(!token){msg("loginStatus","请先粘贴 GitHub Token。");return}try{msg("loginStatus","正在验证 GitHub 身份…");await load()}catch(e){token="";msg("loginStatus","验证失败："+e.message)}};
 $("logout").onclick=()=>{token="";resources=[];privateSources=[];$("token").value="";$("dashboard").classList.add("hidden");$("editor").classList.add("hidden");$("loginPanel").classList.remove("hidden");msg("loginStatus","已退出，本次令牌已清除。")};
 $("refresh").onclick=()=>load().catch(e=>msg("dashStatus",e.message));
-$("newResource").onclick=()=>edit();$("formatPaste").onclick=autoFormatPaste;$("clearPaste").onclick=()=>{$("rawPaste").value="";msg("editStatus","已清空粘贴框。")};
+$("newResource").onclick=()=>edit();$("aiFormatPaste").onclick=aiFormatPaste;$("confirmAi").onclick=confirmAiPreview;$("cancelAi").onclick=()=>{$("aiPreview").classList.add("hidden");aiPreview=null};$("formatPaste").onclick=autoFormatPaste;$("clearPaste").onclick=()=>{$("rawPaste").value="";$("aiPreview").classList.add("hidden");aiPreview=null;msg("editStatus","已清空粘贴框。")};
 $("save").onclick=()=>save(false);$("savePublish").onclick=()=>save(true);$("cancel").onclick=()=>$("editor").classList.add("hidden");
 $("filter").onchange=render;$("search").oninput=render;
 $("items").onclick=async e=>{const b=e.target.closest("button[data-act]");if(!b)return;const card=b.closest(".item"),id=card.dataset.id,x=resources.find(r=>String(r.id)===id);try{if(b.dataset.act==="edit"){edit(x);return}if(b.dataset.act==="pin")await api("/admin/resources?id="+encodeURIComponent(id),"PATCH",{is_pinned:!x.is_pinned});if(b.dataset.act==="approve")await api("/admin/resources?id="+encodeURIComponent(id),"PATCH",{status:"published"});if(b.dataset.act==="reject")await api("/admin/resources?id="+encodeURIComponent(id),"PATCH",{status:"rejected"});if(b.dataset.act==="unpublish")await api("/admin/resources?id="+encodeURIComponent(id),"PATCH",{status:"pending"});if(b.dataset.act==="delete"){if(!confirm("确定删除“"+x.title+"”吗？"))return;await api("/admin/resources?id="+encodeURIComponent(id),"DELETE")}await load();msg("dashStatus",b.dataset.act==="approve"?"审核通过并发布成功。":"操作完成。")}catch(err){msg("dashStatus","操作失败："+err.message)}};
