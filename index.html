@@ -283,4 +283,22 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(91,170,255,.18),transpare
 })();
 </script>
 
+
+<style id="yhy-sidebar-overview">
+/* 桌面端：左侧总览目录，右侧资源正文 */
+@media(min-width:681px){
+  .layout{display:grid!important;grid-template-columns:230px minmax(0,1fr)!important;gap:20px!important;align-items:start!important;padding-top:12px!important}
+  #nav{display:block!important;position:sticky;top:16px;min-width:0;max-height:calc(100vh - 32px);overflow:auto;padding:14px!important;border:1px solid #dce6f1;border-radius:17px;background:rgba(255,255,255,.94);box-shadow:0 7px 22px rgba(37,73,116,.055)}
+  #nav:before{content:"总览";display:block;margin:2px 9px 12px;padding:0 0 10px;border-bottom:1px solid #e6edf5;color:#214d79;font-size:17px;font-weight:900;letter-spacing:.04em}
+  #nav .catbtn{display:block!important;width:100%!important;text-align:left!important;white-space:normal!important;margin:3px 0;padding:10px 12px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#49627d!important;font-size:14px!important;font-weight:700!important}
+  #nav .catbtn.active,#nav .catbtn:hover{background:linear-gradient(110deg,#e5f2ff,#f0edff)!important;border-color:#c9dcf2!important;color:#245b98!important}
+}
+@media(max-width:680px){
+  .layout{display:block!important}
+  #nav{display:flex!important;flex-wrap:wrap;gap:6px;overflow:visible;padding:10px!important;margin:0 0 14px;border:1px solid #dce6f1;border-radius:14px;background:rgba(255,255,255,.94)}
+  #nav:before{content:"总览 · 目录";display:block;flex:0 0 100%;padding:0 4px 6px;color:#214d79;font-size:14px;font-weight:900}
+  #nav .catbtn{display:inline-flex!important;width:auto!important;flex:0 0 auto!important;white-space:nowrap!important;margin:0;padding:7px 12px!important}
+}
+</style>
+
 </body></html>
