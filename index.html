@@ -318,16 +318,7 @@ body:before{
  background-image:radial-gradient(rgba(89,139,190,.13) .7px,transparent .7px);
  background-size:28px 28px;opacity:.28;
 }
-body:after{
- content:"";position:fixed;inset:5px;z-index:1000;pointer-events:none;
- border-radius:22px;padding:2px;
- background:conic-gradient(from 0deg,rgba(68,164,238,.18),#48b9ef,#8d83ed,#53cdb7,#48b9ef,rgba(68,164,238,.18));
- -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
- -webkit-mask-composite:xor;mask-composite:exclude;
- filter:drop-shadow(0 0 5px rgba(69,157,220,.22));
- animation:yhy-screen-orbit 12s linear infinite;
-}
-@keyframes yhy-screen-orbit{to{transform:rotate(360deg)}}
+/* 已移除屏幕外围旋转矩形装饰，保留静态明亮背景。 */
 .wrap{position:relative;isolation:auto}
 .wrap:before{display:none!important;animation:none!important}
 .hero{
@@ -345,10 +336,8 @@ body:after{
 .footer{color:#71869f!important;border-color:rgba(153,181,211,.42)!important}
 @media(max-width:680px){
  body{background-attachment:scroll!important}
- body:after{inset:4px;border-radius:17px;padding:2px;filter:drop-shadow(0 0 4px rgba(69,157,220,.20));animation-duration:10s}
  .wrap{width:calc(100% - 22px)}
 }
-@media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 </style>
 
 
