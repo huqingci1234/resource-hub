@@ -521,4 +521,29 @@ body{background-color:#f2f7fd!important}
 })();
 </script>
 
+
+<script id="yhy-remove-empty-article-links">
+(function(){
+  function removeEmptyArticleLinks(){
+    var host=document.getElementById("cards");
+    if(!host)return;
+    host.querySelectorAll("a,button").forEach(function(el){
+      var label=(el.textContent||"").replace(/[↗↗›»\s]/g,"").trim();
+      if(label==="阅读文章"||label==="阅读全文"){
+        var parent=el.parentElement;
+        if(parent&&(parent.classList.contains("actions")||parent.classList.contains("read-more")||parent.classList.contains("article-link"))){
+          parent.remove();
+        }else{
+          el.remove();
+        }
+      }
+    });
+  }
+  removeEmptyArticleLinks();
+  var host=document.getElementById("cards");
+  if(host&&window.MutationObserver){
+    new MutationObserver(removeEmptyArticleLinks).observe(host,{childList:true,subtree:true});
+  }
+})();
+</script>
 </body></html>
