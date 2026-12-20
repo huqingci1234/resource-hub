@@ -384,4 +384,109 @@ body:before{
 }
 </style>
 
+
+<style id="yhy-multipage-refresh">
+/* 多页面式前台：仅改变展示层，原数据源与接口保持不变 */
+:root{--hub-ink:#203b59;--hub-blue:#347bc4;--hub-line:#d8e6f4}
+body{background-color:#f2f7fd!important}
+.hub-nav-wrap{margin:16px 0 18px;padding:13px;border:1px solid #d8e6f4;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(57,105,157,.07)}
+.hub-nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 11px;color:#315879;font-size:14px;font-weight:900}
+.hub-nav{display:flex;flex-wrap:wrap;gap:8px}
+.hub-nav button{appearance:none;border:1px solid #d7e5f3;border-radius:12px;background:linear-gradient(180deg,#fff,#f5f9ff);color:#45617e;padding:10px 15px;min-height:43px;font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.hub-nav button.active{border-color:#9fc5ec;background:linear-gradient(110deg,#e5f3ff,#f0edff);color:#205b98;box-shadow:0 3px 10px rgba(61,119,180,.09)}
+.hub-nav button:active{transform:scale(.98)}
+.hub-view-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 2px 14px}
+.hub-view-heading h2{margin:0;color:#214d79;font-size:23px;font-weight:900}
+.hub-view-heading span{color:#8294a9;font-size:12px}
+.hub-section-card{margin:0 0 15px;padding:17px 18px;border:1px solid #dce8f4;border-radius:17px;background:linear-gradient(145deg,#fff,#f8fbff);box-shadow:0 6px 20px rgba(46,86,130,.055)}
+.hub-section-card .resource-date{margin:0 0 12px}
+.hub-section-card .resource-item{margin:0 0 10px}
+.hub-section-card .resource-item:last-child{margin-bottom:0}
+.hub-empty{padding:24px 16px;border:1px dashed #cbdced;border-radius:16px;background:rgba(255,255,255,.75);color:#71859b;text-align:center}
+@media(max-width:680px){
+ .hub-nav-wrap{margin:11px 0 14px;padding:11px;border-radius:15px}
+ .hub-nav-title{font-size:15px;margin-bottom:10px}
+ .hub-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .hub-nav button{min-width:0;min-height:44px;padding:9px 5px;border-radius:11px;font-size:13px;white-space:normal}
+ .hub-view-heading{margin:7px 2px 12px}
+ .hub-view-heading h2{font-size:21px}
+ .hub-section-card{padding:14px 12px;border-radius:15px;margin-bottom:12px}
+}
+@media(min-width:681px){.hub-nav-wrap{padding:16px 18px}.hub-nav button{padding:11px 18px;font-size:14px}.hub-section-card{padding:20px 22px}}
+</style>
+<script id="yhy-multipage-refresh">
+(function(){
+  var currentView="home";
+  var views=[
+    ["home","首页更新"],
+    ["movie","影视仓"],
+    ["software","软件资源"],
+    ["music","音乐听书"],
+    ["tutorial","教程配置"],
+    ["windows","电脑工具"],
+    ["archive","历史归档"],
+    ["all","全部内容"]
+  ];
+  var filters={
+    movie:/影视|追剧|TVBox|TVs?Box|猫源|点播|直播|剧场|影仓|播放器|电影|短剧|动漫|电视壳|多媒体/i,
+    software:/软件|客户端|APP|应用|工具|插件|开源|版本|更新日志|安装包/i,
+    music:/音乐|听书|音频|歌曲|歌词|播客|音乐播放器|有声/i,
+    tutorial:/教程|配置|接口|订阅|书源|直播源|点播源|使用说明|常见问题|导入|安装方法/i,
+    windows:/Windows|PC版|电脑|macOS|Linux|桌面端|浏览器|NAS/i
+  };
+  function getSections(){
+    var source=String((data.categories||[]).map(function(c){return c.content||""}).join("\n\n"));
+    var re=/^\*\*(20\d{2}-\d{2}-\d{2})\*\*\s*$/gm, hits=Array.from(source.matchAll(re)), out=[];
+    if(!hits.length)return [{date:"",text:source}];
+    if(hits[0].index>0){var prefix=source.slice(0,hits[0].index).trim();if(prefix)out.push({date:"",text:prefix});}
+    hits.forEach(function(m,i){out.push({date:m[1],text:source.slice(m.index,hits[i+1]?hits[i+1].index:source.length).trim()});});
+    return out.sort(function(a,b){return b.date.localeCompare(a.date)});
+  }
+  function approvedMarkup(list){
+    var items=(list||[]).filter(function(x){return !(x.is_pinned===true||x.is_pinned===1||x.is_pinned==="1"||x.is_pinned==="true")})
+      .slice().sort(function(a,b){return String(b.release_date||b.date||"").localeCompare(String(a.release_date||a.date||""))}).slice(0,10);
+    if(!items.length)return "";
+    return '<section class="card featured"><h2>尤湖沿和 ChatGPT 联合更新与维护</h2><div class="drama-list">'+items.map(function(x){
+      var desc=String(x.summary||x.content||x.description||"").replace(/https?:\/\/t\.me\/[^\s]+/gi,"[Telegram链接已隐藏]");
+      var raw=String(x.resource_url||x.url||""),url=/^https?:\/\/t\.me\//i.test(raw)?null:safeUrl(raw);
+      return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||""))+'</div><h3>'+escapeHtml(x.title||"未命名资源")+'</h3><div class="platform-tags"><span class="platform-tag">'+escapeHtml(x.category||"待分类")+'</span></div><div class="resource-copy">'+renderText(desc)+'</div>'+(url?'<div class="actions"><a href="'+url+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':"")+'</article>';
+    }).join("")+'</div></section>';
+  }
+  function matchesSearch(section,q){return !q||section.text.toLowerCase().indexOf(q)>=0;}
+  function sectionCard(section){
+    return '<section class="hub-section-card">'+renderDrama(section.text)+'</section>';
+  }
+  function drawHub(){
+    if(typeof renderAdminPins==="function")renderAdminPins(approvedResources);
+    var nav=document.getElementById("nav"),host=document.getElementById("cards"),search=document.getElementById("search");
+    if(!nav||!host)return;
+    nav.hidden=false;nav.className="hub-nav-wrap";
+    nav.innerHTML='<div class="hub-nav-title"><span>资源分类导航</span><span>选择分类，快速浏览</span></div><div class="hub-nav">'+views.map(function(v){return '<button type="button" data-view="'+v[0]+'" class="'+(currentView===v[0]?'active':'')+'">'+v[1]+'</button>';}).join("")+'</div>';
+    nav.querySelectorAll("[data-view]").forEach(function(btn){btn.addEventListener("click",function(){currentView=btn.dataset.view;drawHub();window.scrollTo({top:nav.getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});});});
+    var q=(search&&search.value||"").trim().toLowerCase(),sections=getSections().filter(function(s){return matchesSearch(s,q);});
+    var title=views.find(function(v){return v[0]===currentView})[1],body="";
+    if(currentView==="home"){
+      var recent=sections.filter(function(s){return s.date}).slice(0,10);
+      body=approvedMarkup(approvedResources)+recent.map(sectionCard).join("");
+      if(!recent.length&&!approvedResources.length)body='<div class="hub-empty">近期暂无更新内容。</div>';
+    }else if(currentView==="all"){
+      body=approvedMarkup(approvedResources)+sections.map(sectionCard).join("");
+    }else if(currentView==="archive"){
+      body=sections.filter(function(s){return s.date}).slice(10).map(sectionCard).join("");
+      if(!body)body='<div class="hub-empty">历史归档暂时没有更多内容。</div>';
+    }else{
+      var re=filters[currentView];
+      var chosen=sections.filter(function(s){return re&&re.test(s.text);});
+      body=chosen.map(sectionCard).join("");
+      if(!body)body='<div class="hub-empty">这个分类暂时没有匹配内容，可到“全部内容”或“历史归档”查看。</div>';
+    }
+    host.innerHTML='<div class="hub-view-heading"><h2>'+title+'</h2><span>'+(currentView==="home"?"最近更新优先":currentView==="archive"?"较早发布的内容":"资源持续整理中")+'</span></div>'+body;
+    if(!host.innerHTML.trim())host.innerHTML='<div class="hub-empty">暂无内容</div>';
+  }
+  window.draw=drawHub;
+  var search=document.getElementById("search");if(search)search.oninput=drawHub;
+  drawHub();
+})();
+</script>
+
 </body></html>
