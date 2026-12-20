@@ -62,7 +62,7 @@ function autoFormatPaste(){
  const title=titleLabel||clean(lines.find(x=>! /^(?:版本号|版本|当前版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|发布日期|更新日期|日期|更新时间|更新内容|更新日志|更新说明|本次更新|changelog)\s*[:：]/i.test(x)&&!/^https?:\/\//i.test(x))||"");
  const titleClean=title.replace(/\s+/g," ").slice(0,120);
  const updateStart=lines.findIndex(x=>/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i.test(x));
- const updateLines=updateStart>=0?lines.slice(updateStart).map(x=>clean(x.replace(/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i,""))).filter(Boolean):lines.filter(x=>/^(?:新增|修复|优化|改进|移除|更新|适配|解决)/.test(clean(x)));
+ const updateLines=updateStart>=0?lines.slice(updateStart).map(x=>clean(x.replace(/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i,""))).filter(Boolean):lines.filter(x=>/^(?:新增|修复|优化|改进|移除|适配|解决|更新(?!日期|时间|版本))/i.test(clean(x)));
  const skip=/^(?:软件名称|资源名称|应用名称|名称|标题|软件|版本号|版本|当前版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|发布日期|更新日期|日期|更新时间|更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i;
  const introLines=lines.filter((x,i)=>!skip.test(x)&&! /https?:\/\//i.test(x)&&i!==0?true:(!skip.test(x)&&! /https?:\/\//i.test(x)&&clean(x)!==title));
  const intro=introLines.filter(x=>!updateLines.includes(clean(x))).map(clean).filter(Boolean);
