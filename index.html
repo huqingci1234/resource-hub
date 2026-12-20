@@ -453,8 +453,7 @@ body{background-color:#f2f7fd!important}
     ["music","音乐听书"],
     ["tutorial","教程配置"],
     ["windows","电脑工具"],
-    ["archive","历史归档"],
-    ["all","全部内容"]
+    ["archive","历史归档"]
   ];
   var filters={
     movie:/影视|追剧|TVBox|TVs?Box|猫源|点播|直播|剧场|影仓|播放器|电影|短剧|动漫|电视壳|多媒体/i,
@@ -470,6 +469,9 @@ body{background-color:#f2f7fd!important}
     if(hits[0].index>0){var prefix=source.slice(0,hits[0].index).trim();if(prefix)out.push({date:"",text:prefix});}
     hits.forEach(function(m,i){out.push({date:m[1],text:source.slice(m.index,hits[i+1]?hits[i+1].index:source.length).trim()});});
     return out.sort(function(a,b){return b.date.localeCompare(a.date)});
+  }
+  function getRecentDates(){
+    return Array.from(new Set(getSections().filter(function(section){return !!section.date;}).map(function(section){return section.date;}))).sort(function(a,b){return b.localeCompare(a);}).slice(0,2);
   }
   function approvedMarkup(list){
     var items=(list||[]).filter(function(x){return !(x.is_pinned===true||x.is_pinned===1||x.is_pinned==="1"||x.is_pinned==="true")})
@@ -492,27 +494,23 @@ body{background-color:#f2f7fd!important}
     nav.hidden=false;nav.className="hub-nav-wrap";
     nav.innerHTML='<div class="hub-nav-title"><span>资源分类导航</span><span>选择分类，快速浏览</span></div><div class="hub-nav">'+views.map(function(v){return '<button type="button" data-view="'+v[0]+'" class="'+(currentView===v[0]?'active':'')+'">'+v[1]+'</button>';}).join("")+'</div>';
     nav.querySelectorAll("[data-view]").forEach(function(btn){btn.addEventListener("click",function(){currentView=btn.dataset.view;drawHub();window.scrollTo({top:nav.getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});});});
-    var q=(search&&search.value||"").trim().toLowerCase(),sections=getSections().filter(function(s){return matchesSearch(s,q);});
+    var q=(search&&search.value||"").trim().toLowerCase();
+    var allSections=getSections(),sections=allSections.filter(function(s){return matchesSearch(s,q);});
+    var recentDates=getRecentDates();
+    var recentSections=sections.filter(function(s){return s.date&&recentDates.indexOf(s.date)>=0;});
+    var olderSections=sections.filter(function(s){return !s.date||recentDates.indexOf(s.date)<0;});
     var title=views.find(function(v){return v[0]===currentView})[1],body="";
     if(currentView==="home"){
-      var recent=sections.filter(function(s){return s.date}).slice(0,10);
-      // 兼容日期标题格式暂未识别的旧内容：不能因此把首页渲染成空白。
-      if(!recent.length)recent=sections.slice(0,10);
-      body=approvedMarkup(approvedResources)+recent.map(sectionCard).join("");
-      if(!recent.length&&!approvedResources.length)body='<div class="hub-empty">资源正在加载，请稍后点击刷新内容。</div>';
-    }else if(currentView==="all"){
-      body=approvedMarkup(approvedResources)+sections.map(sectionCard).join("");
+      body=approvedMarkup(approvedResources)+recentSections.map(sectionCard).join("");
+      if(!recentSections.length&&!approvedResources.length)body='<div class="hub-empty">最近两天暂无更新，或资源正在加载，请稍后刷新。</div>';
     }else if(currentView==="archive"){
-      var dated=sections.filter(function(s){return s.date;});
-      body=dated.length>10?dated.slice(10).map(sectionCard).join(""):'<div class="hub-empty">历史归档暂时没有更多内容；较新的资源请查看“首页更新”。</div>';
+      body=olderSections.length?olderSections.map(sectionCard).join(""):'<div class="hub-empty">暂无更早的历史资源。</div>';
     }else{
       var re=filters[currentView];
-      var chosen=sections.filter(function(s){return re&&re.test(s.text);});
-      // 旧数据目前集中在一个总分类，某个关键词分类暂时未命中时，回退展示内容而不是误报“没有资源”。
-      if(!chosen.length)body='<div class="hub-empty">该分类正在整理，先为你展示现有资源。也可以进入“全部内容”查看完整目录。</div>'+sections.slice(0,10).map(sectionCard).join("");
-      else body=chosen.map(sectionCard).join("");
+      var chosen=recentSections.filter(function(s){return re&&re.test(s.text);});
+      body=chosen.length?chosen.map(sectionCard).join(""):'<div class="hub-empty">最近两天暂时没有匹配的资源，可查看“历史归档”。</div>';
     }
-    host.innerHTML='<div class="hub-view-heading"><h2>'+title+'</h2><span>'+(currentView==="home"?"最近更新优先":currentView==="archive"?"较早发布的内容":"资源持续整理中")+'</span></div>'+body;
+    host.innerHTML='<div class="hub-view-heading"><h2>'+title+'</h2><span>'+(currentView==="home"?"最近两天更新":currentView==="archive"?"两天以前的历史内容":"最近两天的分类资源")+'</span></div>'+body;
     if(!host.innerHTML.trim())host.innerHTML='<div class="hub-empty">暂无内容</div>';
   }
   window.draw=drawHub;
@@ -546,4 +544,20 @@ body{background-color:#f2f7fd!important}
   }
 })();
 </script>
+
+<style id="yhy-full-width-two-day-layout">
+/* 桌面端铺开内容；导航置顶横排，避免左侧窄栏挤压正文 */
+@media (min-width: 681px) {
+  .wrap { width: calc(100% - 48px) !important; max-width: 1760px !important; }
+  .layout { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 14px !important; }
+  #nav { position: static !important; width: 100% !important; max-height: none !important; overflow: visible !important; }
+  #nav:before { content: none !important; display: none !important; }
+  #cards { width: 100% !important; min-width: 0 !important; }
+  .hub-nav-wrap { width: 100% !important; }
+}
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 22px) !important; }
+  #nav:before { content: none !important; display: none !important; }
+}
+</style>
 </body></html>
