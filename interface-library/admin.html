@@ -87,7 +87,9 @@ function showAiPreview(data,raw){
  const linkHtml=links.map(x=>{const u=typeof x==="string"?x:(x.url||"");if(!aiPreview.urls.includes(u))return "";const kind=typeof x==="string"?"资源链接":({download:"下载链接",backup:"备用链接",official:"官方网站",other:"其他链接"}[x.type]||"资源链接");return '<li>'+esc(kind)+'：<a class="link" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join("");
  $("aiPreviewBody").innerHTML=
   '<p><b>名称：</b>'+esc(data.title||"未识别")+'</p>'+
-  '<p><b>分类：</b>'+esc(data.category||"未分类")+'</p>'+\n  '<p><b>日期：</b>'+esc(data.release_date||"未识别")+'</p>'+\n  '<p><b>版本：</b>'+esc(data.version||"未识别")+'</p>'+
+  '<p><b>分类：</b>'+esc(data.category||"未分类")+'</p>'+
+  '<p><b>日期：</b>'+esc(data.release_date||"未识别")+'</p>'+
+  '<p><b>版本：</b>'+esc(data.version||"未识别")+'</p>'+
   '<p><b>适用平台：</b>'+esc(aiField(data.platforms)||"未识别")+'</p>'+
   '<p><b>简介：</b>'+esc(data.summary||"未生成")+'</p>'+
   '<p><b>详细内容：</b>'+esc(data.content||"未生成")+'</p>'+
@@ -99,7 +101,9 @@ function aiFormatPaste(){autoFormatPaste()}
 function confirmAiPreview(){
  if(!aiPreview)return;
  const d=aiPreview.data,urls=aiPreview.urls;
- if(d.title)$("title").value=String(d.title).slice(0,120);\n if(d.category)$("category").value=String(d.category);\n if(d.release_date)$("date").value=String(d.release_date);
+ if(d.title)$("title").value=String(d.title).slice(0,120);
+ if(d.category)$("category").value=String(d.category);
+ if(d.release_date)$("date").value=String(d.release_date);
  if(d.version)$("version").value=String(d.version);
  if(d.platforms)$("platforms").value=aiField(d.platforms);
  if(d.summary)$("summary").value=String(d.summary).slice(0,500);
@@ -122,7 +126,7 @@ function confirmAiPreview(){
  const firstLink=download?.url||urls[0]||"";
  if(firstLink&&!$("url").value.trim())$("url").value=firstLink;
  $("aiPreview").classList.add("hidden");aiPreview=null;
- msg("editStatus","已将 AI 结果填入编辑框。请逐项检查，保存或发布仍需你手动操作。");
+ msg("editStatus","已将自动整理结果填入编辑框。请逐项检查，保存或发布仍需你手动操作。");
 }
 async function save(publish=false){const title=$("title").value.trim();if(!title){msg("editStatus","请填写资源名称。");return}const data={title,category:$("category").value.trim()||"其他资源",release_date:$("date").value||null,version:$("version").value.trim(),platforms:$("platforms").value.split(/[，,、]/).map(x=>x.trim()).filter(Boolean),summary:$("summary").value.trim(),content:$("content").value.trim(),resource_url:$("url").value.trim(),source_url:$("sourceUrl").value.trim(),source_notes:$("sourceNotes").value.trim(),status:publish?"published":$("status").value,source_name:$("sourceName").value.trim(),is_pinned:$("pinned").checked};try{msg("editStatus","正在保存…");if(editing)await api("/admin/resources?id="+encodeURIComponent(editing),"PATCH",data);else await api("/admin/resources","POST",data);$("editor").classList.add("hidden");await load();msg("dashStatus",publish?"已保存并发布："+title:"保存成功："+title)}catch(e){msg("editStatus","保存失败："+e.message)}}
 $("connect").onclick=async()=>{token=$("token").value.trim();if(!token){msg("loginStatus","请先粘贴 GitHub Token。");return}try{msg("loginStatus","正在验证 GitHub 身份…");await load()}catch(e){token="";msg("loginStatus","验证失败："+e.message)}};
