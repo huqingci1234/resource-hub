@@ -618,7 +618,12 @@ body{
  border-color:#d7e7f7!important;
  box-shadow:0 7px 22px rgba(67,119,173,.10)!important;
 }
-/* 用一段柔和的彩色光带沿屏幕边缘缓慢绕行 */
+/* 整圈保持柔和底光，彩色流光沿四边缓慢巡游 */
+@property --yhy-marquee-angle{
+ syntax:"<angle>";
+ inherits:false;
+ initial-value:0deg;
+}
 .wrap{position:relative;z-index:1}
 .wrap:after{
  content:"";
@@ -630,24 +635,25 @@ body{
  border-radius:21px;
  background:
   linear-gradient(transparent,transparent) padding-box,
-  conic-gradient(from 0deg,
-   transparent 0deg 252deg,
-   rgba(83,178,255,.08) 270deg,
-   rgba(78,170,255,.62) 292deg,
-   rgba(126,190,255,.78) 304deg,
-   rgba(171,151,255,.58) 318deg,
-   rgba(117,218,205,.42) 332deg,
-   transparent 350deg 360deg) border-box;
- animation:yhy-marquee-orbit 34s linear infinite;
- opacity:.72;
+  conic-gradient(from var(--yhy-marquee-angle),
+   rgba(104,174,230,.18) 0deg,
+   rgba(104,174,230,.18) 245deg,
+   rgba(83,178,255,.38) 265deg,
+   rgba(78,170,255,.82) 282deg,
+   rgba(171,151,255,.72) 298deg,
+   rgba(117,218,205,.72) 314deg,
+   rgba(104,174,230,.18) 338deg,
+   rgba(104,174,230,.18) 360deg) border-box;
+ animation:yhy-marquee-travel 32s linear infinite;
+ opacity:.78;
 }
-@keyframes yhy-marquee-orbit{to{transform:rotate(360deg)}}
+@keyframes yhy-marquee-travel{to{--yhy-marquee-angle:360deg}}
 @media(max-width:680px){
  body{background-attachment:scroll!important}
- .wrap:after{inset:5px;border-radius:15px;border-width:1.5px;opacity:.62;animation-duration:40s}
+ .wrap:after{inset:5px;border-radius:15px;border-width:1.5px;opacity:.68;animation-duration:38s}
 }
 @media(prefers-reduced-motion:reduce){
- .wrap:after{animation:none!important;opacity:.35}
+ .wrap:after{animation:none!important;opacity:.42}
 }
 </style>
 
