@@ -303,52 +303,52 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(91,170,255,.18),transpare
 
 
 <style id="yhy-ambient-motion">
-/* 背景氛围升级：只让外围光环流动，正文与卡片保持静止 */
-html,body{min-height:100%;background:#101a32!important}
+/* 明亮舒适的背景；动态光环固定在屏幕四周，不带动页面内容 */
+html,body{min-height:100%;background:#edf5ff!important}
 body{
  background:
-  radial-gradient(ellipse at 8% 8%,rgba(48,132,220,.34),transparent 34%),
-  radial-gradient(ellipse at 92% 18%,rgba(133,83,210,.30),transparent 32%),
-  radial-gradient(ellipse at 52% 92%,rgba(24,160,151,.20),transparent 38%),
-  linear-gradient(145deg,#101a32 0%,#182744 48%,#121d35 100%)!important;
+  radial-gradient(ellipse at 8% 5%,rgba(112,183,255,.24),transparent 36%),
+  radial-gradient(ellipse at 94% 15%,rgba(190,160,255,.20),transparent 34%),
+  radial-gradient(ellipse at 48% 100%,rgba(111,215,194,.18),transparent 42%),
+  linear-gradient(145deg,#f4f8ff 0%,#eaf3fc 48%,#f6f3ff 100%)!important;
  background-attachment:fixed!important;
 }
 body:before{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:radial-gradient(rgba(183,211,255,.22) .8px,transparent .8px);
- background-size:26px 26px;opacity:.20;
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:radial-gradient(rgba(89,139,190,.13) .7px,transparent .7px);
+ background-size:28px 28px;opacity:.28;
 }
-.wrap{position:relative;isolation:isolate}
-.wrap:before{
- content:"";position:absolute;inset:-3px;z-index:-1;pointer-events:none;
- padding:2px;border-radius:27px;
- background:conic-gradient(from 0deg,rgba(78,190,255,.10) 0deg,rgba(78,190,255,.10) 205deg,#56dcff 238deg,#a78bfa 270deg,#52e0c4 305deg,rgba(78,190,255,.10) 340deg,rgba(78,190,255,.10) 360deg);
+body:after{
+ content:"";position:fixed;inset:5px;z-index:1000;pointer-events:none;
+ border-radius:22px;padding:2px;
+ background:conic-gradient(from 0deg,rgba(68,164,238,.18),#48b9ef,#8d83ed,#53cdb7,#48b9ef,rgba(68,164,238,.18));
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
  -webkit-mask-composite:xor;mask-composite:exclude;
- filter:drop-shadow(0 0 8px rgba(74,190,255,.28));
- animation:yhy-orbit-ring 18s linear infinite;
+ filter:drop-shadow(0 0 5px rgba(69,157,220,.22));
+ animation:yhy-screen-orbit 12s linear infinite;
 }
-@keyframes yhy-orbit-ring{to{transform:rotate(360deg)}}
+@keyframes yhy-screen-orbit{to{transform:rotate(360deg)}}
+.wrap{position:relative;isolation:auto}
+.wrap:before{display:none!important;animation:none!important}
 .hero{
- background:linear-gradient(125deg,rgba(255,255,255,.97),rgba(235,245,255,.96) 55%,rgba(245,237,255,.96))!important;
- border-color:rgba(190,214,245,.9)!important;
- box-shadow:0 16px 42px rgba(2,12,32,.22),inset 0 1px 0 #fff!important;
+ background:linear-gradient(125deg,rgba(255,255,255,.98),rgba(235,246,255,.98) 55%,rgba(247,241,255,.98))!important;
+ border-color:rgba(190,214,245,.95)!important;
+ box-shadow:0 12px 32px rgba(57,105,157,.10),inset 0 1px 0 #fff!important;
 }
 .card,.resource-item,#nav,#yhy-interface-warranty,#yhy-admin-pins .yhy-admin-pin-list{
- box-shadow:0 12px 32px rgba(2,12,32,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ box-shadow:0 8px 24px rgba(57,105,157,.09),inset 0 1px 0 rgba(255,255,255,.9)!important;
 }
-.card{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,250,255,.97))!important}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(247,251,255,.98))!important}
 .resource-item{background:linear-gradient(145deg,#fff,#f8fbff)!important}
-#nav{background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(239,246,255,.97))!important}
-#yhy-update-pin{box-shadow:0 10px 30px rgba(2,12,32,.18)!important}
-.footer{color:#b7c9e2!important;border-color:rgba(190,214,245,.22)!important}
+#nav{background:linear-gradient(160deg,rgba(255,255,255,.99),rgba(239,247,255,.98))!important}
+#yhy-update-pin{box-shadow:0 8px 24px rgba(57,105,157,.10)!important}
+.footer{color:#71869f!important;border-color:rgba(153,181,211,.42)!important}
 @media(max-width:680px){
- .wrap:before{inset:-2px;border-radius:21px;padding:1.5px}
  body{background-attachment:scroll!important}
+ body:after{inset:4px;border-radius:17px;padding:2px;filter:drop-shadow(0 0 4px rgba(69,157,220,.20));animation-duration:10s}
+ .wrap{width:calc(100% - 22px)}
 }
-@media(prefers-reduced-motion:reduce){
- .wrap:before{animation:none!important}
-}
+@media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 </style>
 
 </body></html>
