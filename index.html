@@ -262,10 +262,10 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(91,170,255,.18),transpare
       nav.hidden=false;
       if(!nav.querySelector('[data-id="__all__"]')){
         var all=document.createElement("button");
-        all.className="catbtn"+(window.active==="all"?" active":"");
+        all.className="catbtn"+(active==="all"?" active":"");
         all.dataset.id="__all__";
         all.textContent="全部资源";
-        all.addEventListener("click",function(){window.active="all";window.draw();});
+        all.addEventListener("click",function(){active="all";draw();});
         nav.insertBefore(all,nav.firstChild);
       }
     };
