@@ -1,4 +1,4 @@
-const CACHE_NAME = "youhuyan-pwa-v1";
+const CACHE_NAME = "youhuyan-pwa-v2";
 const APP_SHELL = ["./", "./manifest.json", "./icons/app-icon.svg"];
 
 self.addEventListener("install", event => {
