@@ -499,9 +499,8 @@ body{background-color:#f2f7fd!important}
     var recentDates=Array.from(new Set(all.filter(function(x){return x.date;}).map(function(x){return x.date;}))).sort(function(a,b){return b.localeCompare(a);}).slice(0,2);
     var entries=all.filter(function(x){
       var recent=!!x.date&&recentDates.indexOf(x.date)>=0;
+      /* 首页展示全部资源并分页；分类页也检索全部日期；历史归档保留较早内容。 */
       if(currentView==="archive"&&recent)return false;
-      if(currentView!=="archive"&&currentView!=="home"&&!recent)return false;
-      if(currentView==="home"&&!recent)return false;
       if(q&&(x.title+" "+x.text).toLowerCase().indexOf(q)<0)return false;
       if(filters[currentView]&&!filters[currentView].test(x.title+" "+x.text))return false;
       return true;
