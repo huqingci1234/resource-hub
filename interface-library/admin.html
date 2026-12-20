@@ -7,7 +7,7 @@
 <section class="panel" id="loginPanel"><h3>GitHub 令牌登录</h3><p class="muted">粘贴 GitHub Personal Access Token。令牌只保存在当前页面内存中，刷新或关闭页面即清除；不会保存到网站或数据库。仅允许 GitHub 账号 huqingci1234 管理。</p><label class="field" for="token">GitHub Token</label><input id="token" type="password" autocomplete="off" placeholder="粘贴 GitHub Token"><div class="actions"><button id="connect">验证令牌并进入后台</button></div><div class="status" id="loginStatus">等待令牌验证。</div></section>
 <section class="panel hidden" id="dashboard"><div class="row"><div><h3>资源管理</h3><div class="muted" id="counts">加载中…</div></div><div class="actions"><button class="secondary" id="refresh">刷新资源</button><button class="secondary" id="logout">退出登录</button><button id="newResource">新增资源</button></div></div><div class="status" id="dashStatus">已连接。</div><div class="row"><div><label class="field">状态筛选</label><select id="filter"><option value="pending">待审核</option><option value="published">已发布</option><option value="all">全部</option><option value="rejected">已拒绝</option><option value="draft">草稿</option></select></div><div><label class="field">搜索</label><input id="search" placeholder="搜索名称、分类或说明"></div></div><div class="list" id="items"></div></section>
 <section class="panel hidden" id="editor"><h3 id="editorTitle">新增资源</h3><input id="editId" type="hidden">
-<label class="field">一键粘贴原始资源介绍</label><textarea id="rawPaste" maxlength="20000" placeholder="把软件介绍、支持设备、版本和更新日志整段粘贴到这里……"></textarea><div class="actions"><button type="button" id="aiFormatPaste">AI 智能整理</button><button type="button" class="secondary" id="formatPaste">本地规则整理</button><button type="button" class="secondary" id="clearPaste">清空粘贴框</button></div><p class="muted">AI 整理只在你主动点击时调用。结果先预览，确认后才填入编辑框；不会自动保存或发布。原始粘贴内容会保留。</p><div id="aiPreview" class="preview hidden"><h4>AI 整理结果预览</h4><div id="aiPreviewBody"></div><div class="preview-actions"><button type="button" id="confirmAi">确认并填入编辑框</button><button type="button" class="secondary" id="cancelAi">取消预览</button></div></div>
+<label class="field">一键粘贴原始资源介绍</label><textarea id="rawPaste" maxlength="20000" placeholder="把软件介绍、支持设备、版本和更新日志整段粘贴到这里……"></textarea><div class="actions"><button type="button" id="aiFormatPaste">自动识别整理</button><button type="button" class="secondary" id="clearPaste">清空粘贴框</button></div><p class="muted">本地规则自动识别，不调用 AI、不请求外部模型、不产生 API 费用。结果先预览，确认后才填入编辑框；不会自动保存或发布。原始粘贴内容及下载链接会保留。</p><div id="aiPreview" class="preview hidden"><h4>自动整理结果预览</h4><div id="aiPreviewBody"></div><div class="preview-actions"><button type="button" id="confirmAi">确认并填入编辑框</button><button type="button" class="secondary" id="cancelAi">取消预览</button></div></div>
 <label class="field">资源名称 *</label><input id="title" maxlength="120">
 <div class="row"><div><label class="field">分类</label><input id="category" placeholder="安卓 / 安卓 TV、Windows 等"></div><div><label class="field">发布日期（北京时间，可随时修改）</label><input id="date" type="date"></div></div>
 <div class="row"><div><label class="field">版本号</label><input id="version"></div><div><label class="field">适用平台（逗号分隔）</label><input id="platforms"></div></div>
@@ -20,7 +20,6 @@
 <footer class="panel"><a class="link" href="../index.html" target="_blank" rel="noopener">打开公开资源页面</a></footer>
 </main><script>
 const API="https://br-late-resonance-bexbdj4j-tgcollector.compute.c-9.us-east-2.aws.neon.tech";
-const AI_WORKER="https://youhyouhuyan-ai-format.89181207.workers.dev/";
 let token="",resources=[],privateSources=[],editing=null,aiPreview=null;
 const $=id=>document.getElementById(id);
 function beijingToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
@@ -33,34 +32,52 @@ function source(id){return privateSources.find(x=>String(x.resource_id)===String
 function render(){const pending=resources.filter(x=>x.status==="pending").length,published=resources.filter(x=>x.status==="published").length;$("counts").textContent="总计 "+resources.length+" 条 · 待审核 "+pending+" 条 · 已发布 "+published+" 条";const f=$("filter").value,q=$("search").value.trim().toLowerCase();const list=resources.filter(x=>(f==="all"||x.status===f)&&(!q||(x.title+" "+x.category+" "+x.summary+" "+x.content).toLowerCase().includes(q)));$("items").innerHTML=list.map(x=>'<article class="item" data-id="'+esc(x.id)+'"><h3>'+esc(x.title)+'</h3><div class="meta"><span class="tag">'+esc(x.status)+'</span> <span class="tag">'+esc(x.release_date||"未注明日期")+'</span> <span class="tag">'+esc(x.category||"未分类")+'</span> '+(x.is_pinned?'<span class="tag">首页置顶</span>':"")+' '+(x.version?"版本 "+esc(x.version):"")+'</div><div class="desc">'+esc(x.summary||x.content||"")+'</div>'+(source(x.id).source_url?'<p><a class="link" target="_blank" rel="noopener" href="'+esc(source(x.id).source_url)+'">查看私有来源原帖</a></p>':"")+'<div class="actions">'+(x.status==="pending"?'<button class="publish" data-act="approve">审核通过并发布</button><button class="danger" data-act="reject">拒绝</button>':"")+'<button class="secondary" data-act="pin">'+(x.is_pinned?"取消首页置顶":"置顶到首页")+'</button><button class="secondary" data-act="edit">编辑</button>'+(x.status==="published"?'<button class="secondary" data-act="unpublish">撤回待审核</button>':"")+'<button class="danger" data-act="delete">删除</button></div></article>').join("")||'<p class="muted">没有符合条件的资源。</p>'}
 function edit(x=null){editing=x?String(x.id):null;const src=x?source(x.id):{};$("rawPaste").value="";$("editorTitle").textContent=x?"编辑资源":"新增资源";$("title").value=x?.title||"";$("category").value=x?.category||"";$("date").value=dateForInput(x?.release_date);$("version").value=x?.version||"";$("platforms").value=(x?.platforms||[]).join(", ");$("summary").value=x?.summary||"";$("content").value=x?.content||"";$("url").value=x?.resource_url||"";$("sourceUrl").value=src.source_url||"";$("sourceNotes").value=src.notes||"";$("status").value=x?.status||"pending";$("sourceName").value=x?.source_name||"尤湖沿和ChatGPT联合更新与维护";$("pinned").checked=!!x?.is_pinned;$("editor").classList.remove("hidden");$("editor").scrollIntoView({behavior:"smooth"});msg("editStatus","")}
 function autoFormatPaste(){
- const raw=$("rawPaste").value.trim();if(!raw){msg("editStatus","请先粘贴资源介绍。");return}
- const lines=raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
- const pick=(patterns)=>{for(let i=0;i<lines.length;i++){const m=lines[i].match(patterns);if(m){const inline=lines[i].replace(patterns,"").replace(/^[:：\-\s]+/,"").trim();const next=inline||lines[i+1]||"";return {value:next,index:i}}}return null};
- const titleHit=pick(/^(?:软件名称|资源名称|名称|标题)\s*[:：]/i);
- const versionHit=pick(/^(?:版本号|版本|version)\s*[:：]/i);
- const platformHit=pick(/^(?:支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台)\s*[:：]/i);
- const updateHit=pick(/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i);
- if(!$("title").value.trim())$("title").value=titleHit?.value||lines[0].replace(/^#+\s*/,"").slice(0,120);
- if(versionHit&&!$("version").value.trim())$("version").value=versionHit.value;
- if(platformHit&&!$("platforms").value.trim())$("platforms").value=platformHit.value.replace(/[、，；;\/|]+/g,", ");
- const excluded=/^(?:软件名称|资源名称|名称|标题|版本号|版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i;
- const updateIndex=updateHit?updateHit.index:-1;
- let intro=[],updates=updateHit&&updateIndex>=0?[lines[updateIndex].replace(/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i,"").trim()].filter(Boolean):[];
- for(let i=0;i<lines.length;i++){
-  const line=lines[i];
-  if(i===0&&!titleHit&&line===$("title").value)continue;
-  if(excluded.test(line))continue;
-  if(updateIndex>=0&&i>updateIndex)updates.push(line);else if(!/^https?:\/\//i.test(line))intro.push(line);
- }
- const updateText=updates.join("\n").trim();
- const introText=intro.join("\n").trim();
- const platformText=$("platforms").value.trim();
- let summary=[introText,platformText?"支持设备："+platformText:"",updateText?"更新内容：\n"+updateText:""].filter(Boolean).join("\n\n");
- $("summary").value=summary.slice(0,500);
- const formatted=[$("title").value.trim(),$("version").value.trim()?"版本："+$("version").value.trim():"",platformText?"支持设备："+platformText:"",introText,updateText?"更新内容：\n"+updateText:""].filter(Boolean).join("\n\n");
- $("content").value=formatted.slice(0,20000);
- if(updateText&&summary.length>500)msg("editStatus","已整理；简介字段最多500字，较长的更新内容已完整保留在详细内容中。");
- else msg("editStatus","自动整理完成：已识别内容并填入简介/详细内容，请检查后保存。");
+ const raw=$("rawPaste").value.trim();
+ if(!raw){msg("editStatus","请先粘贴资源介绍。");return}
+ const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const urls=originalUrls(raw);
+ const clean=line=>String(line||"").replace(/^\s*(?:[-*•·]|\d+[.、])\s*/,"").replace(/^#+\s*/,"").trim();
+ const label=(re)=>{for(let i=0;i<lines.length;i++){const m=lines[i].match(re);if(m){const v=clean(lines[i].replace(re,""));return v||clean(lines[i+1]||"")}}return ""};
+ const titleLabel=label(/^(?:软件名称|资源名称|应用名称|名称|标题|软件)\s*[:：]\s*/i);
+ const versionLabel=label(/^(?:版本号|版本|当前版本|version)\s*[:：]\s*/i);
+ const platformLabel=label(/^(?:支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台)\s*[:：]\s*/i);
+ const dateLabel=label(/^(?:发布日期|更新日期|日期|更新时间)\s*[:：]\s*/i);
+ const versionMatch=raw.match(/(?:版本(?:号)?|version)\s*[:：]?\s*[vV]?([0-9]+(?:\.[0-9A-Za-z_-]+){1,5})/i)||raw.match(/\bv([0-9]+(?:\.[0-9A-Za-z_-]+){1,5})\b/i);
+ const version=versionLabel||(versionMatch?versionMatch[1]:"");
+ const dateMatch=(dateLabel||raw).match(/(20\d{2})[-年/.](\d{1,2})[-月/.](\d{1,2})日?/);
+ const releaseDate=dateMatch?dateMatch[1]+"-"+String(dateMatch[2]).padStart(2,"0")+"-"+String(dateMatch[3]).padStart(2,"0"):"";
+ const platformWords=["Android TV","Android","安卓电视","安卓 TV","安卓","iOS","iPhone","iPad","Windows","macOS","Linux","鸿蒙","HarmonyOS","Apple TV","Web","网页","NAS"];
+ const inferredPlatforms=platformWords.filter(p=>new RegExp(p.replace(/[.*+?^{}()|[\]\\]/g,"\\$&"),"i").test(raw));
+ const platforms=(platformLabel?platformLabel.split(/[、，,；;/|]+/).map(x=>x.trim()).filter(Boolean):inferredPlatforms);
+ const platformText=[...new Set(platforms)].join("、");
+ const categoryRules=[
+  ["影视软件",/影视|追剧|TVBox|TV\s*Box|影仓|播放器|点播|直播|电影|剧场|动漫/i],
+  ["音乐听书",/音乐|听书|音频|歌曲|歌词|播客|有声/i],
+  ["Windows 工具",/Windows|PC版|电脑端|桌面端|macOS|Linux/i],
+  ["安卓软件",/Android|安卓|APK|手机应用|安卓 TV/i],
+  ["开源项目",/GitHub|开源|源码|仓库|release/i],
+  ["教程配置",/教程|配置|接口|订阅|书源|直播源|使用说明|安装方法/i]
+ ];
+ const category=categoryRules.find(x=>x[1].test(raw))?.[0]||"其他资源";
+ const title=titleLabel||clean(lines.find(x=>! /^(?:版本号|版本|当前版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|发布日期|更新日期|日期|更新时间|更新内容|更新日志|更新说明|本次更新|changelog)\s*[:：]/i.test(x)&&!/^https?:\/\//i.test(x))||"");
+ const titleClean=title.replace(/\s+/g," ").slice(0,120);
+ const updateStart=lines.findIndex(x=>/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i.test(x));
+ const updateLines=updateStart>=0?lines.slice(updateStart).map(x=>clean(x.replace(/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i,""))).filter(Boolean):lines.filter(x=>/^(?:新增|修复|优化|改进|支持|移除|更新|适配|解决)/.test(clean(x)));
+ const skip=/^(?:软件名称|资源名称|应用名称|名称|标题|软件|版本号|版本|当前版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|发布日期|更新日期|日期|更新时间|更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i;
+ const introLines=lines.filter((x,i)=>!skip.test(x)&&!/^https?:\/\//i.test(x)&&i!==0?true:(!skip.test(x)&&!/^https?:\/\//i.test(x)&&clean(x)!==title));
+ const intro=introLines.filter(x=>!updateLines.includes(clean(x))).map(clean).filter(Boolean);
+ const linkItems=urls.map(u=>{
+  const at=raw.indexOf(u),context=raw.slice(Math.max(0,at-32),at).toLowerCase();
+  const type=/官网|官方网站|official|主页/.test(context)?"official":/备用|备份|镜像/.test(context)?"backup":/下载|网盘|夸克|迅雷|百度|阿里|蓝奏|123云盘/.test(context)?"download":"other";
+  return {url:u,type};
+ });
+ const introText=intro.join("\n").slice(0,1200);
+ const updatesText=[...new Set(updateLines)].join("\n").slice(0,4000);
+ const summary=[introText,platformText?"支持平台："+platformText:"",updatesText?"更新内容："+updatesText:""].filter(Boolean).join("\n\n").slice(0,500);
+ const content=[raw,urls.length?"\n\n识别到的原始链接：\n"+urls.join("\n"):""].join("").slice(0,20000);
+ const data={title:titleClean,category,version,platforms,release_date:releaseDate,summary:summary||raw.slice(0,500),content,links:linkItems};
+ showAiPreview(data,raw);
+ msg("editStatus","本地自动识别完成（无需 AI/API）。请检查预览，确认后再填入编辑框。原文与 "+urls.length+" 个链接已保留。");
 }
 function originalUrls(text){return [...new Set((String(text||"").match(/https?:\/\/[^\s<>"'，。；、]+/gi)||[]).map(u=>u.replace(/[),.，。；;]+$/g,"")))];}
 function aiField(value){return Array.isArray(value)?value.join(", "):String(value??"").trim();}
@@ -70,7 +87,7 @@ function showAiPreview(data,raw){
  const linkHtml=links.map(x=>{const u=typeof x==="string"?x:(x.url||"");if(!aiPreview.urls.includes(u))return "";const kind=typeof x==="string"?"资源链接":({download:"下载链接",backup:"备用链接",official:"官方网站",other:"其他链接"}[x.type]||"资源链接");return '<li>'+esc(kind)+'：<a class="link" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join("");
  $("aiPreviewBody").innerHTML=
   '<p><b>名称：</b>'+esc(data.title||"未识别")+'</p>'+
-  '<p><b>版本：</b>'+esc(data.version||"未识别")+'</p>'+
+  '<p><b>分类：</b>'+esc(data.category||"未分类")+'</p>'+\n  '<p><b>日期：</b>'+esc(data.release_date||"未识别")+'</p>'+\n  '<p><b>版本：</b>'+esc(data.version||"未识别")+'</p>'+
   '<p><b>适用平台：</b>'+esc(aiField(data.platforms)||"未识别")+'</p>'+
   '<p><b>简介：</b>'+esc(data.summary||"未生成")+'</p>'+
   '<p><b>详细内容：</b>'+esc(data.content||"未生成")+'</p>'+
@@ -78,27 +95,11 @@ function showAiPreview(data,raw){
   '<p class="muted">原文中检测到 '+aiPreview.urls.length+' 个网址；确认时会再次检查，确保原始网址保留。</p>';
  $("aiPreview").classList.remove("hidden");
 }
-async function aiFormatPaste(){
- const raw=$("rawPaste").value.trim();
- if(!raw){msg("editStatus","请先粘贴资源介绍。");return}
- if(!token){msg("editStatus","请先登录后台，再使用 AI 整理。");return}
- const b=$("aiFormatPaste");b.disabled=true;b.textContent="AI 整理中…";
- msg("editStatus","正在安全验证管理员身份并整理内容；原文不会被覆盖…");
- try{
-  const response=await fetch(AI_WORKER,{method:"POST",headers:{"Content-Type":"application/json","X-GitHub-Token":token},body:JSON.stringify({raw})});
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok||result.success===false)throw new Error(result.error||("Worker 请求失败（HTTP "+response.status+"）"));
-  const data=result.data||result.result||result;
-  if(!data||typeof data!=="object")throw new Error("AI 返回内容格式不正确。");
-  showAiPreview(data,raw);
-  msg("editStatus","AI 整理完成。请检查预览；点击“确认并填入编辑框”后才会修改表单。");
- }catch(e){msg("editStatus","AI 整理失败："+e.message+"。原始粘贴内容未改变。")}
- finally{b.disabled=false;b.textContent="AI 智能整理"}
-}
+function aiFormatPaste(){autoFormatPaste()}
 function confirmAiPreview(){
  if(!aiPreview)return;
  const d=aiPreview.data,urls=aiPreview.urls;
- if(d.title)$("title").value=String(d.title).slice(0,120);
+ if(d.title)$("title").value=String(d.title).slice(0,120);\n if(d.category)$("category").value=String(d.category);\n if(d.release_date)$("date").value=String(d.release_date);
  if(d.version)$("version").value=String(d.version);
  if(d.platforms)$("platforms").value=aiField(d.platforms);
  if(d.summary)$("summary").value=String(d.summary).slice(0,500);
@@ -127,7 +128,7 @@ async function save(publish=false){const title=$("title").value.trim();if(!title
 $("connect").onclick=async()=>{token=$("token").value.trim();if(!token){msg("loginStatus","请先粘贴 GitHub Token。");return}try{msg("loginStatus","正在验证 GitHub 身份…");await load()}catch(e){token="";msg("loginStatus","验证失败："+e.message)}};
 $("logout").onclick=()=>{token="";resources=[];privateSources=[];$("token").value="";$("dashboard").classList.add("hidden");$("editor").classList.add("hidden");$("loginPanel").classList.remove("hidden");msg("loginStatus","已退出，本次令牌已清除。")};
 $("refresh").onclick=()=>load().catch(e=>msg("dashStatus",e.message));
-$("newResource").onclick=()=>edit();$("aiFormatPaste").onclick=aiFormatPaste;$("confirmAi").onclick=confirmAiPreview;$("cancelAi").onclick=()=>{$("aiPreview").classList.add("hidden");aiPreview=null};$("formatPaste").onclick=autoFormatPaste;$("clearPaste").onclick=()=>{$("rawPaste").value="";$("aiPreview").classList.add("hidden");aiPreview=null;msg("editStatus","已清空粘贴框。")};
+$("newResource").onclick=()=>edit();$("aiFormatPaste").onclick=aiFormatPaste;$("confirmAi").onclick=confirmAiPreview;$("cancelAi").onclick=()=>{$("aiPreview").classList.add("hidden");aiPreview=null};$("clearPaste").onclick=()=>{$("rawPaste").value="";$("aiPreview").classList.add("hidden");aiPreview=null;msg("editStatus","已清空粘贴框。")};
 $("save").onclick=()=>save(false);$("savePublish").onclick=()=>save(true);$("cancel").onclick=()=>$("editor").classList.add("hidden");
 $("filter").onchange=render;$("search").oninput=render;
 $("items").onclick=async e=>{const b=e.target.closest("button[data-act]");if(!b)return;const card=b.closest(".item"),id=card.dataset.id,x=resources.find(r=>String(r.id)===id);try{if(b.dataset.act==="edit"){edit(x);return}if(b.dataset.act==="pin")await api("/admin/resources?id="+encodeURIComponent(id),"PATCH",{is_pinned:!x.is_pinned});if(b.dataset.act==="approve")await api("/admin/resources?id="+encodeURIComponent(id),"PATCH",{status:"published"});if(b.dataset.act==="reject")await api("/admin/resources?id="+encodeURIComponent(id),"PATCH",{status:"rejected"});if(b.dataset.act==="unpublish")await api("/admin/resources?id="+encodeURIComponent(id),"PATCH",{status:"pending"});if(b.dataset.act==="delete"){if(!confirm("确定删除“"+x.title+"”吗？"))return;await api("/admin/resources?id="+encodeURIComponent(id),"DELETE")}await load();msg("dashStatus",b.dataset.act==="approve"?"审核通过并发布成功。":"操作完成。")}catch(err){msg("dashStatus","操作失败："+err.message)}};
