@@ -67,7 +67,7 @@ function aiField(value){return Array.isArray(value)?value.join(", "):String(valu
 function showAiPreview(data,raw){
  aiPreview={data,raw,urls:originalUrls(raw)};
  const links=Array.isArray(data.links)?data.links:[];
- const linkHtml=links.map(x=>{const u=typeof x==="string"?x:(x.url||"");const kind=typeof x==="string"?"资源链接":({download:"下载链接",backup:"备用链接",official:"官方网站",other:"其他链接"}[x.type]||"资源链接");return u?'<li>'+esc(kind)+'：<a class="link" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>':""}).join("");
+ const linkHtml=links.map(x=>{const u=typeof x==="string"?x:(x.url||"");if(!aiPreview.urls.includes(u))return "";const kind=typeof x==="string"?"资源链接":({download:"下载链接",backup:"备用链接",official:"官方网站",other:"其他链接"}[x.type]||"资源链接");return '<li>'+esc(kind)+'：<a class="link" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join("");
  $("aiPreviewBody").innerHTML=
   '<p><b>名称：</b>'+esc(data.title||"未识别")+'</p>'+
   '<p><b>版本：</b>'+esc(data.version||"未识别")+'</p>'+
