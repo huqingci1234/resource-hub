@@ -34,5 +34,5 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
           GITHUB_ADMIN_TOKEN: ${{ secrets.GITHUB_ADMIN_TOKEN }}
-          NEON_COLLECTOR_URL: ${{ vars.NEON_COLLECTOR_URL }}
+          NEON_COLLECTOR_URL: https://br-late-resonance-bexbdj4j-tgcollector.compute.c-9.us-east-2.aws.neon.tech
         run: python scripts/telegram_github_mirror.py
