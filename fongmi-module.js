@@ -52,16 +52,15 @@
 
   function insertModule() {
     const pin = document.getElementById("yhy-update-pin");
-    const noticeContent = pin && pin.querySelector(".yhy-pin-content");
-    if (!noticeContent || document.getElementById(MODULE_ID)) return null;
+    if (!pin || document.getElementById(MODULE_ID)) return null;
     const section = el("section");
     section.id = MODULE_ID;
     section.setAttribute("aria-label", "FongMi 最新版本下载");
     section.addEventListener("click", event => event.stopPropagation());
     const inner = el("div", "fm-inner");
     section.appendChild(inner);
-    // Place FongMi INSIDE the resource-hub homepage's existing pinned notice.
-    noticeContent.insertAdjacentElement("afterend", section);
+    // Place FongMi as a separate card BETWEEN the announcement and admin-pinned content.
+    pin.insertAdjacentElement("afterend", section);
     return inner;
   }
 
