@@ -81,7 +81,7 @@
     top.append(el("span", "fm-status", "自动同步更新"));
     inner.append(top);
     inner.append(el("h2", "", "FongMi 影视播放器"));
-    inner.append(el("p", "fm-desc", "手机与电视版本分开下载（版本信息由尤湖沿数据中心自动同步）。"));
+    inner.append(el("p", "fm-desc", "手机与电视版本分开下载，版本信息由尤湖沿南京数据中心自动同步。"));
 
     try {
       const response = await fetch(META_URL + "?t=" + Date.now(), { cache: "no-store" });
