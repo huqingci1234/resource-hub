@@ -13,7 +13,7 @@ Secrets:
 - `GITHUB_ADMIN_TOKEN` — optional personal access token for syncing release links into the existing Neon resource-review records. It must authenticate as the repository owner.
 
 Variables:
-- `TELEGRAM_MIRROR_CHANNELS` — comma-separated allowlist, e.g. `aya_app_tool,PPANZU,yydsys`. Only include channels whose operators have authorized redistribution of their files.
+- The workflow is preconfigured for the existing collector channels `aya_app_tool`, `PPANZU`, and `yydsys`. Remove any channel that has not explicitly authorized redistribution of its files before enabling mirroring.
 - `NEON_COLLECTOR_URL` — optional existing Neon collector base URL. Used only with `GITHUB_ADMIN_TOKEN` to update the matching resource's download link.
 
 The workflow uses the built-in `GITHUB_TOKEN` to create Releases and upload assets; grant Actions read/write repository permissions.
