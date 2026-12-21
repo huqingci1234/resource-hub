@@ -46,7 +46,7 @@
 </head><body><div class="wrap"><header class="top"><section class="hero"><h1 id="pageTitle">尤湖沿环球资源站</h1><div class="toolbar"><input id="search" class="search" placeholder="搜索类目或内容…"><button class="btn" id="refresh">刷新内容</button><button class="btn" id="installApp" type="button">安装到手机桌面</button></div></section></header>
 
 <div id="yhy-update-pin" aria-label="置顶资源更新公告" role="button" tabindex="0">
-  <div class="yhy-pin-title">📌 尤湖沿资源更新公告 <span style="font-size:12px;font-weight:600">（点击公告区域查看完整内容）</span></div>
+  <div class="yhy-pin-title">尤湖沿资源更新公告 <span style="font-size:12px;font-weight:600">（点击公告区域查看完整内容）</span></div>
   <div class="yhy-pin-content">
     <strong>微信：89181207</strong>
     <strong>QQ群：571111598</strong>
@@ -96,7 +96,7 @@ function renderAdminPins(items){
  const q=$('#search').value.trim().toLowerCase();
  const pinned=(items||[]).filter(x=>isAdminPinned(x)&&(!q||((x.title||'')+' '+(x.category||'')+' '+(x.summary||x.content||x.description||'')).toLowerCase().includes(q))).slice().sort((a,b)=>(b.release_date||b.date||'').localeCompare(a.release_date||a.date||''));
  const host=$('#yhy-admin-pins');if(!host)return;
- host.innerHTML=pinned.length?'<section class="yhy-admin-pin-list"><strong class="yhy-admin-pin-heading">📌 置顶资源</strong>'+pinned.map(x=>{
+ host.innerHTML=pinned.length?'<section class="yhy-admin-pin-list"><strong class="yhy-admin-pin-heading">置顶资源</strong>'+pinned.map(x=>{
   const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
   const rawPinUrl=String(x.resource_url||x.url||'');const u=/^https?:\/\/t\.me\//i.test(rawPinUrl)?null:safeUrl(rawPinUrl);
   return '<article class="yhy-admin-pin-item"><div class="yhy-admin-pin-meta">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+' · '+escapeHtml(x.category||'资源')+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="yhy-admin-pin-desc">'+renderText(desc)+'</div>'+(u?'<div class="actions"><a href="'+u+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+'</article>';
@@ -705,13 +705,4 @@ body{
 @media(prefers-reduced-motion:reduce){.resource-item{transition:none!important}}
 </style>
 
-<style id="yhy-normal-weight-notices">
-/* 公告与后台置顶区域统一取消粗体，图标和布局保持不变 */
-#yhy-update-pin,
-#yhy-update-pin *,
-#yhy-admin-pins,
-#yhy-admin-pins *{
-  font-weight:400!important;
-}
-</style>
-<!-- 公告与后台置顶区域统一使用常规字重 -->
+
