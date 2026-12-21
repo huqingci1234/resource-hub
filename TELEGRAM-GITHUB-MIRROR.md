@@ -18,7 +18,7 @@ The workflow uses the built-in `GITHUB_TOKEN` to create Releases and upload asse
 
 ## Behavior
 
-- Runs every 30 minutes or manually from Actions → Telegram attachment mirror.
+- Runs every 30 minutes or manually from Actions → Telegram attachment mirror. Until the three Telegram secrets exist, scheduled runs exit cleanly without attempting a download.
 - Scans up to the latest 100 messages per allowlisted channel.
 - Mirrors supported installer/archive/document types only: APK, JAR, ZIP, 7Z, RAR, EXE, MSI, DMG, IPA, PDF, JSON, TXT, PY, JS.
 - One release per Telegram post; keeps source-post attribution in release notes.
