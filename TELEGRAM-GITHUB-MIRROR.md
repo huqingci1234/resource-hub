@@ -12,9 +12,7 @@ Secrets:
 - `TELEGRAM_SESSION` — Telethon user StringSession; generate once with `python scripts/create_telegram_session.py` on a trusted computer after installing Telethon. Never commit this value.
 - `GITHUB_ADMIN_TOKEN` — optional personal access token for syncing release links into the existing Neon resource-review records. It must authenticate as the repository owner.
 
-Variables:
-- The workflow is preconfigured for the existing collector channels `aya_app_tool`, `PPANZU`, and `yydsys`. Remove any channel that has not explicitly authorized redistribution of its files before enabling mirroring.
-- `NEON_COLLECTOR_URL` — optional existing Neon collector base URL. Used only with `GITHUB_ADMIN_TOKEN` to update the matching resource's download link.
+The workflow is preconfigured for the existing collector channels `aya_app_tool`, `PPANZU`, and `yydsys`, and already points to the deployed Neon collector. Remove any channel that has not explicitly authorized redistribution of its files before enabling mirroring.
 
 The workflow uses the built-in `GITHUB_TOKEN` to create Releases and upload assets; grant Actions read/write repository permissions.
 
@@ -26,7 +24,7 @@ The workflow uses the built-in `GITHUB_TOKEN` to create Releases and upload asse
 - One release per Telegram post; keeps source-post attribution in release notes.
 - Skips files larger than GitHub's 2 GiB per-asset limit.
 - Prints SHA-256 for each uploaded asset.
-- If the optional Neon settings are configured, updates the matching resource's download URL while leaving its review status unchanged.
+- If `GITHUB_ADMIN_TOKEN` is configured, updates the matching resource's download URL in Neon while leaving its review status unchanged. Without this optional token, files still publish to Releases but the app's resource record is not updated automatically.
 
 ## Important
 
