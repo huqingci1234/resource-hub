@@ -41,7 +41,6 @@ def sync_resource(post_url: str, release_url: str):
         print("INFO: admin token/collector URL not configured; DB link sync skipped.")
         return
     try:
-        resources = api("GET", "/admin/resources")
         sources = api("GET", "/admin/private-sources")
         source = next((x for x in sources if x.get("source_url") == post_url), None)
         if not source:
@@ -101,7 +100,11 @@ async def main():
                     if path.stat().st_size > MAX_BYTES:
                         print("SKIP over GitHub limit:", post_url)
                         continue
-                    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                    hasher = hashlib.sha256()
+                    with path.open("rb") as stream:
+                        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                            hasher.update(chunk)
+                    digest = hasher.hexdigest()
                     asset_names = gh(["release", "view", tag, "--repo", REPO, "--json", "assets", "--jq", ".assets[].name"]).splitlines()
                     if path.name not in asset_names:
                         gh(["release", "upload", tag, str(path), "--repo", REPO])
