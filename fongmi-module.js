@@ -52,15 +52,16 @@
 
   function insertModule() {
     const pin = document.getElementById("yhy-update-pin");
-    if (!pin || document.getElementById(MODULE_ID)) return null;
+    const cloudCollection = document.getElementById("yhy-cloud-collection");
+    if (!pin || !cloudCollection || document.getElementById(MODULE_ID)) return null;
     const section = el("section");
     section.id = MODULE_ID;
     section.setAttribute("aria-label", "FongMi 最新版本下载");
     section.addEventListener("click", event => event.stopPropagation());
     const inner = el("div", "fm-inner");
     section.appendChild(inner);
-    // Place FongMi as a separate card BETWEEN the announcement and admin-pinned content.
-    pin.insertAdjacentElement("afterend", section);
+    // Place FongMi after the standalone cloud-collection card.
+    cloudCollection.insertAdjacentElement("afterend", section);
     return inner;
   }
 
