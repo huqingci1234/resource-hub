@@ -5,7 +5,7 @@
     "https://0.12yue.de5.net/",
     "https://0.cdz.qzz.io/"
   ],
-  "synced_at_utc": "2026-12-21T07:23:08+00:00",
+  "synced_at_utc": "2026-12-22T07:38:12+00:00",
   "files": {
     "api_list.json": {
       "ok": true,
@@ -25,7 +25,7 @@
     "livelist.txt": {
       "ok": true,
       "source": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/livelist.txt",
-      "bytes": 12403
+      "bytes": 12215
     },
     "pylist.txt": {
       "ok": true,
