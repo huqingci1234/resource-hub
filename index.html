@@ -51,11 +51,11 @@
     <strong>微信：89181207</strong>
     <strong>QQ群：571111598</strong>
     <strong>QQ群：956979768</strong>
-    <span>接口后续更新网盘地址：<a href="https://drive.uc.cn/s/422ab2e4d5764" target="_blank" rel="noopener noreferrer">点击进入 UC 网盘</a></span>
     <span>迅雷：<a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" rel="noopener noreferrer">点击获取更新资源</a></span>
     <span>影仓合集（夸克）：<a href="https://pan.quark.cn/s/6a4f42031446" target="_blank" rel="noopener noreferrer">点击获取影仓合集</a></span>
   </div>
 </div>
+<section id="yhy-uc-entry" aria-label="接口更新网盘地址"><span>接口后续更新网盘地址：</span><a href="https://drive.uc.cn/s/422ab2e4d5764" target="_blank" rel="noopener noreferrer">点击进入 UC 网盘</a></section>
 <div id="yhy-admin-pins" aria-label="后台置顶内容"></div>
 <section id="yhy-interface-warranty" aria-label="接口与质保">
   <strong class="yhy-warranty-title">接口与质保</strong>
@@ -772,21 +772,27 @@ body{
 
 
 <style id="yhy-uc-link-plain-left">
-/* UC 网盘入口保持普通文字链接：不加卡片框、不加底线，内容靠左 */
-#yhy-update-pin .yhy-pin-content > span{
+/* UC 网盘入口独立成行，与上方公告留出间距 */
+#yhy-uc-entry{
+  display:block!important;
+  margin:16px 0 20px!important;
+  padding:12px 15px!important;
   text-align:left!important;
+  line-height:1.8!important;
+  background:#fff!important;
+  border:1px solid #e5eaf0!important;
+  border-radius:12px!important;
+  box-shadow:0 4px 14px rgba(30,55,85,.05)!important;
 }
-#yhy-update-pin .yhy-pin-content a[href*="drive.uc.cn"]{
+#yhy-uc-entry a{
   display:inline!important;
   width:auto!important;
   padding:0!important;
   margin:0!important;
   border:0!important;
-  border-bottom:0!important;
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
   text-decoration:none!important;
-  text-underline-offset:0!important;
 }
 </style>
