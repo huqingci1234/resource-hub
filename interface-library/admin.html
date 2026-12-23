@@ -74,8 +74,9 @@ function autoFormatPaste(){
  const introText=intro.join("\n").slice(0,1200);
  const updatesText=[...new Set(updateLines)].join("\n").slice(0,4000);
  const summary=[introText,platformText?"支持平台："+platformText:"",updatesText?"更新内容："+updatesText:""].filter(Boolean).join("\n\n").slice(0,500);
- const cleanedBody=lines.map(clean).filter(Boolean).join("\n");\n const content=[cleanedBody,urls.length?"\n\n识别到的原始链接：\n"+urls.join("\n"):""].join("").slice(0,20000);
- const data={title:titleClean,category,version,platforms,release_date:releaseDate,summary:summary||raw.slice(0,500),content,links:linkItems};
+ const cleanedBody=lines.map(clean).filter(Boolean).join("\n");
+ const content=[cleanedBody,urls.length?"\n\n识别到的原始链接：\n"+urls.join("\n"):""].join("").slice(0,20000);
+ const data={title:titleClean,category,version,platforms,release_date:releaseDate,summary:summary||introText.slice(0,500),content,links:linkItems};
  showAiPreview(data,raw);
  msg("editStatus","本地自动识别完成（无需 AI/API）。请检查预览，确认后再填入编辑框。原文与 "+urls.length+" 个链接已保留。");
 }
