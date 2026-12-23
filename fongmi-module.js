@@ -9,25 +9,30 @@
     const style = document.createElement("style");
     style.id = "fongmi-update-module-style";
     style.textContent = [
-      "#fongmi-update-module{position:relative;isolation:isolate;overflow:hidden;margin:10px 0 12px;padding:4px;border:1px solid rgba(148,163,184,.32);border-radius:19px;background:linear-gradient(115deg,#0ea5e9,#6366f1,#14b8a6);box-shadow:0 12px 30px rgba(37,99,235,.16);font-family:inherit}",
-      "#fongmi-update-module:before{content:\"\";display:block;height:0;margin:0 14px 12px;border-top:1px dashed rgba(100,116,139,.42)}",
-      "#fongmi-update-module .fm-inner{position:relative;overflow:hidden;border-radius:17px;padding:clamp(18px,3.8vw,27px);background:radial-gradient(circle at 8% 0%,rgba(125,211,252,.34),transparent 38%),radial-gradient(circle at 96% 100%,rgba(167,139,250,.25),transparent 40%),linear-gradient(135deg,#f3faff,#fff 54%,#f3f8ff)}",
+      "@property --fm-edge-angle{syntax:\"<angle>\";initial-value:0deg;inherits:false}",
+      "#fongmi-update-module{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin:24px 0 28px;padding:4px;border:3px solid transparent;border-radius:20px;background:linear-gradient(145deg,#f7fcff,#f5fbf8) padding-box,conic-gradient(from var(--fm-edge-angle),#06b6d4 0deg,#22c55e 85deg,#a3e635 150deg,#facc15 220deg,#14b8a6 290deg,#06b6d4 360deg) border-box;animation:fm-edge-flow 3.2s linear infinite;box-shadow:0 14px 34px rgba(8,145,178,.16),0 5px 15px rgba(34,197,94,.09);font-family:inherit}",
+      "@keyframes fm-edge-flow{to{--fm-edge-angle:360deg}}",
+      "#fongmi-update-module:before{content:none}",
+      "#fongmi-update-module .fm-inner{position:relative;overflow:hidden;border-radius:14px;padding:clamp(20px,4vw,30px);background:radial-gradient(circle at 5% 0%,rgba(103,232,249,.24),transparent 36%),radial-gradient(circle at 100% 100%,rgba(134,239,172,.2),transparent 38%),linear-gradient(140deg,#f4fbff 0%,#fff 52%,#f4fff8 100%)}",
       "#fongmi-update-module .fm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
       "#fongmi-update-module .fm-kicker{display:inline-flex;padding:6px 12px;border-radius:999px;background:linear-gradient(100deg,#dbeafe,#ede9fe);color:#31558a;font-size:12px;font-weight:850;letter-spacing:.4px}",
       "#fongmi-update-module .fm-status{color:#087f5b;background:#d9fbe9;border:1px solid #a7f3d0;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}",
       "#fongmi-update-module h2{margin:12px 0 5px;color:#173b68;font-size:clamp(22px,4.5vw,30px);line-height:1.35;font-weight:900}",
       "#fongmi-update-module .fm-desc{margin:0;color:#58708d;font-size:13px;line-height:1.8}",
-      "#fongmi-update-module .fm-version{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 16px;padding:11px 13px;border:1px solid #dbeafe;border-radius:13px;background:rgba(255,255,255,.76)}",
+      "#fongmi-update-module .fm-version{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 20px;padding:13px 15px;border:1px solid #cce9e5;border-radius:14px;background:linear-gradient(110deg,rgba(236,254,255,.92),rgba(240,253,244,.9));box-shadow:inset 0 1px 0 #fff}",
       "#fongmi-update-module .fm-version strong{color:#1d4ed8;font-size:18px}",
       "#fongmi-update-module .fm-time{color:#718096;font-size:12px}",
-      "#fongmi-update-module .fm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
-      "#fongmi-update-module .fm-group{padding:13px;border:1px solid #dbe7f5;border-radius:14px;background:rgba(255,255,255,.88)}",
+      "#fongmi-update-module .fm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}",
+      "#fongmi-update-module .fm-group{padding:16px;border:1px solid #d4e8e7;border-radius:15px;background:rgba(255,255,255,.94);box-shadow:0 5px 16px rgba(15,118,110,.055);transition:transform .2s ease,box-shadow .2s ease}",
+      "#fongmi-update-module .fm-group:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(15,118,110,.10)}",
       "#fongmi-update-module .fm-group h3{margin:0 0 9px;color:#294b72;font-size:14px;font-weight:850}",
-      "#fongmi-update-module .fm-download{display:flex;align-items:center;justify-content:center;min-height:42px;margin-top:7px;padding:9px 10px;border-radius:10px;background:linear-gradient(105deg,#087fbd,#2563eb 60%,#7654d6);color:#fff!important;text-decoration:none!important;text-align:center;font-size:13px;font-weight:850;line-height:1.45;box-shadow:0 4px 12px rgba(37,99,235,.13)}",
+      "#fongmi-update-module .fm-download{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:9px;padding:10px 12px;border:1px solid rgba(255,255,255,.36);border-radius:11px;background:linear-gradient(105deg,#0891b2,#0f9f86 58%,#16a34a);color:#fff!important;text-decoration:none!important;text-align:center;font-size:13px;font-weight:900;line-height:1.45;box-shadow:0 5px 14px rgba(8,145,178,.18);transition:filter .18s ease,transform .18s ease}",
+      "#fongmi-update-module .fm-download:hover{filter:brightness(1.06);transform:translateY(-1px)}",
       "#fongmi-update-module .fm-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #dce8f5;color:#718096;font-size:12px}",
       "#fongmi-update-module .fm-foot a{color:#2563eb;text-decoration:underline;font-weight:750}",
       "#fongmi-update-module .fm-error{margin-top:12px;color:#9a3412;font-size:12px}",
-      "@media(max-width:560px){#fongmi-update-module .fm-grid{grid-template-columns:1fr}#fongmi-update-module .fm-inner{padding:19px 15px}#fongmi-update-module .fm-download{min-height:44px}}",
+      "@media(max-width:560px){#fongmi-update-module{margin:22px 0 25px;padding:3px;border-radius:17px}#fongmi-update-module .fm-grid{grid-template-columns:1fr;gap:11px}#fongmi-update-module .fm-inner{padding:20px 15px;border-radius:13px}#fongmi-update-module .fm-group{padding:14px}#fongmi-update-module .fm-download{min-height:46px}}",
+      "@media(prefers-reduced-motion:reduce){#fongmi-update-module{animation:none!important}}",
       "@media(prefers-reduced-motion:reduce){#fongmi-update-module *{scroll-behavior:auto!important}}"
     ].join("");
     document.head.appendChild(style);
