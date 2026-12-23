@@ -46,7 +46,7 @@ function autoFormatPaste(){
   .trim();
  const meta=/^(?:软件名称|资源名称|应用名称|名称|标题|软件|版本号|版本|当前版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|发布日期|更新日期|日期|更新时间|更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i;
  const getLabel=(names)=>{
-  const re=new RegExp("^(?:"+names+")\\\\s*[:：]\\\\s*(.*)$","i");
+  const re=new RegExp("^(?:"+names+")\\s*[:：]\\s*(.*)$","i");
   for(let i=0;i<lines.length;i++){
    const m=lines[i].match(re);
    if(m)return clean(m[1]||lines[i+1]||"");
@@ -77,6 +77,7 @@ function autoFormatPaste(){
  ];
  const platformSource=platformLabel||raw;
  let platforms=platformDefs.filter(([,re])=>re.test(platformSource)).map(([name])=>name);
+ if(/(?:android|安卓)/i.test(platformSource)&&/(?:\\btv\\b|电视端|电视)/i.test(platformSource)&&!platforms.includes("Android TV"))platforms.push("Android TV");
  if(platformLabel){
   const extra=platformLabel.split(/[、，,；;/|+＋\s]+/).map(clean).filter(Boolean);
   for(const p of extra){
