@@ -430,8 +430,8 @@ body{background-color:#f2f7fd!important}
 .hub-nav-wrap{margin:16px 0 18px;padding:13px;border:1px solid #d8e6f4;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(57,105,157,.07)}
 .hub-nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 11px;color:#315879;font-size:14px;font-weight:900}
 .hub-nav{display:flex;flex-wrap:wrap;gap:8px}
-.hub-nav button{position:relative;padding-right:25px;appearance:none;border:1px solid #d7e5f3;border-radius:12px;background:linear-gradient(180deg,#fff,#f5f9ff);color:#45617e;padding:10px 15px;min-height:43px;font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-.hub-nav button::after{content:"↗";position:absolute;top:4px;right:7px;font-size:10px;line-height:1;color:#8ba5c1;font-weight:900}.hub-nav button.active::after{color:#347bc4}.hub-nav button.active{border-color:#9fc5ec;background:linear-gradient(110deg,#e5f3ff,#f0edff);color:#205b98;box-shadow:0 3px 10px rgba(61,119,180,.09)}
+.hub-nav button{appearance:none;border:1px solid #d7e5f3;border-radius:12px;background:linear-gradient(180deg,#fff,#f5f9ff);color:#45617e;padding:10px 15px;min-height:43px;font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.hub-nav button.active{border-color:#9fc5ec;background:linear-gradient(110deg,#e5f3ff,#f0edff);color:#205b98;box-shadow:0 3px 10px rgba(61,119,180,.09)}
 .hub-nav button:active{transform:scale(.98)}
 .hub-view-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 2px 14px}
 .hub-view-heading h2{margin:0;color:#214d79;font-size:23px;font-weight:900}
@@ -455,7 +455,7 @@ body{background-color:#f2f7fd!important}
 <script id="yhy-multipage-refresh">
 (function(){
   var currentView="home",currentPage=1,pageSize=10;
-  var views=[["home","首页更新"],["movie","影视仓"],["software","软件资源"],["music","音乐听书"],["tutorial","教程配置"],["windows","电脑工具"],["archive","iOS资源"]];
+  var views=[["home","首页更新"],["movie","影视仓"],["software","软件资源"],["music","音乐听书"],["tutorial","教程配置"],["windows","电脑工具"],["archive","历史归档"]];
   var filters={
     movie:/影视|追剧|TVBox|TVs?Box|猫源|点播|直播|剧场|影仓|播放器|电影|短剧|动漫|电视壳|多媒体/i,
     software:/软件|客户端|APP|应用|工具|插件|开源|版本|更新日志|安装包/i,
