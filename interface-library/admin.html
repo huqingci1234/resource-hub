@@ -36,49 +36,94 @@ function autoFormatPaste(){
  if(!raw){msg("editStatus","请先粘贴资源介绍。");return}
  const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const urls=originalUrls(raw);
- const clean=line=>String(line||"").replace(/[\u200B-\u200D\uFEFF\uFE0E\uFE0F]/g,"").replace(/\p{Extended_Pictographic}/gu,"").replace(/[★☆✦✧◆◇■□●○◎※→➜➡️✔✓☑️☀️♻️🔥💥🎉📌📢🔔🚀💡]/gu,"").replace(/^\s*(?:[-*•·▪▫►▶➤]|\d+[.、)）])\s*/,"").replace(/^#+\s*/,"").replace(/[\t ]{2,}/g," ").replace(/^[\s，,。；;：:|｜—–-]+|[\s，,。；;：:|｜—–-]+$/g,"").trim();
- const label=(re)=>{for(let i=0;i<lines.length;i++){const m=lines[i].match(re);if(m){const v=clean(lines[i].replace(re,""));return v||clean(lines[i+1]||"")}}return ""};
- const titleLabel=label(/^(?:软件名称|资源名称|应用名称|名称|标题|软件)\s*[:：]\s*/i);
- const versionLabel=label(/^(?:版本号|版本|当前版本|version)\s*[:：]\s*/i);
- const platformLabel=label(/^(?:支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台)\s*[:：]\s*/i);
- const dateLabel=label(/^(?:发布日期|更新日期|日期|更新时间)\s*[:：]\s*/i);
- const versionMatch=raw.match(/(?:版本(?:号)?|version)\s*[:：]?\s*[vV]?([0-9]+(?:\.[0-9A-Za-z_-]+){1,5})/i)||raw.match(/\bv([0-9]+(?:\.[0-9A-Za-z_-]+){1,5})\b/i);
- const version=versionLabel||(versionMatch?versionMatch[1]:"");
+ const clean=line=>String(line||"")
+  .replace(/[\u200B-\u200D\uFEFF\uFE0E\uFE0F]/g,"")
+  .replace(/\p{Extended_Pictographic}/gu,"")
+  .replace(/[★☆✦✧◆◇■□●○◎※→➜➡️✔✓☑️☀️♻️🔥💥🎉📌📢🔔🚀💡]/gu,"")
+  .replace(/^\s*(?:[-*•·▪▫►▶➤]|\d+[.、)）])\s*/,"")
+  .replace(/^#+\s*/,"")
+  .replace(/[\t ]+/g," ")
+  .trim();
+ const meta=/^(?:软件名称|资源名称|应用名称|名称|标题|软件|版本号|版本|当前版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|发布日期|更新日期|日期|更新时间|更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i;
+ const getLabel=(names)=>{
+  const re=new RegExp("^(?:"+names+")\\\\s*[:：]\\\\s*(.*)$","i");
+  for(let i=0;i<lines.length;i++){
+   const m=lines[i].match(re);
+   if(m)return clean(m[1]||lines[i+1]||"");
+  }
+  return "";
+ };
+ const titleLabel=getLabel("软件名称|资源名称|应用名称|名称|标题|软件");
+ const versionLabel=getLabel("版本号|版本|当前版本|version");
+ const dateLabel=getLabel("发布日期|更新日期|日期|更新时间");
+ const platformLabel=getLabel("支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台");
+ const titleLine=lines.find(x=>!meta.test(x)&&!/^https?:\/\//i.test(x)&&clean(x));
+ const title=clean(titleLabel||titleLine||"").replace(/\s+/g," ").slice(0,120);
+ const versionMatch=raw.match(/(?:版本(?:号)?|version)\s*[:：]?\s*[vV]?([0-9]+(?:\.[0-9A-Za-z_-]+){1,5})/i)||raw.match(/\bv([0-9]+(?:\.[0-9A-Za-z_-]+){1,5})\b/i)||raw.match(/(?:曜影|SolisReel)[^\n]{0,40}?v?([0-9]+\.[0-9A-Za-z_-]+(?:\.[0-9A-Za-z_-]+)*)/i);
+ const version=clean(versionLabel||(versionMatch?versionMatch[1]:""));
  const dateMatch=(dateLabel||raw).match(/(20\d{2})[-年/.](\d{1,2})[-月/.](\d{1,2})日?/);
  const releaseDate=dateMatch?dateMatch[1]+"-"+String(dateMatch[2]).padStart(2,"0")+"-"+String(dateMatch[3]).padStart(2,"0"):"";
- const platformWords=["Android TV","Android","安卓电视","安卓 TV","安卓","iOS","iPhone","iPad","Windows","macOS","Linux","鸿蒙","HarmonyOS","Apple TV","Web","网页","NAS"];
- const inferredPlatforms=platformWords.filter(p=>new RegExp(p.replace(/[.*+?^{}()|[\]\\]/g,"\\$&"),"i").test(raw));
- const platforms=(platformLabel?platformLabel.split(/[、，,；;/|]+/).map(x=>x.trim()).filter(Boolean):inferredPlatforms);
- const platformText=[...new Set(platforms)].join("、");
+ const platformDefs=[
+  ["Android TV",/(?:android\s*tv|安卓\s*(?:电视|tv)|电视端|安卓电视)/i],
+  ["Android",/(?:android|安卓|apk|手机端)/i],
+  ["Windows",/(?:windows|win(?:10|11)?|电脑端|pc版|pc端)/i],
+  ["iOS",/(?:ios|iphone|ipad|苹果手机)/i],
+  ["macOS",/(?:macos|mac\s*os|苹果电脑)/i],
+  ["Linux",/linux/i],
+  ["HarmonyOS",/(?:harmony\s*os|鸿蒙)/i],
+  ["Apple TV",/apple\s*tv/i],
+  ["Web",/(?:web端|网页端|浏览器)/i],
+  ["NAS",/\bnas\b/i]
+ ];
+ const platformSource=platformLabel||raw;
+ let platforms=platformDefs.filter(([,re])=>re.test(platformSource)).map(([name])=>name);
+ if(platformLabel){
+  const extra=platformLabel.split(/[、，,；;/|+＋\s]+/).map(clean).filter(Boolean);
+  for(const p of extra){
+   const match=platformDefs.find(([name,re])=>re.test(p)||name.toLowerCase()===p.toLowerCase());
+   if(match&&!platforms.includes(match[0]))platforms.push(match[0]);
+  }
+ }
+ platforms=platformDefs.map(([name])=>name).filter(name=>platforms.includes(name));
+ const categorySource=title+"\\n"+raw;
  const categoryRules=[
-  ["影视软件",/影视|追剧|TVBox|TV\s*Box|影仓|播放器|点播|直播|电影|剧场|动漫/i],
+  ["影视软件",/影视|追剧|tvbox|tv\s*box|影仓|播放器|点播|直播|电影|剧场|动漫|曜影|solisreel/i],
   ["音乐听书",/音乐|听书|音频|歌曲|歌词|播客|有声/i],
-  ["Windows 工具",/Windows|PC版|电脑端|桌面端|macOS|Linux/i],
-  ["安卓软件",/Android|安卓|APK|手机应用|安卓 TV/i],
-  ["开源项目",/GitHub|开源|源码|仓库|release/i],
+  ["Windows 工具",/windows|pc版|电脑端|桌面端|macos|linux/i],
+  ["安卓软件",/android|安卓|apk|手机应用/i],
+  ["开源项目",/github|开源|源码|仓库|release/i],
   ["教程配置",/教程|配置|接口|订阅|书源|直播源|使用说明|安装方法/i]
  ];
- const category=categoryRules.find(x=>x[1].test(raw))?.[0]||"其他资源";
- const title=titleLabel||clean(lines.find(x=>! /^(?:版本号|版本|当前版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|发布日期|更新日期|日期|更新时间|更新内容|更新日志|更新说明|本次更新|changelog)\s*[:：]/i.test(x)&&!/^https?:\/\//i.test(x))||"");
- const titleClean=title.replace(/\s+/g," ").slice(0,120);
+ const category=categoryRules.find(x=>x[1].test(categorySource))?.[0]||"其他资源";
  const updateStart=lines.findIndex(x=>/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i.test(x));
- const updateLines=updateStart>=0?lines.slice(updateStart).map(x=>clean(x.replace(/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i,""))).filter(Boolean):lines.filter(x=>/^(?:新增|修复|优化|改进|移除|适配|解决|更新(?!日期|时间|版本))/i.test(clean(x)));
- const skip=/^(?:软件名称|资源名称|应用名称|名称|标题|软件|版本号|版本|当前版本|version|支持设备|适用设备|支持平台|适用平台|运行平台|设备支持|平台|发布日期|更新日期|日期|更新时间|更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\s*[:：]?/i;
- const introLines=lines.filter((x,i)=>!skip.test(x)&&! /https?:\/\//i.test(x)&&i!==0?true:(!skip.test(x)&&! /https?:\/\//i.test(x)&&clean(x)!==title));
- const intro=introLines.filter(x=>!updateLines.includes(clean(x))).map(clean).filter(Boolean);
+ const updateLines=updateStart>=0
+  ?lines.slice(updateStart+1).map(clean).filter(Boolean)
+  :lines.filter(x=>/^(?:新增|修复|优化|改进|移除|适配|解决|更新(?!日期|时间|版本))[\s:：]/i.test(clean(x)));
+ const updateSet=new Set(updateLines);
+ const introLines=lines.filter(x=>{
+  const c=clean(x);
+  if(!c||/^https?:\/\//i.test(c)||meta.test(c)||c===title||updateSet.has(c))return false;
+  return true;
+ });
+ const introText=introLines.map(clean).filter(Boolean).join("\n").slice(0,1800);
+ const platformText=platforms.join(", ");
+ const updatesText=updateLines.map((x,i)=>(i+1)+". "+x).join("\n").slice(0,5000);
+ const summary=[introText,platformText?"适用平台："+platformText:""].filter(Boolean).join("\n\n").slice(0,500);
+ const sections=[];
+ if(introText)sections.push("【软件介绍】\n"+introText);
+ if(version)sections.push("【版本号】\n"+version);
+ if(platformText)sections.push("【适用平台】\n"+platformText);
+ if(updatesText)sections.push("【更新说明】\n"+updatesText);
+ const contentBody=sections.join("\n\n");
+ const content=[contentBody,urls.length?"【原文链接】\n"+urls.join("\n"):""].filter(Boolean).join("\n\n").slice(0,20000);
  const linkItems=urls.map(u=>{
-  const at=raw.indexOf(u),context=raw.slice(Math.max(0,at-32),at).toLowerCase();
+  const at=raw.indexOf(u),context=raw.slice(Math.max(0,at-40),at).toLowerCase();
   const type=/官网|官方网站|official|主页/.test(context)?"official":/备用|备份|镜像/.test(context)?"backup":/下载|网盘|夸克|迅雷|百度|阿里|蓝奏|123云盘/.test(context)?"download":"other";
   return {url:u,type};
  });
- const introText=intro.join("\n").slice(0,1200);
- const updatesText=[...new Set(updateLines)].join("\n").slice(0,4000);
- const summary=[introText,platformText?"支持平台："+platformText:"",updatesText?"更新内容："+updatesText:""].filter(Boolean).join("\n\n").slice(0,500);
- const cleanedBody=lines.map(clean).filter(Boolean).join("\n");
- const content=[cleanedBody,urls.length?"\n\n识别到的原始链接：\n"+urls.join("\n"):""].join("").slice(0,20000);
- const data={title:titleClean,category,version,platforms,release_date:releaseDate,summary:summary||introText.slice(0,500),content,links:linkItems};
+ const data={title,category,version,platforms,release_date:releaseDate,summary,content,links:linkItems};
  showAiPreview(data,raw);
- msg("editStatus","本地自动识别完成（无需 AI/API）。请检查预览，确认后再填入编辑框。原文与 "+urls.length+" 个链接已保留。");
+ msg("editStatus","已按统一模板完成识别。平台名称已标准化，多个平台统一用英文逗号分隔；请检查预览后确认。");
 }
 function originalUrls(text){return [...new Set((String(text||"").match(/https?:\/\/[^\s<>"'，。；、]+/gi)||[]).map(u=>u.replace(/[),.，。；;]+$/g,"")))];}
 function aiField(value){return Array.isArray(value)?value.join(", "):String(value??"").trim();}
