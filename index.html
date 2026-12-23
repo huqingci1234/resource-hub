@@ -351,11 +351,23 @@ body{
   linear-gradient(145deg,#f4f8ff 0%,#eaf3fc 48%,#f6f3ff 100%)!important;
  background-attachment:fixed!important;
 }
+/* 与尤湖沿环球集团主站统一：复用主站 bj.jpg 动态背景 */
+body{background:transparent!important;position:relative;isolation:isolate}
 body:before{
- content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
- background-image:radial-gradient(rgba(89,139,190,.13) .7px,transparent .7px);
- background-size:28px 28px;opacity:.28;
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:linear-gradient(rgba(8,15,28,.10),rgba(8,15,28,.10)),url("https://huqingci1234.github.io/hmh-share/bj.jpg") center top / cover no-repeat;
+ transform:scale(1.015);transform-origin:center top;
+ animation:yhy-bg-drift 32s ease-in-out infinite alternate;
 }
+body:after{
+ content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;
+ background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.035) 48%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.035) 52%,transparent 58%);
+ transform:translateX(-55%);animation:yhy-bg-sweep 13s linear infinite;
+}
+@keyframes yhy-bg-drift{from{transform:scale(1.015) translateY(0)}to{transform:scale(1.07) translateY(-1.2%)}}
+@keyframes yhy-bg-sweep{to{transform:translateX(55%)}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
+
 /* 已移除屏幕外围旋转矩形装饰，保留静态明亮背景。 */
 .wrap{position:relative;isolation:auto}
 .wrap:before{display:none!important;animation:none!important}
