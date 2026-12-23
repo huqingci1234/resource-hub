@@ -181,10 +181,10 @@ async function collectChannel(CHANNEL) {
       " SELECT resource_id FROM public.resource_private_sources WHERE source_url=$10 AND source_type='telegram' LIMIT 1",
       "), fixed AS (",
       " UPDATE public.resources r SET release_date=$8::date FROM existing e",
-      " WHERE r.id=e.resource_id AND $8::date IS NOT NULL AND r.release_date IS DISTINCT FROM $8::date RETURNING r.id",
+      " WHERE r.id=e.resource_id AND r.release_date IS DISTINCT FROM COALESCE(NULLIF($8::text, ''), CURRENT_DATE::text)::date RETURNING r.id",
       "), fresh AS (",
       " INSERT INTO public.resources (slug,title,summary,content,category,resource_url,status,version,release_date,source_name)",
-      " SELECT $1,$2,$3,$4,$5,$6,'pending',$7,$8,$9 WHERE NOT EXISTS (SELECT 1 FROM existing)",
+      " SELECT $1::text,$2::text,$3::text,$4::text,$5::text,$6::text,'pending',$7::text,COALESCE(NULLIF($8::text, ''), CURRENT_DATE::text)::date,$9::text WHERE NOT EXISTS (SELECT 1 FROM existing)",
       " ON CONFLICT (slug) DO NOTHING RETURNING id",
       "), target AS (",
       " SELECT id FROM fresh UNION ALL SELECT resource_id AS id FROM existing",
@@ -206,8 +206,11 @@ async function collectChannel(CHANNEL) {
 
 async function collect() {
   const results = [];
-  for (const channel of CHANNELS) results.push(await collectChannel(channel));
-  return { channels: results, parsed: results.reduce((n, x) => n + x.parsed, 0), added: results.reduce((n, x) => n + x.added, 0), autoPublished: 0 };
+  for (const channel of CHANNELS) {
+    try { const result = await collectChannel(channel); results.push({ ...result, ok: true }); }
+    catch (error) { console.error("Telegram channel collection failed", "@" + channel, error); results.push({ channel: "@" + channel, ok: false, error: String(error?.message || error), parsed: 0, added: 0, autoPublished: 0 }); }
+  }
+  return { channels: results, parsed: results.reduce((n, x) => n + x.parsed, 0), added: results.reduce((n, x) => n + x.added, 0), failedChannels: results.filter(x => !x.ok).length, autoPublished: 0 };
 }
 
 export default {
