@@ -36,7 +36,7 @@ function autoFormatPaste(){
  if(!raw){msg("editStatus","请先粘贴资源介绍。");return}
  const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const urls=originalUrls(raw);
- const clean=line=>String(line||"").replace(/^\s*(?:[-*•·]|\d+[.、])\s*/,"").replace(/^#+\s*/,"").trim();
+ const clean=line=>String(line||"").replace(/[\u200B-\u200D\uFEFF\uFE0E\uFE0F]/g,"").replace(/\p{Extended_Pictographic}/gu,"").replace(/[★☆✦✧◆◇■□●○◎※→➜➡️✔✓☑️☀️♻️🔥💥🎉📌📢🔔🚀💡]/gu,"").replace(/^\s*(?:[-*•·▪▫►▶➤]|\d+[.、)）])\s*/,"").replace(/^#+\s*/,"").replace(/[\t ]{2,}/g," ").replace(/^[\s，,。；;：:|｜—–-]+|[\s，,。；;：:|｜—–-]+$/g,"").trim();
  const label=(re)=>{for(let i=0;i<lines.length;i++){const m=lines[i].match(re);if(m){const v=clean(lines[i].replace(re,""));return v||clean(lines[i+1]||"")}}return ""};
  const titleLabel=label(/^(?:软件名称|资源名称|应用名称|名称|标题|软件)\s*[:：]\s*/i);
  const versionLabel=label(/^(?:版本号|版本|当前版本|version)\s*[:：]\s*/i);
@@ -74,7 +74,7 @@ function autoFormatPaste(){
  const introText=intro.join("\n").slice(0,1200);
  const updatesText=[...new Set(updateLines)].join("\n").slice(0,4000);
  const summary=[introText,platformText?"支持平台："+platformText:"",updatesText?"更新内容："+updatesText:""].filter(Boolean).join("\n\n").slice(0,500);
- const content=[raw,urls.length?"\n\n识别到的原始链接：\n"+urls.join("\n"):""].join("").slice(0,20000);
+ const cleanedBody=lines.map(clean).filter(Boolean).join("\n");\n const content=[cleanedBody,urls.length?"\n\n识别到的原始链接：\n"+urls.join("\n"):""].join("").slice(0,20000);
  const data={title:titleClean,category,version,platforms,release_date:releaseDate,summary:summary||raw.slice(0,500),content,links:linkItems};
  showAiPreview(data,raw);
  msg("editStatus","本地自动识别完成（无需 AI/API）。请检查预览，确认后再填入编辑框。原文与 "+urls.length+" 个链接已保留。");
