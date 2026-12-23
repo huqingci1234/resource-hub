@@ -9,7 +9,7 @@
     const style = document.createElement("style");
     style.id = "fongmi-update-module-style";
     style.textContent = [
-      "#fongmi-update-module{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 12px;padding:4px;border:1px solid rgba(148,163,184,.32);border-radius:19px;background:linear-gradient(115deg,#0ea5e9,#6366f1,#14b8a6);box-shadow:0 12px 30px rgba(37,99,235,.16);font-family:inherit}",
+      "#fongmi-update-module{position:relative;isolation:isolate;overflow:hidden;margin:10px 0 12px;padding:4px;border:1px solid rgba(148,163,184,.32);border-radius:19px;background:linear-gradient(115deg,#0ea5e9,#6366f1,#14b8a6);box-shadow:0 12px 30px rgba(37,99,235,.16);font-family:inherit}",
       "#fongmi-update-module:before{content:\"\";display:block;height:0;margin:0 14px 12px;border-top:1px dashed rgba(100,116,139,.42)}",
       "#fongmi-update-module .fm-inner{position:relative;overflow:hidden;border-radius:17px;padding:clamp(18px,3.8vw,27px);background:radial-gradient(circle at 8% 0%,rgba(125,211,252,.34),transparent 38%),radial-gradient(circle at 96% 100%,rgba(167,139,250,.25),transparent 40%),linear-gradient(135deg,#f3faff,#fff 54%,#f3f8ff)}",
       "#fongmi-update-module .fm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
@@ -59,8 +59,10 @@
     section.addEventListener("click", event => event.stopPropagation());
     const inner = el("div", "fm-inner");
     section.appendChild(inner);
-    // Keep FongMi as a separate card immediately after the announcement.
-    pin.insertAdjacentElement("afterend", section);
+    // Keep the standalone UC update entry between the announcement and FongMi.
+    const ucEntry = document.getElementById("yhy-uc-entry");
+    if (ucEntry) ucEntry.insertAdjacentElement("afterend", section);
+    else pin.insertAdjacentElement("afterend", section);
     return inner;
   }
 
