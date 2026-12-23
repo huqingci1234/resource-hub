@@ -733,7 +733,12 @@ body{
 
 
 <style id="yhy-update-pin-white-marquee">
-/* 仅优化顶部资源更新公告区域：纯白底色与独立边框跑马灯 */
+/* 顶部公告保持纯白；彩虹色只沿公告外圈流动，边框本身不旋转 */
+@property --yhy-pin-rainbow-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
 #yhy-update-pin{
   position:relative!important;
   isolation:isolate!important;
@@ -744,21 +749,23 @@ body{
 #yhy-update-pin::before{
   content:"";
   position:absolute;
-  z-index:2;
+  z-index:0;
   inset:-2px;
   padding:2px;
   border-radius:inherit;
   pointer-events:none;
-  background:conic-gradient(from 0deg,#ffffff 0deg,#7cc8ff 55deg,#8c9dff 105deg,#7ce3d0 155deg,#ffffff 210deg,#ffffff 360deg);
+  background:conic-gradient(from var(--yhy-pin-rainbow-angle),
+    #ff3030 0deg,#ff8a00 45deg,#ffe600 90deg,#45d65a 135deg,
+    #00cfff 180deg,#286bff 225deg,#963cff 270deg,#ff35a8 315deg,#ff3030 360deg);
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;
   mask-composite:exclude;
-  animation:yhy-announcement-border-run 7s linear infinite;
+  animation:yhy-pin-rainbow-flow 5s linear infinite;
 }
 #yhy-update-pin>*{position:relative;z-index:1}
 #yhy-update-pin .yhy-pin-title{color:#164b78!important}
 #yhy-update-pin .yhy-pin-content{color:#27384b!important}
-@keyframes yhy-announcement-border-run{to{transform:rotate(360deg)}}
+@keyframes yhy-pin-rainbow-flow{to{--yhy-pin-rainbow-angle:360deg}}
 @media(prefers-reduced-motion:reduce){#yhy-update-pin::before{animation:none!important}}
 </style>
 
