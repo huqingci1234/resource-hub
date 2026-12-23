@@ -77,7 +77,7 @@ function autoFormatPaste(){
  ];
  const platformSource=raw+"\n"+platformLabel;
  let platforms=platformDefs.filter(([,re])=>re.test(platformSource)).map(([name])=>name);
- if(/(?:android|安卓)/i.test(platformSource)&&/(?:\\btv\\b|电视端|电视)/i.test(platformSource)&&!platforms.includes("Android TV"))platforms.push("Android TV");
+ if(/(?:android|安卓)/i.test(platformSource)&&/(?:\btv\b|电视端|电视)/i.test(platformSource)&&!platforms.includes("Android TV"))platforms.push("Android TV");
  if(platformLabel){
   const extra=platformLabel.split(/[、，,；;/|+＋\s]+/).map(clean).filter(Boolean);
   for(const p of extra){
