@@ -75,7 +75,7 @@ function autoFormatPaste(){
   ["Web",/(?:web端|网页端|浏览器)/i],
   ["NAS",/\bnas\b/i]
  ];
- const platformSource=platformLabel||raw;
+ const platformSource=raw+"\n"+platformLabel;
  let platforms=platformDefs.filter(([,re])=>re.test(platformSource)).map(([name])=>name);
  if(/(?:android|安卓)/i.test(platformSource)&&/(?:\\btv\\b|电视端|电视)/i.test(platformSource)&&!platforms.includes("Android TV"))platforms.push("Android TV");
  if(platformLabel){
