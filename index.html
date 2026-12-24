@@ -752,7 +752,7 @@ body{
 </style>
 <script src="./fongmi-module.js?v=20261223-fongmi-polish-3" defer></script>
 
-</body></html>
+
 <style id="yhy-readable-responsive-refresh">
 /* 文字区域提亮，蓝色链接更醒目；按设备宽度分别优化字号与阅读密度 */
 .hero,.hub-nav-wrap,.hub-section-card,.resource-item,.hub-pagination{
@@ -1114,23 +1114,17 @@ body{
 }
 </style>
 
-
-<style id="yhy-home-update-strip-cleanup">
-/* 仅移除“首页更新”标题自身及标题文字伪元素产生的多余装饰条 */
-#cards > .hub-view-heading::before,
-#cards > .hub-view-heading::after,
-#cards > .hub-view-heading h2::before,
-#cards > .hub-view-heading h2::after,
-#cards > .hub-view-heading span::before,
-#cards > .hub-view-heading span::after {
+<style id="yhy-hidden-empty-nav-fix">
+/* #nav 已由首页脚本隐藏并清空；阻止旧版 display!important 规则重新撑出空白条 */
+#nav[hidden] {
+  display: none !important;
+}
+#nav[hidden]::before,
+#nav[hidden]::after {
   content: none !important;
   display: none !important;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-#cards > .hub-view-heading {
-  overflow: hidden !important;
-  background: linear-gradient(110deg,#e8f4ff 0%,#eef0ff 58%,#f8efff 100%) !important;
 }
 </style>
+
+</body>
+</html>
