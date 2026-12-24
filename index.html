@@ -1081,3 +1081,35 @@ body{
 .platform-tag.platform-unknown{background:#f3f4f6;border-color:#e1e4e8;color:#667085}
 .platform-tag.platform-category{background:#f4f6f8;border-color:#dfe3e8;color:#596579}
 </style>
+
+
+<style id="yhy-home-heading-overflow-fix">
+/* 首页更新标题：清理标题容器内部溢出装饰，并增加清晰底色；不改变上下内容顺序与间距 */
+#cards > .hub-view-heading{
+  box-sizing:border-box!important;
+  position:relative!important;
+  overflow:hidden!important;
+  margin:8px 2px 14px!important;
+  padding:11px 14px!important;
+  border:1px solid #c8def3!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,#e8f4ff 0%,#eef0ff 58%,#f8efff 100%)!important;
+  box-shadow:0 4px 14px rgba(47,103,160,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+#cards > .hub-view-heading::before,
+#cards > .hub-view-heading::after{
+  content:none!important;
+  display:none!important;
+}
+#cards > .hub-view-heading h2{
+  margin:0!important;
+  color:#174f86!important;
+  font-weight:900!important;
+}
+#cards > .hub-view-heading span{
+  color:#527293!important;
+}
+@media(max-width:680px){
+  #cards > .hub-view-heading{margin:7px 2px 12px!important;padding:10px 12px!important}
+}
+</style>
