@@ -65,22 +65,26 @@ function autoFormatPaste(){
  const dateMatch=(dateLabel||raw).match(/(20\d{2})[-年/.](\d{1,2})[-月/.](\d{1,2})日?/);
  const releaseDate=dateMatch?dateMatch[1]+"-"+String(dateMatch[2]).padStart(2,"0")+"-"+String(dateMatch[3]).padStart(2,"0"):"";
  const platformDefs=[
-  ["Android TV",/(?:android\s*tv|安卓\s*(?:电视|tv)|电视端|安卓电视)/i],
-  ["Android",/(?:android|安卓|apk|手机端)/i],
-  ["Windows",/(?:windows|win(?:10|11)?|电脑端|pc版|pc端)/i],
-  ["iOS",/(?:ios|iphone|ipad|苹果手机)/i],
-  ["macOS",/(?:macos|mac\s*os|苹果电脑)/i],
-  ["Linux",/linux/i],
-  ["HarmonyOS",/(?:harmony\s*os|鸿蒙)/i],
-  ["Apple TV",/apple\s*tv/i],
+  ["Android TV",/(?:android\\s*tv|安卓\\s*(?:电视|tv)|电视端|安卓电视)/i],
+  ["Android",/(?:\\bandroid\\b|安卓|\\bapk\\b|手机端)/i],
+  ["iOS",/(?:\\bios\\b|iphone|苹果手机)/i],
+  ["iPadOS",/ipados|ipad系统/i],
+  ["Windows",/(?:\\bwindows\\b|\\bwin(?:10|11)?\\b|电脑端|pc版|pc端)/i],
+  ["macOS",/(?:\\bmacos\\b|mac\\s*os|苹果电脑)/i],
+  ["Linux",/\\blinux\\b/i],
+  ["HarmonyOS",/(?:harmony\\s*os|鸿蒙)/i],
+  ["Apple TV",/apple\\s*tv/i],
   ["Web",/(?:web端|网页端|浏览器)/i],
-  ["NAS",/\bnas\b/i]
+  ["NAS",/\\bnas\\b/i]
  ];
- const platformSource=raw+"\n"+platformLabel;
+ // 明确平台字段优先；否则只检查标题和更新日志之前的介绍，降低无关文字造成的误判。
+ const platformIntroEnd=lines.findIndex(x=>/^(?:更新内容|更新日志|更新说明|本次更新|更新记录|changelog)\\s*[:：]?/i.test(x));
+ const platformEvidence=platformLabel||[title,lines.slice(0,platformIntroEnd>=0?platformIntroEnd:lines.length).join("\\n")].join("\\n");
+ const platformSource=platformEvidence;
  let platforms=platformDefs.filter(([,re])=>re.test(platformSource)).map(([name])=>name);
- if(/(?:android|安卓)/i.test(platformSource)&&/(?:\btv\b|电视端|电视)/i.test(platformSource)&&!platforms.includes("Android TV"))platforms.push("Android TV");
+ if(/(?:android|安卓)/i.test(platformSource)&&/(?:\\btv\\b|电视端|电视)/i.test(platformSource)&&!platforms.includes("Android TV"))platforms.push("Android TV");
  if(platformLabel){
-  const extra=platformLabel.split(/[、，,；;/|+＋\s]+/).map(clean).filter(Boolean);
+  const extra=platformLabel.split(/[、，,；;/|+＋\\s]+/).map(clean).filter(Boolean);
   for(const p of extra){
    const match=platformDefs.find(([name,re])=>re.test(p)||name.toLowerCase()===p.toLowerCase());
    if(match&&!platforms.includes(match[0]))platforms.push(match[0]);
@@ -138,7 +142,7 @@ function showAiPreview(data,raw){
   '<p><b>分类：</b>'+esc(data.category||"未分类")+'</p>'+
   '<p><b>日期：</b>'+esc(data.release_date||"未识别")+'</p>'+
   '<p><b>版本：</b>'+esc(data.version||"未识别")+'</p>'+
-  '<p><b>适用平台：</b>'+esc(aiField(data.platforms)||"未识别")+'</p>'+
+  '<p><b>适用平台：</b>'+esc(aiField(data.platforms)||"未识别；不会根据接口格式或无关描述猜测平台")+'</p>'+
   '<p><b>简介：</b>'+esc(data.summary||"未生成")+'</p>'+
   '<p><b>详细内容：</b>'+esc(data.content||"未生成")+'</p>'+
   (linkHtml?'<p><b>识别到的链接：</b></p><ul class="preview-links">'+linkHtml+'</ul>':"")+
