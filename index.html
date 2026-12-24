@@ -1113,3 +1113,24 @@ body{
   #cards > .hub-view-heading{margin:7px 2px 12px!important;padding:10px 12px!important}
 }
 </style>
+
+
+<style id="yhy-home-update-strip-cleanup">
+/* 仅移除“首页更新”标题自身及标题文字伪元素产生的多余装饰条 */
+#cards > .hub-view-heading::before,
+#cards > .hub-view-heading::after,
+#cards > .hub-view-heading h2::before,
+#cards > .hub-view-heading h2::after,
+#cards > .hub-view-heading span::before,
+#cards > .hub-view-heading span::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#cards > .hub-view-heading {
+  overflow: hidden !important;
+  background: linear-gradient(110deg,#e8f4ff 0%,#eef0ff 58%,#f8efff 100%) !important;
+}
+</style>
