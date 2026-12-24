@@ -70,7 +70,6 @@ const $=s=>document.querySelector(s);
 function safeUrl(u){try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:null}catch{return null}}
 function renderText(raw){const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let out=esc(raw||'');out=out.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');out=out.replace(/https?:\/\/[^\s<]+/g,m=>{let trail='';while(/[.,，。；;）)】]$/.test(m)){trail=m.slice(-1)+trail;m=m.slice(0,-1)}const u=safeUrl(m);return u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+m+'</a>'+trail:m+trail});return out.split(/\n/).map(line=>line?'<p>'+line+'</p>':'<p>&nbsp;</p>').join('')}
 function renderDrama(raw){
- // 自动按日期倒序整理资源区块，避免后台追加新日期后显示到旧日期下面。
  const source=String(raw||'');
  const datePattern=/^\*\*(20\d{2}-\d{2}-\d{2})\*\*\s*$/gm;
  const matches=[...source.matchAll(datePattern)];
@@ -81,13 +80,19 @@ function renderDrama(raw){
   raw=prefix+sections.map(x=>x.text).join('');
  }
  const lines=(raw||'').split(/\r?\n/);let itemTitle='',body=[],out='';
- const flush=()=>{if(itemTitle){const platformLine=body.find(line=>/^\s*\[\[平台:.+\]\]\s*$/.test(line));const platforms=platformLine?platformLine.trim().slice(5,-2).split(/[、,，]/).map(x=>x.trim()).filter(Boolean):[];const visibleBody=body.filter(line=>line!==platformLine);out+='<article class="resource-item"><h3>'+escapeHtml(itemTitle)+'</h3>'+(platforms.length?'<div class="platform-tags">'+platforms.map(p=>'<span class="platform-tag">'+escapeHtml(p)+'</span>').join('')+'</div>':'')+'<div class="resource-copy">'+renderText(visibleBody.join('\n').trim())+'</div></article>';itemTitle='';body=[];}};
+ const flush=()=>{if(itemTitle){
+  const platformLine=body.find(line=>/^\s*\[\[平台:.+\]\]\s*$/.test(line));
+  const platforms=platformLine?platformLine.trim().slice(5,-2).split(/[、,，]/).map(x=>x.trim()).filter(Boolean):[];
+  const visibleBody=body.filter(line=>line!==platformLine);
+  out+='<article class="resource-item"><h3>'+escapeHtml(itemTitle)+'</h3><div class="platform-tags">'+renderPlatformBadges(platforms)+'</div><div class="resource-copy">'+renderText(visibleBody.join('\n').trim())+'</div></article>';
+  itemTitle='';body=[];
+ }};
  for(const line of lines){
   const t=line.trim(),m=t.match(/^\*\*(.+)\*\*$/);
-  if(m && /^20\d{2}-\d{2}-\d{2}$/.test(m[1])){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1].replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1年$2月$3日'))+'</h3>';continue;}
-  if(m && m[1]==='其他影视与多媒体软件'){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1])+'</h3>';continue;}
-  if(m && m[1]==='追剧 APP 最新资源'){flush();body=[];continue;}
-  if(m && m[1]!=='更新日志'){flush();itemTitle=m[1];continue;}
+  if(m&&/^20\d{2}-\d{2}-\d{2}$/.test(m[1])){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1].replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1年$2月$3日'))+'</h3>';continue;}
+  if(m&&m[1]==='其他影视与多媒体软件'){flush();body=[];out+='<h3 class="resource-date">'+escapeHtml(m[1])+'</h3>';continue;}
+  if(m&&m[1]==='追剧 APP 最新资源'){flush();body=[];continue;}
+  if(m&&m[1]!=='更新日志'){flush();itemTitle=m[1];continue;}
   body.push(line);
  }
  flush();return out;
@@ -100,7 +105,7 @@ function renderAdminPins(items){
  host.innerHTML=pinned.length?'<section class="yhy-admin-pin-list"><strong class="yhy-admin-pin-heading">置顶资源</strong>'+pinned.map(x=>{
   const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
   const rawPinUrl=String(x.resource_url||x.url||'');const u=/^https?:\/\/t\.me\//i.test(rawPinUrl)?null:safeUrl(rawPinUrl);
-  return '<article class="yhy-admin-pin-item"><div class="yhy-admin-pin-meta">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+' · '+escapeHtml(x.category||'资源')+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="yhy-admin-pin-desc">'+renderText(desc)+'</div>'+(u?'<div class="actions"><a href="'+u+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+'</article>';
+  return '<article class="yhy-admin-pin-item"><div class="yhy-admin-pin-meta">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+' · '+escapeHtml(x.category||'资源')+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags">'+renderPlatformBadges(x.platforms)+'</div><div class="yhy-admin-pin-desc">'+renderText(desc)+'</div>'+(u?'<div class="actions"><a href="'+u+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+'</article>';
  }).join('')+'</section>':'';
 }
 function displayReleaseDate(value){
@@ -115,22 +120,30 @@ function displayReleaseDate(value){
 const HOME_RESOURCE_PAGE_SIZE=10;let homeResourcePage=1;
 function getResourcePlatformTags(value){
  const source=(Array.isArray(value)?value:[value]).filter(Boolean).join('、');
- const defs=[
-  ['Android TV','platform-android-tv',/(?:android\s*tv|安卓\s*(?:电视|tv)|电视端|安卓电视)/i],
-  ['Android','platform-android',/(?:\bandroid\b|安卓|\bapk\b|手机端)/i],
-  ['iOS','platform-ios',/(?:\bios\b|iphone|苹果手机)/i],
-  ['iPadOS','platform-ipados',/ipados|ipad系统/i],
-  ['Windows','platform-windows',/(?:\bwindows\b|\bwin(?:10|11)?\b|电脑端|pc版|pc端)/i],
-  ['macOS','platform-macos',/(?:\bmacos\b|mac\s*os|苹果电脑)/i],
-  ['Linux','platform-linux',/\blinux\b/i],
-  ['HarmonyOS','platform-harmony',/(?:harmony\s*os|鸿蒙)/i],
-  ['Apple TV','platform-apple-tv',/apple\s*tv/i],
-  ['Web','platform-web',/(?:web端|网页端|浏览器)/i],
-  ['NAS','platform-nas',/\bnas\b/i]
- ];
- const tags=defs.filter(([, ,re])=>re.test(source)).map(([name,cls])=>({name,cls}));
- if(/(?:android|安卓)/i.test(source)&&/(?:\btv\b|电视端|电视)/i.test(source)&&!tags.some(p=>p.name==="Android TV"))tags.unshift({name:"Android TV",cls:"platform-android-tv"});
- return tags;
+ const tags=[];const add=(name,cls)=>{if(!tags.some(x=>x.name===name))tags.push({name,cls})};
+ const hasAndroid=/(?:\bandroid\b|安卓|\bapk\b)/i.test(source);
+ const hasAndroidTV=/(?:android\s*tv|安卓\s*(?:tv|电视)|安卓电视)/i.test(source)||(hasAndroid&&/(?:\btv\b|电视端|电视版|电视盒子)/i.test(source));
+ if(hasAndroid)add('Android','platform-android');
+ if(hasAndroidTV)add('Android TV','platform-android-tv');
+ if(/(?:\bios\b|iphone|苹果手机)/i.test(source))add('iOS','platform-ios');
+ if(/(?:\bipados\b|ipad系统|\bipad\b)/i.test(source))add('iPadOS','platform-ipados');
+ if(/(?:\bwindows\b|\bwin(?:10|11)?\b|pc版|pc端)/i.test(source))add('Windows','platform-windows');
+ if(/(?:\bmacos\b|mac\s*os|\bmac\b|苹果电脑)/i.test(source))add('macOS','platform-macos');
+ if(/\blinux\b/i.test(source))add('Linux','platform-linux');
+ if(/(?:harmony\s*os|鸿蒙)/i.test(source))add('HarmonyOS','platform-harmony');
+ if(/apple\s*tv/i.test(source))add('Apple TV','platform-apple-tv');
+ if(/(?:\bweb\b|web端|网页端|浏览器)/i.test(source))add('Web','platform-web');
+ if(/\bnas\b/i.test(source))add('NAS','platform-nas');
+ const hasMobileOS=tags.some(x=>['Android','iOS'].includes(x.name));
+ if(/(?:手机端|手机版|手机)/i.test(source)&&!hasMobileOS)add('手机端','platform-phone');
+ if(/(?:平板端|平板)/i.test(source))add('平板端','platform-tablet');
+ if(/(?:电视端|电视版|tv端|tv版|电视盒子|\btv\b)/i.test(source)&&!hasAndroidTV)add('电视端','platform-tv');
+ const order=['Android','Android TV','iOS','iPadOS','Windows','macOS','Linux','HarmonyOS','Apple TV','Web','NAS','手机端','平板端','电视端'];
+ return order.map(n=>tags.find(x=>x.name===n)).filter(Boolean);
+}
+function renderPlatformBadges(value){
+ const tags=getResourcePlatformTags(value);
+ return tags.length?tags.map(p=>'<span class="platform-tag '+p.cls+'">'+escapeHtml(p.name)+'</span>').join(''):'<span class="platform-tag platform-unknown">平台未注明</span>';
 }
 function renderApprovedResources(items){
  const visible=(items||[]).filter(x=>!isAdminPinned(x));
@@ -138,8 +151,7 @@ function renderApprovedResources(items){
  return '<article class="card featured"><h2>尤湖沿和ChatGPT联合更新与维护</h2><div class="drama-list">'+visible.map(x=>{
   const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
   const rawUrl=String(x.resource_url||x.url||'');let resourceUrl=/^https?:\/\/t\.me\//i.test(rawUrl)?null:safeUrl(rawUrl);
-  const platforms=getResourcePlatformTags(x.platforms);
-  const tags=platforms.map(p=>'<span class="platform-tag '+p.cls+'">'+escapeHtml(p.name)+'</span>').join('')+'<span class="platform-tag platform-category">'+escapeHtml(x.category||'待分类')+'</span>';
+  const tags=renderPlatformBadges(x.platforms)+'<span class="platform-tag platform-category">'+escapeHtml(x.category||'待分类')+'</span>';
   return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags">'+tags+'</div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+((x.changelog||x.code)?'<p class="resource-copy">备注：'+escapeHtml(x.changelog||x.code)+'</p>':'')+'</article>';
  }).join('')+'</div></article>';
 }
@@ -574,7 +586,8 @@ body{background-color:#f2f7fd!important}
     return '<section class="card featured"><h2>尤湖沿和 ChatGPT 联合更新与维护</h2><div class="drama-list">'+items.map(function(x){
       var desc=String(x.summary||x.content||x.description||"").replace(/https?:\/\/t\.me\/[^\s]+/gi,"[Telegram链接已隐藏]");
       var raw=String(x.resource_url||x.url||""),url=/^https?:\/\/t\.me\//i.test(raw)?null:safeUrl(raw);
-      return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||""))+'</div><h3>'+escapeHtml(x.title||"未命名资源")+'</h3><div class="platform-tags"><span class="platform-tag">'+escapeHtml(x.category||"待分类")+'</span></div><div class="resource-copy">'+renderText(desc)+'</div>'+(url?'<div class="actions"><a href="'+url+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':"")+'</article>';
+      var tags=renderPlatformBadges(x.platforms)+'<span class="platform-tag platform-category">'+escapeHtml(x.category||"待分类")+'</span>';
+      return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||""))+'</div><h3>'+escapeHtml(x.title||"未命名资源")+'</h3><div class="platform-tags">'+tags+'</div><div class="resource-copy">'+renderText(desc)+'</div>'+(url?'<div class="actions"><a href="'+url+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':"")+'</article>';
     }).join("")+'</div></section>';
   }
   function drawHub(){
@@ -1056,7 +1069,6 @@ body{
 </style>
 
 <style id="yhy-resource-platform-color-tags">
-/* 平台标签固定配色；资源分类使用中性色，避免和运行平台混淆 */
 .platform-tag.platform-android{background:#eaf7ee;border-color:#b9e2c5;color:#18743b}
 .platform-tag.platform-android-tv{background:#e8f2ff;border-color:#b9d4fa;color:#205ca8}
 .platform-tag.platform-ios{background:#f1edff;border-color:#d2c5ff;color:#6541a5}
@@ -1068,5 +1080,9 @@ body{
 .platform-tag.platform-apple-tv{background:#f0f0f5;border-color:#d2d2df;color:#494967}
 .platform-tag.platform-web{background:#e8f8f7;border-color:#b6e4df;color:#16766e}
 .platform-tag.platform-nas{background:#f4f1e8;border-color:#e2d6b7;color:#79602b}
+.platform-tag.platform-phone{background:#fff4e8;border-color:#f2d6b5;color:#8b5b20}
+.platform-tag.platform-tablet{background:#f3efff;border-color:#d9cdf8;color:#684ca2}
+.platform-tag.platform-tv{background:#eaf2fb;border-color:#c7d8ed;color:#365d87}
+.platform-tag.platform-unknown{background:#f3f4f6;border-color:#e1e4e8;color:#667085}
 .platform-tag.platform-category{background:#f4f6f8;border-color:#dfe3e8;color:#596579}
 </style>
