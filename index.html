@@ -128,7 +128,9 @@ function getResourcePlatformTags(value){
   ['Web','platform-web',/(?:web端|网页端|浏览器)/i],
   ['NAS','platform-nas',/\bnas\b/i]
  ];
- return defs.filter(([, ,re])=>re.test(source)).map(([name,cls])=>({name,cls}));
+ const tags=defs.filter(([, ,re])=>re.test(source)).map(([name,cls])=>({name,cls}));
+ if(/(?:android|安卓)/i.test(source)&&/(?:\\btv\\b|电视端|电视)/i.test(source)&&!tags.some(p=>p.name==="Android TV"))tags.unshift({name:"Android TV",cls:"platform-android-tv"});
+ return tags;
 }
 function renderApprovedResources(items){
  const visible=(items||[]).filter(x=>!isAdminPinned(x));
