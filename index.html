@@ -513,9 +513,7 @@ body{background-color:#f2f7fd!important}
     if(typeof renderAdminPins==="function")renderAdminPins(approvedResources);
     var nav=document.getElementById("nav"),host=document.getElementById("cards"),search=document.getElementById("search");
     if(!nav||!host)return;
-    nav.hidden=false;nav.className="hub-nav-wrap";
-    nav.innerHTML='<div class="hub-nav-title"><span>资源分类导航</span><span>选择分类，快速浏览</span></div><div class="hub-nav">'+views.map(function(v){return '<button type="button" data-view="'+v[0]+'" class="'+(currentView===v[0]?'active':'')+'">'+v[1]+'</button>';}).join("")+'</div>';
-    nav.querySelectorAll("[data-view]").forEach(function(btn){btn.addEventListener("click",function(){currentView=btn.dataset.view;currentPage=1;drawHub();window.scrollTo({top:nav.getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});});});
+    nav.hidden=true;nav.innerHTML="";
     var q=(search&&search.value||"").trim().toLowerCase(),all=getResourceEntries();
     var recentDates=Array.from(new Set(all.filter(function(x){return x.date;}).map(function(x){return x.date;}))).sort(function(a,b){return b.localeCompare(a);}).slice(0,2);
     var entries=all.filter(function(x){
