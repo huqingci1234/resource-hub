@@ -112,22 +112,32 @@ function displayReleaseDate(value){
  if(Number.isNaN(d.getTime()))return raw;
  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 }
-const APPROVED_PAGE_SIZE=10;let approvedPage=1;
+const HOME_RESOURCE_PAGE_SIZE=10;let homeResourcePage=1;
 function renderApprovedResources(items){
- const q=$('#search').value.trim().toLowerCase();
- const visible=(items||[]).filter(x=>!isAdminPinned(x)&&(active==='all'||active==='drama-apps')&&(!q||((x.title||'')+' '+(x.category||'')+' '+(x.summary||x.content||x.description||'')).toLowerCase().includes(q))).slice().sort((a,b)=>(b.release_date||b.date||'').localeCompare(a.release_date||a.date||''));
- const pages=Math.max(1,Math.ceil(visible.length/APPROVED_PAGE_SIZE));approvedPage=Math.min(approvedPage,pages);
+ const visible=(items||[]).filter(x=>!isAdminPinned(x));
  if(!visible.length)return '';
- const pageItems=visible.slice((approvedPage-1)*APPROVED_PAGE_SIZE,approvedPage*APPROVED_PAGE_SIZE);
- const cards=pageItems.map(x=>{
+ return '<article class="card featured"><h2>尤湖沿和ChatGPT联合更新与维护</h2><div class="drama-list">'+visible.map(x=>{
   const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
   const rawUrl=String(x.resource_url||x.url||'');let resourceUrl=/^https?:\/\/t\.me\//i.test(rawUrl)?null:safeUrl(rawUrl);
   return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags"><span class="platform-tag">'+escapeHtml(x.category||'待分类')+'</span></div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+((x.changelog||x.code)?'<p class="resource-copy">备注：'+escapeHtml(x.changelog||x.code)+'</p>':'')+'</article>';
- }).join('');
- const pager=pages>1?'<nav id="approved-resource-pager" aria-label="资源分页"><button type="button" data-resource-page="'+Math.max(1,approvedPage-1)+'" '+(approvedPage===1?'disabled':'')+'>上一页</button>'+Array.from({length:pages},(_,i)=>i+1).map(n=>'<button type="button" data-resource-page="'+n+'" class="'+(n===approvedPage?'active':'')+'">'+n+'</button>').join('')+'<button type="button" data-resource-page="'+Math.min(pages,approvedPage+1)+'" '+(approvedPage===pages?'disabled':'')+'>下一页</button><span>第 '+approvedPage+' / '+pages+' 页 · 共 '+visible.length+' 条</span></nav>':'';
- return '<article class="card featured"><h2>尤湖沿和ChatGPT联合更新与维护</h2><div class="drama-list">'+cards+'</div></article>'+pager;
+ }).join('')+'</div></article>';
 }
-function draw(){renderAdminPins(approvedResources);const cats=data.categories||[];const q=$('#search').value.trim().toLowerCase();const filtered=cats.filter(c=>(active==='all'||c.id===active)&&(!q||(c.title+' '+c.content).toLowerCase().includes(q)));$('#nav').innerHTML=cats.map(c=>'<button class="catbtn '+(active===c.id?'active':'')+'" data-id="'+encodeURIComponent(c.id)+'">'+escapeHtml(c.title)+'</button>').join('');const approvedHtml=renderApprovedResources(approvedResources);const categoryHtml=filtered.length?filtered.map(c=>'<article class="card '+(c.id==='drama-apps'?'featured':'')+'"><div class="drama-list">'+(c.id==='drama-apps'?renderDrama(c.content):renderText(c.content))+'</div></article>').join(''):'';$('#cards').innerHTML=approvedHtml+categoryHtml||'<div class="card empty">没有找到相关内容。</div>';document.querySelectorAll('.catbtn').forEach(b=>b.onclick=()=>{active=decodeURIComponent(b.dataset.id);draw()});document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent='已复制';setTimeout(()=>b.textContent='复制本类内容',1500)}catch{alert('复制失败，请长按选择文字复制')}});document.querySelectorAll('[data-resource-page]').forEach(b=>b.onclick=()=>{approvedPage=Number(b.dataset.resourcePage)||1;draw();$('#cards').scrollIntoView({behavior:'smooth',block:'start'})})}
+function draw(){
+ const cats=data.categories||[],q=$('#search').value.trim().toLowerCase();
+ const filtered=cats.filter(c=>(active==='all'||c.id===active)&&(!q||(c.title+' '+c.content).toLowerCase().includes(q)));
+ const visibleResources=(approvedResources||[]).filter(x=>(active==='all'||active==='drama-apps')&&(!q||((x.title||'')+' '+(x.category||'')+' '+(x.summary||x.content||x.description||'')).toLowerCase().includes(q))).slice().sort((a,b)=>(b.release_date||b.date||'').localeCompare(a.release_date||a.date||''));
+ const pages=Math.max(1,Math.ceil(visibleResources.length/HOME_RESOURCE_PAGE_SIZE));homeResourcePage=Math.min(homeResourcePage,pages);
+ const pageItems=visibleResources.slice((homeResourcePage-1)*HOME_RESOURCE_PAGE_SIZE,homeResourcePage*HOME_RESOURCE_PAGE_SIZE);
+ renderAdminPins(pageItems);
+ $('#nav').innerHTML=cats.map(c=>'<button class="catbtn '+(active===c.id?'active':'')+'" data-id="'+encodeURIComponent(c.id)+'">'+escapeHtml(c.title)+'</button>').join('');
+ const approvedHtml=renderApprovedResources(pageItems);
+ const pager=pages>1?'<nav id="approved-resource-pager" aria-label="资源分页"><button type="button" data-resource-page="'+Math.max(1,homeResourcePage-1)+'" '+(homeResourcePage===1?'disabled':'')+'>上一页</button>'+Array.from({length:pages},(_,i)=>i+1).map(n=>'<button type="button" data-resource-page="'+n+'" class="'+(n===homeResourcePage?'active':'')+'">'+n+'</button>').join('')+'<button type="button" data-resource-page="'+Math.min(pages,homeResourcePage+1)+'" '+(homeResourcePage===pages?'disabled':'')+'>下一页</button><span>第 '+homeResourcePage+' / '+pages+' 页 · 共 '+visibleResources.length+' 条</span></nav>':'';
+ const categoryHtml=filtered.length?filtered.map(c=>'<article class="card '+(c.id==='drama-apps'?'featured':'')+'"><div class="drama-list">'+(c.id==='drama-apps'?renderDrama(c.content):renderText(c.content))+'</div></article>').join(''):'';
+ $('#cards').innerHTML=approvedHtml+pager+categoryHtml||'<div class="card empty">没有找到相关内容。</div>';
+ document.querySelectorAll('.catbtn').forEach(b=>b.onclick=()=>{active=decodeURIComponent(b.dataset.id);homeResourcePage=1;draw()});
+ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent='已复制';setTimeout(()=>b.textContent='复制本类内容',1500)}catch{alert('复制失败，请长按选择文字复制')}});
+ document.querySelectorAll('[data-resource-page]').forEach(b=>b.onclick=()=>{homeResourcePage=Number(b.dataset.resourcePage)||1;draw();$('#cards').scrollIntoView({behavior:'smooth',block:'start'})});
+}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const CACHE_KEY='yhy-resource-hub-data-v2';
 function applyData(next){if(!next||!Array.isArray(next.categories))throw Error('资源数据格式不正确');data=next;$('#pageTitle').textContent=data.title||'尤湖沿环球资源站';draw()}
@@ -148,7 +158,7 @@ async function load(manual=false){
  }finally{$('#refresh').textContent='刷新内容'}
 }
 async function loadApproved(){try{const r=await fetch('./interface-library/resources.json?v='+Date.now(),{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();approvedResources=Array.isArray(data.resources)?data.resources:[];draw()}catch(e){approvedResources=[];draw()}}
-$('#refresh').onclick=()=>{load(true);loadApproved()};$('#search').oninput=()=>{approvedPage=1;draw()};load();loadApproved();
+$('#refresh').onclick=()=>{load(true);loadApproved()};$('#search').oninput=()=>{homeResourcePage=1;draw()};load();loadApproved();
 </script>
 <!-- 尤湖沿资源更新公告：弹窗 + 类目上方常驻公告 -->
 <style>
