@@ -11,7 +11,7 @@ Secrets:
 - `TELEGRAM_API_HASH`
 - `TELEGRAM_SESSION` — Telethon user StringSession; generate once with `python scripts/create_telegram_session.py` on a trusted computer after installing Telethon. Never commit this value.
 
-The workflow is preconfigured for the existing collector channels `aya_app_tool`, `PPANZU`, and `yydsys`,  Remove any channel that has not explicitly authorized redistribution of its files before enabling mirroring.
+The workflow is preconfigured for the existing collector channels `aya_app_tool`, `PPANZU`, and `yydsys`. Remove any channel that has not explicitly authorized redistribution of its files before enabling mirroring.
 
 The workflow uses the built-in `GITHUB_TOKEN` to create Releases and upload assets; grant Actions read/write repository permissions.
 
@@ -20,7 +20,7 @@ The workflow uses the built-in `GITHUB_TOKEN` to create Releases and upload asse
 - Runs once daily at 02:17 UTC (Beijing time 10:17) or manually from Actions → Telegram attachment mirror. Until the three Telegram secrets exist, scheduled runs exit cleanly without attempting a download.
 - Scans up to the latest 100 messages per allowlisted channel.
 - Mirrors supported installer/archive/document types only: APK, JAR, ZIP, 7Z, RAR, EXE, MSI, DMG, IPA, PDF, JSON, TXT, PY, JS.
-- One release per Telegram post; keeps source-post attribution in release notes.
+- One release per Telegram post; records the source channel in release notes without exposing the original Telegram post URL.
 - Skips files larger than GitHub's 2 GiB per-asset limit.
 - Prints SHA-256 for each uploaded asset.
 
