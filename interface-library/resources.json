@@ -1,7 +1,26 @@
 {
-  "updatedAt": "2026-12-24T23:13:43.976Z",
-  "count": 32,
+  "updatedAt": "2026-12-24T23:21:20.675Z",
+  "count": 33,
   "resources": [
+    {
+      "id": "1798154480674",
+      "slug": "fish音源-v1-10-1-测试-至高24bit无损-1798154480674",
+      "title": "fish音源-v1.10.1......(测试，至高24bit无损)",
+      "category": "音乐听书",
+      "release_date": "2026-12-25",
+      "version": "10.1",
+      "platforms": [],
+      "summary": "速度快，五大音乐平台",
+      "content": "【软件介绍】\n速度快，五大音乐平台\n\n【版本号】\n10.1",
+      "resource_url": "",
+      "cover_url": "",
+      "is_pinned": false,
+      "status": "published",
+      "sort_order": 0,
+      "created_at": "2026-12-24T23:21:20.671Z",
+      "updated_at": "2026-12-24T23:21:20.671Z",
+      "source_name": "尤湖沿和ChatGPT联合更新与维护"
+    },
     {
       "id": "1798154023975",
       "slug": "z影视-v1-7-33-内置接口版-十三种首页卡片样式-1798154023976",
