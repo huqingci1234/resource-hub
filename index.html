@@ -113,13 +113,32 @@ function displayReleaseDate(value){
  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 }
 const HOME_RESOURCE_PAGE_SIZE=10;let homeResourcePage=1;
+function getResourcePlatformTags(value){
+ const source=(Array.isArray(value)?value:[value]).filter(Boolean).join('、');
+ const defs=[
+  ['Android TV','platform-android-tv',/(?:android\\s*tv|安卓\\s*(?:电视|tv)|电视端|安卓电视)/i],
+  ['Android','platform-android',/(?:\\bandroid\\b|安卓|\\bapk\\b|手机端)/i],
+  ['iOS','platform-ios',/(?:\\bios\\b|iphone|苹果手机)/i],
+  ['iPadOS','platform-ipados',/ipados|ipad系统/i],
+  ['Windows','platform-windows',/(?:\\bwindows\\b|\\bwin(?:10|11)?\\b|电脑端|pc版|pc端)/i],
+  ['macOS','platform-macos',/(?:\\bmacos\\b|mac\\s*os|苹果电脑)/i],
+  ['Linux','platform-linux',/\\blinux\\b/i],
+  ['HarmonyOS','platform-harmony',/(?:harmony\\s*os|鸿蒙)/i],
+  ['Apple TV','platform-apple-tv',/apple\\s*tv/i],
+  ['Web','platform-web',/(?:web端|网页端|浏览器)/i],
+  ['NAS','platform-nas',/\\bnas\\b/i]
+ ];
+ return defs.filter(([, ,re])=>re.test(source)).map(([name,cls])=>({name,cls}));
+}
 function renderApprovedResources(items){
  const visible=(items||[]).filter(x=>!isAdminPinned(x));
  if(!visible.length)return '';
  return '<article class="card featured"><h2>尤湖沿和ChatGPT联合更新与维护</h2><div class="drama-list">'+visible.map(x=>{
-  const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
-  const rawUrl=String(x.resource_url||x.url||'');let resourceUrl=/^https?:\/\/t\.me\//i.test(rawUrl)?null:safeUrl(rawUrl);
-  return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags"><span class="platform-tag">'+escapeHtml(x.category||'待分类')+'</span></div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+((x.changelog||x.code)?'<p class="resource-copy">备注：'+escapeHtml(x.changelog||x.code)+'</p>':'')+'</article>';
+  const desc=String(x.summary||x.content||x.description||'').replace(/https?:\\/\\/t\\.me\\/[^\\s]+/gi,'[Telegram链接已隐藏]');
+  const rawUrl=String(x.resource_url||x.url||'');let resourceUrl=/^https?:\\/\\/t\\.me\\//i.test(rawUrl)?null:safeUrl(rawUrl);
+  const platforms=getResourcePlatformTags(x.platforms);
+  const tags=platforms.map(p=>'<span class="platform-tag '+p.cls+'">'+escapeHtml(p.name)+'</span>').join('')+'<span class="platform-tag platform-category">'+escapeHtml(x.category||'待分类')+'</span>';
+  return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags">'+tags+'</div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+((x.changelog||x.code)?'<p class="resource-copy">备注：'+escapeHtml(x.changelog||x.code)+'</p>':'')+'</article>';
  }).join('')+'</div></article>';
 }
 function draw(){
@@ -1032,4 +1051,20 @@ body{
 <style id="yhy-hide-interface-warranty-preserve-space">
 /* 隐藏“接口与质保”整块内容及白色卡片，但保留原占位高度，避免上下区域移动 */
 #yhy-interface-warranty{visibility:hidden!important;}
+</style>
+
+<style id="yhy-resource-platform-color-tags">
+/* 平台标签固定配色；资源分类使用中性色，避免和运行平台混淆 */
+.platform-tag.platform-android{background:#eaf7ee;border-color:#b9e2c5;color:#18743b}
+.platform-tag.platform-android-tv{background:#e8f2ff;border-color:#b9d4fa;color:#205ca8}
+.platform-tag.platform-ios{background:#f1edff;border-color:#d2c5ff;color:#6541a5}
+.platform-tag.platform-ipados{background:#f5efff;border-color:#ddcafa;color:#7548a8}
+.platform-tag.platform-windows{background:#e8f6fb;border-color:#b8e0ec;color:#176b87}
+.platform-tag.platform-macos{background:#fff3e8;border-color:#f0d0ae;color:#99551d}
+.platform-tag.platform-linux{background:#f1f3f5;border-color:#d5dbe2;color:#475467}
+.platform-tag.platform-harmony{background:#fff0f5;border-color:#f0c5d7;color:#a13d70}
+.platform-tag.platform-apple-tv{background:#f0f0f5;border-color:#d2d2df;color:#494967}
+.platform-tag.platform-web{background:#e8f8f7;border-color:#b6e4df;color:#16766e}
+.platform-tag.platform-nas{background:#f4f1e8;border-color:#e2d6b7;color:#79602b}
+.platform-tag.platform-category{background:#f4f6f8;border-color:#dfe3e8;color:#596579}
 </style>
