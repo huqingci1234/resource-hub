@@ -116,17 +116,17 @@ const HOME_RESOURCE_PAGE_SIZE=10;let homeResourcePage=1;
 function getResourcePlatformTags(value){
  const source=(Array.isArray(value)?value:[value]).filter(Boolean).join('、');
  const defs=[
-  ['Android TV','platform-android-tv',/(?:android\\s*tv|安卓\\s*(?:电视|tv)|电视端|安卓电视)/i],
-  ['Android','platform-android',/(?:\\bandroid\\b|安卓|\\bapk\\b|手机端)/i],
-  ['iOS','platform-ios',/(?:\\bios\\b|iphone|苹果手机)/i],
+  ['Android TV','platform-android-tv',/(?:android\s*tv|安卓\s*(?:电视|tv)|电视端|安卓电视)/i],
+  ['Android','platform-android',/(?:\bandroid\b|安卓|\bapk\b|手机端)/i],
+  ['iOS','platform-ios',/(?:\bios\b|iphone|苹果手机)/i],
   ['iPadOS','platform-ipados',/ipados|ipad系统/i],
-  ['Windows','platform-windows',/(?:\\bwindows\\b|\\bwin(?:10|11)?\\b|电脑端|pc版|pc端)/i],
-  ['macOS','platform-macos',/(?:\\bmacos\\b|mac\\s*os|苹果电脑)/i],
-  ['Linux','platform-linux',/\\blinux\\b/i],
-  ['HarmonyOS','platform-harmony',/(?:harmony\\s*os|鸿蒙)/i],
-  ['Apple TV','platform-apple-tv',/apple\\s*tv/i],
+  ['Windows','platform-windows',/(?:\bwindows\b|\bwin(?:10|11)?\b|电脑端|pc版|pc端)/i],
+  ['macOS','platform-macos',/(?:\bmacos\b|mac\s*os|苹果电脑)/i],
+  ['Linux','platform-linux',/\blinux\b/i],
+  ['HarmonyOS','platform-harmony',/(?:harmony\s*os|鸿蒙)/i],
+  ['Apple TV','platform-apple-tv',/apple\s*tv/i],
   ['Web','platform-web',/(?:web端|网页端|浏览器)/i],
-  ['NAS','platform-nas',/\\bnas\\b/i]
+  ['NAS','platform-nas',/\bnas\b/i]
  ];
  return defs.filter(([, ,re])=>re.test(source)).map(([name,cls])=>({name,cls}));
 }
@@ -134,8 +134,8 @@ function renderApprovedResources(items){
  const visible=(items||[]).filter(x=>!isAdminPinned(x));
  if(!visible.length)return '';
  return '<article class="card featured"><h2>尤湖沿和ChatGPT联合更新与维护</h2><div class="drama-list">'+visible.map(x=>{
-  const desc=String(x.summary||x.content||x.description||'').replace(/https?:\\/\\/t\\.me\\/[^\\s]+/gi,'[Telegram链接已隐藏]');
-  const rawUrl=String(x.resource_url||x.url||'');let resourceUrl=/^https?:\\/\\/t\\.me\\//i.test(rawUrl)?null:safeUrl(rawUrl);
+  const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
+  const rawUrl=String(x.resource_url||x.url||'');let resourceUrl=/^https?:\/\/t\.me\//i.test(rawUrl)?null:safeUrl(rawUrl);
   const platforms=getResourcePlatformTags(x.platforms);
   const tags=platforms.map(p=>'<span class="platform-tag '+p.cls+'">'+escapeHtml(p.name)+'</span>').join('')+'<span class="platform-tag platform-category">'+escapeHtml(x.category||'待分类')+'</span>';
   return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags">'+tags+'</div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+((x.changelog||x.code)?'<p class="resource-copy">备注：'+escapeHtml(x.changelog||x.code)+'</p>':'')+'</article>';
