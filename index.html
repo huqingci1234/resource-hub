@@ -157,8 +157,40 @@ async function load(manual=false){
   else if(manual)$('#cards').insertAdjacentHTML('afterbegin','<p class="status" role="status">网络暂时不可用，已继续显示上次缓存的资源。</p>');
  }finally{$('#refresh').textContent='刷新内容'}
 }
-async function loadApproved(){try{const r=await fetch('./interface-library/resources.json?v='+Date.now(),{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();approvedResources=Array.isArray(data.resources)?data.resources:[];draw()}catch(e){approvedResources=[];draw()}}
-$('#refresh').onclick=()=>{load(true);loadApproved()};$('#search').oninput=()=>{homeResourcePage=1;draw()};load();loadApproved();
+const APPROVED_CACHE_KEY='yhy-approved-resources-v1';
+async function loadApproved(manual=false){
+ const url='./interface-library/resources.json';
+ let lastError=null;
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),12000);
+   let r;
+   try{r=await fetch(url,{cache:'no-cache',signal:controller.signal})}finally{clearTimeout(timeout)}
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const payload=await r.json();
+   if(!payload||!Array.isArray(payload.resources))throw Error('资源数据格式不正确');
+   approvedResources=payload.resources;
+   try{localStorage.setItem(APPROVED_CACHE_KEY,JSON.stringify(payload))}catch(e){}
+   draw();
+   return true;
+  }catch(e){
+   lastError=e;
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
+  }
+ }
+ // 网络暂时异常时保留当前页面数据；首次打开则读取上次成功缓存，绝不因一次请求失败清空资源。
+ if(!approvedResources.length){
+  try{
+   const cached=JSON.parse(localStorage.getItem(APPROVED_CACHE_KEY)||'null');
+   if(cached&&Array.isArray(cached.resources))approvedResources=cached.resources;
+  }catch(e){}
+ }
+ draw();
+ if(manual&&!approvedResources.length)alert('最新资源暂时无法连接，请稍后再刷新。'+(lastError?'（'+lastError.message+'）':''));
+ return false;
+}
+$('#refresh').onclick=()=>{load(true);loadApproved(true)};$('#search').oninput=()=>{homeResourcePage=1;draw()};load();loadApproved();
 </script>
 <!-- 尤湖沿资源更新公告：弹窗 + 类目上方常驻公告 -->
 <style>
