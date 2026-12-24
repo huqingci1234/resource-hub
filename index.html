@@ -998,3 +998,32 @@ body{
   #yhy-admin-pins .yhy-admin-pin-desc{font-size:15px!important;line-height:1.85!important}
 }
 </style>
+
+
+
+<style id="yhy-admin-pins-soft-light-ring">
+/* 置顶资源卡片外圈加粗一档，柔和彩色灯光缓慢流动 */
+@property --yhy-admin-pin-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+#yhy-admin-pins .yhy-admin-pin-list{
+  position:relative!important;
+  isolation:isolate!important;
+  border:2px solid transparent!important;
+  background:
+    linear-gradient(145deg,#f2f8ff 0%,#f8f6ff 100%) padding-box,
+    conic-gradient(from var(--yhy-admin-pin-angle),
+      #8ccfff,#b7a2ff,#ffb8d2,#ffe2a3,#8de5c5,#8ccfff) border-box!important;
+  box-shadow:
+    0 0 0 2px rgba(112,174,235,.10),
+    0 0 13px rgba(92,157,226,.20),
+    0 8px 24px rgba(35,75,120,.09)!important;
+  animation:yhy-admin-pin-ring 9s linear infinite!important;
+}
+@keyframes yhy-admin-pin-ring{to{--yhy-admin-pin-angle:360deg}}
+@media(prefers-reduced-motion:reduce){
+  #yhy-admin-pins .yhy-admin-pin-list{animation:none!important}
+}
+</style>
