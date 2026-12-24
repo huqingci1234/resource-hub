@@ -142,7 +142,7 @@ async function load(manual=false){
   else if(manual)$('#cards').insertAdjacentHTML('afterbegin','<p class="status" role="status">网络暂时不可用，已继续显示上次缓存的资源。</p>');
  }finally{$('#refresh').textContent='刷新内容'}
 }
-async function loadApproved(){try{const r=await fetch('https://br-late-resonance-bexbdj4j-tgcollector.compute.c-9.us-east-2.aws.neon.tech/resources?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const list=await r.json();approvedResources=Array.isArray(list)?list:[];draw()}catch(e){approvedResources=[]}}
+async function loadApproved(){try{const r=await fetch('./interface-library/resources.json?v='+Date.now(),{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();approvedResources=Array.isArray(data.resources)?data.resources:[];draw()}catch(e){approvedResources=[];draw()}}
 $('#refresh').onclick=()=>{load(true);loadApproved()};$('#search').oninput=draw;load();loadApproved();
 </script>
 <!-- 尤湖沿资源更新公告：弹窗 + 类目上方常驻公告 -->
