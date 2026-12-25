@@ -111,7 +111,7 @@ function renderAdminPins(items){
 function displayReleaseDate(value){
  const raw=String(value||'').trim();
  if(!raw)return '';
- const match=raw.match(/^(\\d{4}-\\d{2}-\\d{2})/);
+ const match=raw.match(/^(\d{4}-\d{2}-\d{2})/);
  if(match)return match[1];
  const d=new Date(raw);
  if(Number.isNaN(d.getTime()))return raw;
@@ -158,10 +158,13 @@ function renderApprovedResources(items){
 function draw(){
  const cats=data.categories||[],q=$('#search').value.trim().toLowerCase();
  const filtered=cats.filter(c=>(active==='all'||c.id===active)&&(!q||(c.title+' '+c.content).toLowerCase().includes(q)));
- const visibleResources=(approvedResources||[]).filter(x=>(active==='all'||active==='drama-apps')&&(!q||((x.title||'')+' '+(x.category||'')+' '+(x.summary||x.content||x.description||'')).toLowerCase().includes(q))).slice().sort((a,b)=>(b.release_date||b.date||'').localeCompare(a.release_date||a.date||''));
+ const matchedResources=(approvedResources||[]).filter(x=>(active==='all'||active==='drama-apps')&&(!q||((x.title||'')+' '+(x.category||'')+' '+(x.summary||x.content||x.description||'')).toLowerCase().includes(q))).slice().sort((a,b)=>(b.release_date||b.date||'').localeCompare(a.release_date||a.date||''));
+ // 置顶资源独立于普通资源分页，避免置顶条目占用分页名额后被隐藏。
+ const pinnedResources=matchedResources.filter(isAdminPinned);
+ const visibleResources=matchedResources.filter(x=>!isAdminPinned(x));
  const pages=Math.max(1,Math.ceil(visibleResources.length/HOME_RESOURCE_PAGE_SIZE));homeResourcePage=Math.min(homeResourcePage,pages);
  const pageItems=visibleResources.slice((homeResourcePage-1)*HOME_RESOURCE_PAGE_SIZE,homeResourcePage*HOME_RESOURCE_PAGE_SIZE);
- renderAdminPins(pageItems);
+ renderAdminPins(pinnedResources);
  $('#nav').innerHTML=cats.map(c=>'<button class="catbtn '+(active===c.id?'active':'')+'" data-id="'+encodeURIComponent(c.id)+'">'+escapeHtml(c.title)+'</button>').join('');
  const approvedHtml=renderApprovedResources(pageItems);
  const pager=pages>1?'<nav id="approved-resource-pager" aria-label="资源分页"><button type="button" data-resource-page="'+Math.max(1,homeResourcePage-1)+'" '+(homeResourcePage===1?'disabled':'')+'>上一页</button>'+Array.from({length:pages},(_,i)=>i+1).map(n=>'<button type="button" data-resource-page="'+n+'" class="'+(n===homeResourcePage?'active':'')+'">'+n+'</button>').join('')+'<button type="button" data-resource-page="'+Math.min(pages,homeResourcePage+1)+'" '+(homeResourcePage===pages?'disabled':'')+'>下一页</button><span>第 '+homeResourcePage+' / '+pages+' 页 · 共 '+visibleResources.length+' 条</span></nav>':'';
@@ -192,14 +195,20 @@ async function load(manual=false){
 }
 const APPROVED_CACHE_KEY='yhy-approved-resources-v1';
 async function loadApproved(manual=false){
- const url='./interface-library/resources.json';
+ const stamp=Date.now();
+ // 国内访问优先尝试站点同源文件；失败时切换 jsDelivr 与 GitHub Raw 镜像。
+ const urls=[
+  './interface-library/resources.json?v='+stamp,
+  'https://cdn.jsdelivr.net/gh/huqingci1234/resource-hub@main/interface-library/resources.json? v='+stamp,
+  'https://raw.githubusercontent.com/huqingci1234/resource-hub/main/interface-library/resources.json? v='+stamp
+ ].map(url=>url.replace('? v=','?v='));
  let lastError=null;
- for(let attempt=0;attempt<3;attempt++){
+ for(const url of urls){
   try{
    const controller=new AbortController();
-   const timeout=setTimeout(()=>controller.abort(),12000);
+   const timeout=setTimeout(()=>controller.abort(),9000);
    let r;
-   try{r=await fetch(url,{cache:'no-cache',signal:controller.signal})}finally{clearTimeout(timeout)}
+   try{r=await fetch(url,{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout)}
    if(!r.ok)throw Error('HTTP '+r.status);
    const payload=await r.json();
    if(!payload||!Array.isArray(payload.resources))throw Error('资源数据格式不正确');
@@ -207,12 +216,9 @@ async function loadApproved(manual=false){
    try{localStorage.setItem(APPROVED_CACHE_KEY,JSON.stringify(payload))}catch(e){}
    draw();
    return true;
-  }catch(e){
-   lastError=e;
-   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
-  }
+  }catch(e){lastError=e}
  }
- // 网络暂时异常时保留当前页面数据；首次打开则读取上次成功缓存，绝不因一次请求失败清空资源。
+ // 所有在线线路失败时使用最近一次成功缓存，避免空白页。
  if(!approvedResources.length){
   try{
    const cached=JSON.parse(localStorage.getItem(APPROVED_CACHE_KEY)||'null');
