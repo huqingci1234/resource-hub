@@ -60,9 +60,13 @@ jobs:
           s = p.read_text(encoding="utf-8")
           old = "https://huqingci1234.github.io/hmh-share/bj.jpg"
           new = "https://huqingci1234.github.io/resource-hub/bj.webp"
-          if old not in s:
-              raise SystemExit("Expected original background URL not found; refusing to change page.")
-          p.write_text(s.replace(old, new), encoding="utf-8")
+          if old in s:
+              s = s.replace(old, new)
+              p.write_text(s, encoding="utf-8")
+          elif new in s:
+              print("Page already uses optimized background; leaving it unchanged.")
+          else:
+              raise SystemExit("Neither expected background URL found; refusing to change page.")
           PY
 
       - name: Commit optimized image, icons and page reference
