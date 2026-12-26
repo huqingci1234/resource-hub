@@ -73,17 +73,23 @@ const DATA_URLS=[
  './interface-library/data.json',
  'https://raw.githubusercontent.com/huqingci1234/resource-hub/main/interface-library/data.json'
 ];
-async function fetchFastJson(urls,timeoutMs=6500){
+async function fetchFastJson(urls,timeoutMs=4000){
+ const controllers=urls.map(()=>new AbortController());
+ const timers=controllers.map(controller=>setTimeout(()=>controller.abort(),timeoutMs));
  const attempts=urls.map((url,index)=>(async()=>{
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),timeoutMs);
-  try{
-   const response=await fetch(url,{cache:index===0?'default':'no-cache',signal:controller.signal});
-   if(!response.ok)throw Error('HTTP '+response.status+' · '+url);
-   return await response.json();
-  }finally{clearTimeout(timer)}
+  const response=await fetch(url,{cache:index===0?'default':'no-cache',signal:controllers[index].signal});
+  if(!response.ok)throw Error('HTTP '+response.status+' · '+url);
+  return await response.json();
  })());
- return await Promise.any(attempts);
+ try{
+  return await Promise.any(attempts).then(value=>{
+   controllers.forEach((controller,index)=>{if(!controller.signal.aborted)controller.abort()});
+   return value;
+  });
+ }finally{
+  timers.forEach(clearTimeout);
+  controllers.forEach(controller=>{if(!controller.signal.aborted)controller.abort()});
+ }
 }let data={categories:[]},active='all',approvedResources=[];
 const $=s=>document.querySelector(s);
 function safeUrl(u){try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:null}catch{return null}}
@@ -213,25 +219,28 @@ async function load(manual=false){
 const APPROVED_CACHE_KEY='yhy-approved-resources-v1';
 async function loadApproved(manual=false){
  const urls=[
-  'https://cdn.jsdelivr.net/gh/huqingci1234/resource-hub@main/interface-library/resources.json',
   './interface-library/resources.json',
+  'https://cdn.jsdelivr.net/gh/huqingci1234/resource-hub@main/interface-library/resources.json',
   'https://raw.githubusercontent.com/huqingci1234/resource-hub/main/interface-library/resources.json'
  ];
  let lastError=null;
+ if(!approvedResources.length){
+  try{
+   const cached=JSON.parse(localStorage.getItem(APPROVED_CACHE_KEY)||'null');
+   if(cached&&Array.isArray(cached.resources)){
+    approvedResources=cached.resources;
+    draw();
+   }
+  }catch(e){}
+ }
  try{
-  const payload=await fetchFastJson(urls,6500);
+  const payload=await fetchFastJson(urls,4000);
   if(!payload||!Array.isArray(payload.resources))throw Error('资源数据格式不正确');
   approvedResources=payload.resources;
   try{localStorage.setItem(APPROVED_CACHE_KEY,JSON.stringify(payload))}catch(e){}
   draw();
   return true;
  }catch(e){lastError=e}
- if(!approvedResources.length){
-  try{
-   const cached=JSON.parse(localStorage.getItem(APPROVED_CACHE_KEY)||'null');
-   if(cached&&Array.isArray(cached.resources))approvedResources=cached.resources;
-  }catch(e){}
- }
  draw();
  if(manual&&!approvedResources.length)alert('最新资源暂时无法连接，请稍后再刷新。'+(lastError?'（'+lastError.message+'）':''));
  return false;
