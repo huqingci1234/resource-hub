@@ -623,7 +623,7 @@ body{background-color:#f2f7fd!important}
     var body=visible.map(function(x){
       return '<section class="hub-section-card">'+(x.date?'<h3 class="resource-date">'+escapeHtml(x.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1年$2月$3日'))+'</h3>':"")+renderDrama(x.text)+'</section>';
     }).join("");
-    if(currentView==="home")body=approvedMarkup(approvedResources)+body;
+    var approvedBlock=currentView==="home"?approvedMarkup(approvedResources):"";
     if(!entries.length)body='<div class="hub-empty">'+(currentView==="archive"?"暂无更早的历史资源。": "没有找到匹配的资源，请尝试其他关键词或分类。")+'</div>';
     var pager="";
     if(pageCount>1){
@@ -632,7 +632,9 @@ body{background-color:#f2f7fd!important}
       var controls=nums.map(function(n,i){var gap=i>0&&n-nums[i-1]>1?'<span class="hub-page-ellipsis">…</span>':"";return gap+'<button type="button" data-page="'+n+'" class="'+(n===currentPage?'active':'')+'" aria-current="'+(n===currentPage?'page':'false')+'">'+n+'</button>';}).join("");
       pager='<nav class="hub-pagination" aria-label="内容分页"><button type="button" data-page="'+(currentPage-1)+'" '+(currentPage===1?'disabled':'')+'>上一页</button><div class="hub-page-numbers">'+controls+'</div><span class="hub-page-count">共 '+entries.length+' 条 · '+currentPage+'/'+pageCount+' 页</span><button type="button" data-page="'+(currentPage+1)+'" '+(currentPage===pageCount?'disabled':'')+'>下一页</button></nav>';
     }else if(entries.length){pager='<div class="hub-page-count-alone">共 '+entries.length+' 条资源</div>';}
-    host.innerHTML='<div class="hub-view-heading"><h2>'+title+'</h2><span>每页 '+pageSize+' 条</span></div>'+body+pager;
+    var heading='<div class="hub-view-heading"><h2>'+title+'</h2><span>每页 '+pageSize+' 条</span></div>';
+    var homeBuffer=approvedBlock?'<div class="hub-home-buffer" aria-hidden="true"></div>':"";
+    host.innerHTML=approvedBlock+homeBuffer+heading+body+pager;
     host.querySelectorAll("[data-page]").forEach(function(btn){btn.addEventListener("click",function(){var next=Number(btn.dataset.page);if(next>=1&&next<=pageCount){currentPage=next;drawHub();window.scrollTo({top:host.getBoundingClientRect().top+window.scrollY-12,behavior:"smooth"});}});});
   }
   window.draw=drawHub;
@@ -1096,17 +1098,27 @@ body{
 
 
 <style id="yhy-home-heading-overflow-fix">
-/* 首页更新标题：清理标题容器内部溢出装饰，并增加清晰底色；不改变上下内容顺序与间距 */
+/* 首页更新标题与上方更新维护模块分开：独立缓冲区不挤压相邻模块 */
+#cards > .hub-home-buffer{
+  display:block!important;
+  height:28px!important;
+  min-height:28px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
 #cards > .hub-view-heading{
   box-sizing:border-box!important;
   position:relative!important;
   overflow:hidden!important;
-  margin:8px 2px 14px!important;
+  margin:0 2px 14px!important;
   padding:11px 14px!important;
-  border:1px solid #c8def3!important;
+  border:1px solid #e3e9ed!important;
+  border-left:3px solid #b8d8cc!important;
   border-radius:13px!important;
-  background:linear-gradient(110deg,#e8f4ff 0%,#eef0ff 58%,#f8efff 100%)!important;
-  box-shadow:0 4px 14px rgba(47,103,160,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  background:#fbfcfd!important;
+  box-shadow:0 3px 10px rgba(56,82,96,.055),inset 0 1px 0 rgba(255,255,255,.98)!important;
 }
 #cards > .hub-view-heading::before,
 #cards > .hub-view-heading::after{
@@ -1122,7 +1134,8 @@ body{
   color:#527293!important;
 }
 @media(max-width:680px){
-  #cards > .hub-view-heading{margin:7px 2px 12px!important;padding:10px 12px!important}
+  #cards > .hub-home-buffer{height:22px!important;min-height:22px!important}
+  #cards > .hub-view-heading{margin:0 2px 12px!important;padding:10px 12px!important}
 }
 </style>
 
