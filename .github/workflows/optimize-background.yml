@@ -1,0 +1,50 @@
+name: Optimize background image
+
+on:
+  push:
+    paths:
+      - ".github/workflows/optimize-background.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Convert original background to WebP
+        run: |
+          python -m pip install --quiet Pillow
+          curl -L --fail --silent --show-error "https://raw.githubusercontent.com/huqingci1234/hmh-share/main/bj.jpg" -o /tmp/bj.jpg
+          python - <<'PY'
+          from PIL import Image
+          im = Image.open("/tmp/bj.jpg").convert("RGB")
+          im.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
+          im.save("bj.webp", "WEBP", quality=84, method=6)
+          print("Original:", Image.open("/tmp/bj.jpg").size)
+          print("WebP:", im.size)
+          PY
+
+      - name: Switch page to optimized background
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          old = "https://huqingci1234.github.io/hmh-share/bj.jpg"
+          new = "https://huqingci1234.github.io/resource-hub/bj.webp"
+          if old not in s:
+              raise SystemExit("Expected original background URL not found; refusing to change page.")
+          p.write_text(s.replace(old, new), encoding="utf-8")
+          PY
+
+      - name: Commit optimized image and page reference
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bj.webp index.html
+          git commit -m "Optimize homepage background image as WebP"
+          git push
