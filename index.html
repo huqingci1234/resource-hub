@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="尤湖沿环球资源站：分类查看、点击跳转、一键复制。"><title>尤湖沿科技｜资源分享</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="//raw.githubusercontent.com">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icons/app-icon.svg">
@@ -65,7 +67,23 @@
 <p>本资源平台由 <strong>尤湖沿科技与 ChatGPT 联合提供技术支持与服务</strong>。</p>
 </footer></div>
 <script>
-const DATA_URL='./interface-library/data.json?v=20261213';let data={categories:[]},active='all',approvedResources=[];
+const DATA_URLS=[
+ 'https://cdn.jsdelivr.net/gh/huqingci1234/resource-hub@main/interface-library/data.json',
+ './interface-library/data.json',
+ 'https://raw.githubusercontent.com/huqingci1234/resource-hub/main/interface-library/data.json'
+];
+async function fetchFastJson(urls,timeoutMs=6500){
+ const attempts=urls.map((url,index)=>(async()=>{
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+   const response=await fetch(url,{cache:index===0?'default':'no-cache',signal:controller.signal});
+   if(!response.ok)throw Error('HTTP '+response.status+' · '+url);
+   return await response.json();
+  }finally{clearTimeout(timer)}
+ })());
+ return await Promise.any(attempts);
+}let data={categories:[]},active='all',approvedResources=[];
 const $=s=>document.querySelector(s);
 function safeUrl(u){try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:null}catch{return null}}
 function renderText(raw){const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let out=esc(raw||'');out=out.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');out=out.replace(/https?:\/\/[^\s<]+/g,m=>{let trail='';while(/[.,，。；;）)】]$/.test(m)){trail=m.slice(-1)+trail;m=m.slice(0,-1)}const u=safeUrl(m);return u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+m+'</a>'+trail:m+trail});return out.split(/\n/).map(line=>line?'<p>'+line+'</p>':'<p>&nbsp;</p>').join('')}
@@ -183,9 +201,7 @@ async function load(manual=false){
  if(!data.categories.length)$('#cards').innerHTML='<div class="status">正在加载资料…</div>';
  else if(manual)$('#refresh').textContent='正在更新…';
  try{
-  const response=await fetch(DATA_URL,{cache:'no-cache'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const next=await response.json();
+  const next=await fetchFastJson(DATA_URLS,6500);
   applyData(next);
   try{localStorage.setItem(CACHE_KEY,JSON.stringify(next))}catch(e){}
  }catch(e){
@@ -195,30 +211,20 @@ async function load(manual=false){
 }
 const APPROVED_CACHE_KEY='yhy-approved-resources-v1';
 async function loadApproved(manual=false){
- const stamp=Date.now();
- // 国内访问优先尝试站点同源文件；失败时切换 jsDelivr 与 GitHub Raw 镜像。
  const urls=[
-  './interface-library/resources.json?v='+stamp,
-  'https://cdn.jsdelivr.net/gh/huqingci1234/resource-hub@main/interface-library/resources.json? v='+stamp,
-  'https://raw.githubusercontent.com/huqingci1234/resource-hub/main/interface-library/resources.json? v='+stamp
- ].map(url=>url.replace('? v=','?v='));
+  'https://cdn.jsdelivr.net/gh/huqingci1234/resource-hub@main/interface-library/resources.json',
+  './interface-library/resources.json',
+  'https://raw.githubusercontent.com/huqingci1234/resource-hub/main/interface-library/resources.json'
+ ];
  let lastError=null;
- for(const url of urls){
-  try{
-   const controller=new AbortController();
-   const timeout=setTimeout(()=>controller.abort(),9000);
-   let r;
-   try{r=await fetch(url,{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout)}
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const payload=await r.json();
-   if(!payload||!Array.isArray(payload.resources))throw Error('资源数据格式不正确');
-   approvedResources=payload.resources;
-   try{localStorage.setItem(APPROVED_CACHE_KEY,JSON.stringify(payload))}catch(e){}
-   draw();
-   return true;
-  }catch(e){lastError=e}
- }
- // 所有在线线路失败时使用最近一次成功缓存，避免空白页。
+ try{
+  const payload=await fetchFastJson(urls,6500);
+  if(!payload||!Array.isArray(payload.resources))throw Error('资源数据格式不正确');
+  approvedResources=payload.resources;
+  try{localStorage.setItem(APPROVED_CACHE_KEY,JSON.stringify(payload))}catch(e){}
+  draw();
+  return true;
+ }catch(e){lastError=e}
  if(!approvedResources.length){
   try{
    const cached=JSON.parse(localStorage.getItem(APPROVED_CACHE_KEY)||'null');
