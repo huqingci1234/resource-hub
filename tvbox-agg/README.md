@@ -2,7 +2,7 @@
 
 上游：https://github.com/thevip001/tvbox-agg
 
-最近同步：2026-12-26T01:14:06.284Z
+最近同步：2026-12-27T00:52:59.737Z
 
 ## 分类
 
@@ -13,7 +13,7 @@
 - removed：null 条，文件 json/剔除报告.json
 - runtime-audit：null 条，文件 json/运行时体检.json
 - non_cj：1653 条，文件 json/点播-非采集合集.json
-- PY 脚本：145 个，目录 py/
+- PY 脚本：147 个，目录 py/
 - JS 脚本：131 个，目录 js/
 - 扩展 JSON：206 个，目录 ext-json/
 - Jar 引用：102 个，见 jar-index.json（只保存地址，不复制二进制）
