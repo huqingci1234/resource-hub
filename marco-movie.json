@@ -249,6 +249,16 @@
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/5cca79f28bfb84549073644bfff7c1ef.png"
     },
     {
+      "key": "咕噜",
+      "name": "🕊┃︎咕噜┃APP",
+      "type": 3,
+      "api": "csp_Gulu",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png"
+    },
+    {
       "key": "奇优",
       "name": " 🍩┃奇优┃影视",
       "type": 3,
@@ -10489,16 +10499,6 @@
       "jar": "http://150.158.52.248/tgyg/spider.jar"
     },
     {
-      "key": "咕噜",
-      "name": "🕊┃︎咕噜┃APP",
-      "type": 3,
-      "api": "csp_Gulu",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png"
-    },
-    {
       "key": "csp_Bili小学",
       "name": "🐞哔哩小学",
       "type": 3,
@@ -16304,7 +16304,7 @@
   ],
   "updateInfo": {
     "source": "https://github.com/thevip001/tvbox-agg",
-    "updatedAt": "2026-12-26T01:26:11.581Z",
+    "updatedAt": "2026-12-27T00:57:42.995Z",
     "policy": "type 3 only; CMS type 0/1 excluded; deduplicated",
     "counts": {
       "JS": {
