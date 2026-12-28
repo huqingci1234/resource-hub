@@ -1,7 +1,7 @@
 {
   "name": "尤湖沿影视资源总索引",
   "version": 1,
-  "generated_at_utc": "2026-12-27T07:24:31+00:00",
+  "generated_at_utc": "2026-12-28T08:20:43+00:00",
   "source": {
     "repository": "https://github.com/lubin776/tvbox-api-backup",
     "note": "索引来源于上游公开清单；收录不代表接口已逐条连通、可播放或获得授权。"
@@ -466,23 +466,23 @@
     "live_sources": [
       {
         "name": "cluntop.m3u",
-        "updated": "20261227",
-        "size": "923.1K",
+        "updated": "20261228",
+        "size": "920.4K",
         "url": "https://clun.top/lib/iptv.m3u",
         "source": "clun",
         "user_agent": "null"
       },
       {
         "name": "cluntoptest.m3u",
-        "updated": "20261227",
-        "size": "434.8K",
+        "updated": "20261228",
+        "size": "432.8K",
         "url": "https://clun.top/lib/iptv_test.m3u",
         "source": "clun",
         "user_agent": "null"
       },
       {
         "name": "歌手直播.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "73.7K",
         "url": "https://mgtv.ottiptv.cc/mglist.m3u",
         "source": "clun",
@@ -490,15 +490,15 @@
       },
       {
         "name": "虎牙一起看.m3u",
-        "updated": "20261227",
-        "size": "187.2K",
+        "updated": "20261228",
+        "size": "187.7K",
         "url": "https://sub.ottiptv.cc/huyayqk.m3u",
         "source": "clun",
         "user_agent": "null"
       },
       {
         "name": "斗鱼一起看.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "168.6K",
         "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
         "source": "clun",
@@ -506,23 +506,23 @@
       },
       {
         "name": "B站直播.m3u",
-        "updated": "20261227",
-        "size": "34.0K",
+        "updated": "20261228",
+        "size": "42.4K",
         "url": "https://sub.ottiptv.cc/bililive.m3u",
         "source": "clun",
         "user_agent": "null"
       },
       {
         "name": "YY轮播.m3u",
-        "updated": "20261227",
-        "size": "112.2K",
+        "updated": "20261228",
+        "size": "112.1K",
         "url": "https://sub.ottiptv.cc/yylunbo.m3u",
         "source": "clun",
         "user_agent": "null"
       },
       {
         "name": "Kimentanm.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "21.8K",
         "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
         "source": "clun",
@@ -530,7 +530,7 @@
       },
       {
         "name": "suxuang.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "262.5K",
         "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
         "source": "clun",
@@ -538,7 +538,7 @@
       },
       {
         "name": "Guovin.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "387.1K",
         "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
         "source": "clun",
@@ -546,7 +546,7 @@
       },
       {
         "name": "mlzlzj.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "504.3K",
         "url": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u",
         "source": "clun",
@@ -554,15 +554,15 @@
       },
       {
         "name": "gambiarras.m3u",
-        "updated": "20261227",
-        "size": "74.5K",
+        "updated": "20261228",
+        "size": "73.7K",
         "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
         "source": "clun",
         "user_agent": "null"
       },
       {
         "name": "Kimentanm1线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "1.6K",
         "url": "https://gh.llkk.cc/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
         "source": "东篱",
@@ -570,15 +570,15 @@
       },
       {
         "name": "综合直播.txt",
-        "updated": "20261227",
-        "size": "267.6K",
+        "updated": "20261228",
+        "size": "269.3K",
         "url": "https://ds65.tv1288.xyz",
         "source": "东篱",
         "user_agent": "bingcha/1.1 (mianfeifenxiang)"
       },
       {
         "name": "develop202.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "469B",
         "url": "https://gh-proxy.org/https://raw.githubusercontent.com/develop202/migu_video/refs/heads/main/interface.txt",
         "source": "东篱",
@@ -586,31 +586,31 @@
       },
       {
         "name": "EPG直播.txt",
-        "updated": "20261227",
-        "size": "66.6K",
+        "updated": "20261228",
+        "size": "66.4K",
         "url": "http://gh-proxy.org/https://raw.githubusercontent.com/Wirili/IPTV/main/live.txt",
         "source": "东篱",
         "user_agent": "null"
       },
       {
         "name": "电视直播.txt",
-        "updated": "20261227",
-        "size": "119.8K",
+        "updated": "20261228",
+        "size": "123.3K",
         "url": "http://gh-proxy.org/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
         "source": "东篱",
         "user_agent": "null"
       },
       {
         "name": "游魂.txt",
-        "updated": "20261227",
-        "size": "520.0K",
+        "updated": "20261228",
+        "size": "517.8K",
         "url": "https://www.iyouhun.com/tv/zb",
         "source": "东篱",
         "user_agent": "null"
       },
       {
         "name": "YanG1线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "25.6K",
         "url": "https://gh-proxy.org/https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
         "source": "东篱",
@@ -618,7 +618,7 @@
       },
       {
         "name": "suxuang1线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "262.5K",
         "url": "https://gh-proxy.org/https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
         "source": "东篱",
@@ -626,7 +626,7 @@
       },
       {
         "name": "南风直播源.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "112.2K",
         "url": "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/live.txt",
         "source": "健康家用",
@@ -634,7 +634,7 @@
       },
       {
         "name": "Yoursmile.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "112.2K",
         "url": "https://gh-proxy.org/https://raw.githubusercontent.com/yoursmile66/TVBox/main/live.txt",
         "source": "南风",
@@ -642,7 +642,7 @@
       },
       {
         "name": "移动.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "22.4K",
         "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/移动",
         "source": "周J",
@@ -650,7 +650,7 @@
       },
       {
         "name": "联通.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "15.2K",
         "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/联通",
         "source": "周J",
@@ -658,15 +658,15 @@
       },
       {
         "name": "优选.txt",
-        "updated": "20261227",
-        "size": "22.6K",
+        "updated": "20261228",
+        "size": "23.2K",
         "url": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/ext/live.txt",
         "source": "周J",
         "user_agent": "okhttp/3.15"
       },
       {
         "name": "经典电视剧.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "547.1K",
         "url": "https://wp.kayyw.com/f/XOpgIZ/%E7%BB%8F%E5%85%B8%E7%94%B5%E8%A7%86%E5%89%A7.txt",
         "source": "哈吉米",
@@ -674,7 +674,7 @@
       },
       {
         "name": "yuan.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "272.8K",
         "url": "http://wangziduoqing.com/yuan/zb.txt",
         "source": "哈吉米",
@@ -682,7 +682,7 @@
       },
       {
         "name": "应该能看.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "224.4K",
         "url": "https://gh-proxy.org/raw.githubusercontent.com/vinkerq/iptv-api/refs/heads/master/iptv.txt",
         "source": "哈吉米",
@@ -690,7 +690,7 @@
       },
       {
         "name": "风云试看.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "138B",
         "url": "http://iptv.4666888.xyz/FYTV.txt",
         "source": "哈吉米",
@@ -698,7 +698,7 @@
       },
       {
         "name": "综合直播1线.php",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "41.9K",
         "url": "http://193.123.86.190:14888/TV/iptv.php",
         "source": "嗷呜",
@@ -706,7 +706,7 @@
       },
       {
         "name": "Guovin1线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "387.1K",
         "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
         "source": "夏夏影视",
@@ -714,7 +714,7 @@
       },
       {
         "name": "范明明需开启V6网络.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "12.5K",
         "url": "https://nos.netease.com/ysf/3d75a78a0fc7ede372c03598d6d10367.m3u",
         "source": "宝盒",
@@ -722,7 +722,7 @@
       },
       {
         "name": "央视频.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "8.7K",
         "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt",
         "source": "小米",
@@ -730,7 +730,7 @@
       },
       {
         "name": "咪咕.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "469B",
         "url": "https://develop202.github.io/migu_video/interface.txt",
         "source": "小马",
@@ -738,7 +738,7 @@
       },
       {
         "name": "手动不知何时更新.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "663.8K",
         "url": "https://szyyds.cn/tv/live/x.txt",
         "source": "小马",
@@ -746,15 +746,23 @@
       },
       {
         "name": "有效期27年7月.php",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "2.8K",
         "url": "http://m.szyyds.cn/api.php?token=8664f352657e8b13585bcf0f84fc3512",
         "source": "小马",
         "user_agent": "null"
       },
       {
+        "name": "音乐所.txt",
+        "updated": "20261228",
+        "size": "8.0M",
+        "url": "https://szyyds.cn/tv/live/yy.txt",
+        "source": "小马",
+        "user_agent": "null"
+      },
+      {
         "name": "Kimentanm3线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "21.5K",
         "url": "https://ztha.top/TVBox/lib/iptv.m3u",
         "source": "挺好",
@@ -762,7 +770,7 @@
       },
       {
         "name": "挺好直播.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "7.0K",
         "url": "https://ztha.top/TVBox/tv/thtv.txt",
         "source": "挺好",
@@ -770,7 +778,7 @@
       },
       {
         "name": "MV.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "2.1M",
         "url": "https://ztha.top/TVBox/tv/MV.txt",
         "source": "挺好",
@@ -778,7 +786,7 @@
       },
       {
         "name": "虎牙一起看1线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "203.0K",
         "url": "https://ztha.top/TVBox/lib/huyayqk.m3u",
         "source": "挺好",
@@ -786,7 +794,7 @@
       },
       {
         "name": "斗鱼一起看1线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "167.0K",
         "url": "https://ztha.top/TVBox/lib/douyuyqk.m3u",
         "source": "挺好",
@@ -794,7 +802,7 @@
       },
       {
         "name": "YY轮播1线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "110.1K",
         "url": "https://ztha.top/TVBox/lib/yylunbo.m3u",
         "source": "挺好",
@@ -802,7 +810,7 @@
       },
       {
         "name": "线路1.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "3.8K",
         "url": "http://iptv.ruyitv.cc/m3u/tv.txt",
         "source": "星微Vip",
@@ -810,7 +818,7 @@
       },
       {
         "name": "线路5.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "112.9K",
         "url": "https://7337.kstore.vip/xw/lib/Yoursmile.txt",
         "source": "星微Vip",
@@ -818,7 +826,7 @@
       },
       {
         "name": "线路6.txt",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "96.4K",
         "url": "https://7337.kstore.vip/xw/lib/平台直播.txt",
         "source": "星微Vip",
@@ -826,7 +834,7 @@
       },
       {
         "name": "Kimentanm4线.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "21.8K",
         "url": "https://gh-proxy.com/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
         "source": "潇洒",
@@ -834,7 +842,7 @@
       },
       {
         "name": "范明明.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "24.6K",
         "url": "https://live.fanmingming.cn/tv/m3u/ipv6.m3u",
         "source": "真六",
@@ -842,11 +850,51 @@
       },
       {
         "name": "APTV.m3u",
-        "updated": "20261227",
+        "updated": "20261228",
         "size": "21.8K",
         "url": "https://wget.la/https://github.com/Kimentanm/aptv/raw/master/m3u/iptv.m3u",
         "source": "真六",
         "user_agent": "okhttp/3.15,AptvPlayer/1.4.0"
+      },
+      {
+        "name": "Kimentanm5线.m3u",
+        "updated": "20261228",
+        "size": "21.8K",
+        "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+        "source": "饭太硬",
+        "user_agent": "null"
+      },
+      {
+        "name": "BMCH.txt",
+        "updated": "20261228",
+        "size": "190.6K",
+        "url": "https://play.iptv365.org/香雅情/lives/BMCH.txt",
+        "source": "香雅情",
+        "user_agent": "null"
+      },
+      {
+        "name": "Tianmu.txt",
+        "updated": "20261228",
+        "size": "18.7K",
+        "url": "https://play.iptv365.org/香雅情/lives/Tianmu.txt",
+        "source": "香雅情",
+        "user_agent": "null"
+      },
+      {
+        "name": "FMMIPV6.txt",
+        "updated": "20261228",
+        "size": "14.9K",
+        "url": "https://m3u.ibert.me/txt/fmml_ipv6.txt",
+        "source": "高天流云_XYQ",
+        "user_agent": "null"
+      },
+      {
+        "name": "初秋语.txt",
+        "updated": "20261228",
+        "size": "15.7K",
+        "url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/list.txt",
+        "source": "高天流云js",
+        "user_agent": "null"
       },
       {
         "name": "live1线.txt",
@@ -858,66 +906,18 @@
       },
       {
         "name": "裤佬IPTV直播.m3u",
-        "updated": "20261227",
-        "size": "379.9K",
+        "updated": "20261103",
+        "size": "597.9K",
         "url": "https://iptv.445569.xyz/live.m3u",
         "source": "裤佬线路",
         "user_agent": "null"
       },
       {
         "name": "裤佬体育直播.m3u",
-        "updated": "20261227",
-        "size": "12.0K",
+        "updated": "20261110",
+        "size": "35.1K",
         "url": "https://jsnzkpg.de5.net/all.m3u",
         "source": "裤佬线路",
-        "user_agent": "null"
-      },
-      {
-        "name": "Kimentanm5线.m3u",
-        "updated": "20261227",
-        "size": "21.8K",
-        "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
-        "source": "饭太硬",
-        "user_agent": "null"
-      },
-      {
-        "name": "BMCH.txt",
-        "updated": "20261227",
-        "size": "190.6K",
-        "url": "https://play.iptv365.org/香雅情/lives/BMCH.txt",
-        "source": "香雅情",
-        "user_agent": "null"
-      },
-      {
-        "name": "Tianmu.txt",
-        "updated": "20261227",
-        "size": "18.7K",
-        "url": "https://play.iptv365.org/香雅情/lives/Tianmu.txt",
-        "source": "香雅情",
-        "user_agent": "null"
-      },
-      {
-        "name": "FMMIPV6.txt",
-        "updated": "20261227",
-        "size": "14.9K",
-        "url": "https://m3u.ibert.me/txt/fmml_ipv6.txt",
-        "source": "高天流云_XYQ",
-        "user_agent": "null"
-      },
-      {
-        "name": "初秋语.txt",
-        "updated": "20261227",
-        "size": "15.7K",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/list.txt",
-        "source": "高天流云js",
-        "user_agent": "null"
-      },
-      {
-        "name": "音乐所.txt",
-        "updated": "20261226",
-        "size": "8.0M",
-        "url": "https://szyyds.cn/tv/live/yy.txt",
-        "source": "小马",
         "user_agent": "null"
       },
       {
