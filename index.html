@@ -217,7 +217,7 @@ function displayReleaseDate(value){
  if(Number.isNaN(d.getTime()))return raw;
  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 }
-function dateLabels(x){const resource=displayReleaseDate(x.resource_date||x.release_date||x.date||'');const published=displayReleaseDate(x.published_at||x.created_at||'');return (resource?'资源日期：'+resource:'资源日期未注明')+' · '+(published?'平台发布日期：'+published:'平台发布日期未记录')}
+function dateLabels(x){const published=displayReleaseDate(x.published_at||x.created_at||'');return published?'发布日期：'+published:'发布日期未记录'}
 const HOME_RESOURCE_PAGE_SIZE=10;let homeResourcePage=1;
 function getResourcePlatformTags(value){
  const source=(Array.isArray(value)?value:[value]).filter(Boolean).join('、');
