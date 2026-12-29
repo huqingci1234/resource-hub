@@ -703,7 +703,7 @@ body{background-color:#f2f7fd!important}
     if(currentPage>pageCount)currentPage=pageCount;
     var visible=entries.slice((currentPage-1)*pageSize,currentPage*pageSize);
     var body=visible.map(function(x){
-      return '<section class="hub-section-card">'+(x.date?'<h3 class="resource-date">'+escapeHtml(x.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1年$2月$3日'))+'</h3>':"")+renderDrama(x.text)+'</section>';
+      return '<section class="hub-section-card">'+renderDrama(x.text)+'</section>';
     }).join("");
     var approvedBlock=currentView==="home"?approvedMarkup(approvedResources):"";
     if(!entries.length)body='<div class="hub-empty">'+(currentView==="archive"?"暂无更早的历史资源。": "没有找到匹配的资源，请尝试其他关键词或分类。")+'</div>';
