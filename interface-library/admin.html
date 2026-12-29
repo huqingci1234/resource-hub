@@ -78,7 +78,38 @@ $("logout").onclick=()=>{token="";resources=[];dataSha="";$("token").value="";$(
 $("refresh").onclick=()=>load().catch(e=>msg("dashStatus",e.message));
 $("newResource").onclick=()=>edit();$("aiFormatPaste").onclick=aiFormatPaste;$("confirmAi").onclick=()=>confirmAiPreview();
 $("aiPreviewBody").onclick=e=>{const b=e.target.closest("button[data-select-record]");if(!b)return;confirmAiPreview(Number(b.dataset.selectRecord))};
-$("importFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{let text=await file.text();if(/\.json$/i.test(file.name)){try{const data=JSON.parse(text);const chunks=[];const walk=v=>{if(typeof v==="string"){chunks.push(v);return}if(Array.isArray(v)){v.forEach(walk);return}if(v&&typeof v==="object"){for(const k of ["raw","text","content","message","body","description","title","name","version","date","platforms","changelog"])if(v[k]!==undefined)walk(v[k]);}};walk(data);if(chunks.length)text=chunks.join("\\n");}catch(_){}}$("rawPaste").value=text.slice(0,20000);msg("editStatus","已导入 "+file.name+"，共 "+text.length+" 个字符。点击智能识别整理即可。");}catch(err){msg("editStatus","文件读取失败："+err.message)}e.target.value="";};$("cancelAi").onclick=()=>{$("aiPreview").classList.add("hidden");aiPreview=null};$("clearPaste").onclick=()=>{$("rawPaste").value="";$("importFile").value="";$("aiPreview").classList.add("hidden");aiPreview=null;msg("editStatus","已清空粘贴框。")};
+$("importFile").onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  let text=await file.text();
+  if(/\.json$/i.test(file.name)){
+   try{
+    const data=JSON.parse(text),blocks=[];
+    const walk=v=>{
+     if(Array.isArray(v)){v.forEach(walk);return}
+     if(!v||typeof v!=="object")return;
+     const title=v.title||v.name||v.appName||v.softwareName;
+     if(title){
+      const rows=["软件名称："+title];
+      const map=[["分类",v.category||v.type],["版本",v.version||v.versionName],["资源日期",v.resource_date||v.release_date||v.date],["开发者",v.developer||v.author],["适用平台",Array.isArray(v.platforms)?v.platforms.join("、"):v.platforms||v.platform]];
+      map.forEach(([k,val])=>{if(val!==undefined&&val!==null&&String(val).trim())rows.push(k+"："+val)});
+      const desc=v.description||v.summary;if(desc)rows.push("软件介绍："+desc);
+      const log=v.changelog||v.releaseNotes||v.updates||v.content;if(log)rows.push("更新日志：\n"+(Array.isArray(log)?log.join("\n"):log));
+      blocks.push(rows.join("\n"));return;
+     }
+     for(const value of Object.values(v))walk(value);
+    };
+    walk(data);
+    if(blocks.length)text=blocks.join("\n\n");
+    else if(Array.isArray(data))text=data.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("\n");
+    else if(data&&typeof data==="object")text=Object.entries(data).map(([k,v])=>k+"："+(typeof v==="string"?v:JSON.stringify(v))).join("\n");
+   }catch(_){}
+  }
+  $("rawPaste").value=text.slice(0,20000);
+  msg("editStatus","已导入 "+file.name+"，共 "+text.length+" 个字符。点击智能识别整理即可。");
+ }catch(err){msg("editStatus","文件读取失败："+err.message)}
+ e.target.value="";
+};$("cancelAi").onclick=()=>{$("aiPreview").classList.add("hidden");aiPreview=null};$("clearPaste").onclick=()=>{$("rawPaste").value="";$("importFile").value="";$("aiPreview").classList.add("hidden");aiPreview=null;msg("editStatus","已清空粘贴框。")};
 $("save").onclick=()=>save(false);$("savePublish").onclick=()=>save(true);$("cancel").onclick=()=>$("editor").classList.add("hidden");
 $("search").oninput=()=>{currentPage=1;render()};
 $("pager").onclick=e=>{const b=e.target.closest("button[data-page]");if(!b)return;currentPage=Number(b.dataset.page)||1;render();$("items").scrollIntoView({behavior:"smooth",block:"start"})};
