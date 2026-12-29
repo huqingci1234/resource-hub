@@ -174,7 +174,9 @@ function approvedResourceDate(x){
 function groupApprovedResources(items){
  const groups=new Map();
  for(const item of items||[]){
-  const base=resourceGroupKey(item.title,item.platforms,'approved');
+  // 人工确认的统一软件名称优先；没有归组名的旧数据仅按规范化标题归组，不做激进模糊匹配。
+  const stableKey=String(item.software_key||'').trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
+  const base=stableKey?'software_'+stableKey:resourceGroupKey(item.title,item.platforms,'approved');
   const category=String(item.category||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
   const key=base+'_'+category;
   if(!groups.has(key))groups.set(key,[]);
