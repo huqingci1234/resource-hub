@@ -109,39 +109,45 @@ async function fetchFastJson(urls,timeoutMs=4000){
 const $=s=>document.querySelector(s);
 function safeUrl(u){try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:null}catch{return null}}
 function renderText(raw){const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let out=esc(raw||'');out=out.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');out=out.replace(/https?:\/\/[^\s<]+/g,m=>{let trail='';while(/[.,，。；;）)】]$/.test(m)){trail=m.slice(-1)+trail;m=m.slice(0,-1)}const u=safeUrl(m);return u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+m+'</a>'+trail:m+trail});return out.split(/\n/).map(line=>line?'<p>'+line+'</p>':'<p>&nbsp;</p>').join('')}
-function resourceGroupKey(title){
- return String(title||'').toLowerCase()
+function resourceGroupKey(title,platforms,section){
+ const normalized=String(title||'').toLowerCase()
   .replace(/v?\\d+(?:\\.\\d+){1,}(?:[-+][\\w.-]+)?/gi,' ')
   .replace(/(?:最新版|正式版|更新版|新版本|更新日志|手机版|手机端|电视版|电视端|tv版|tv端|桌面版|安卓端|安卓版|android|windows|macos|linux|ios|ipad版|推荐)/gi,' ')
   .replace(/[^a-z0-9\\u4e00-\\u9fff]/g,'');
+ // 同名的设备推荐指南按平台分开，不把电视版和手机平板版误当成历史版本。
+ if(String(title||'').trim()==='播放器版本与推荐场景')return normalized+'_'+(platforms||[]).join('_');
+ return (section||'')+'_'+normalized;
 }
 function renderDrama(raw){
  const lines=String(raw||'').split(/\\r?\\n/);
- const entries=[];let currentDate='',itemTitle='',body=[],sectionLabel='';
+ const entries=[];let currentDate='',itemTitle='',body=[],currentSection='main';
  const flush=()=>{
   if(!itemTitle)return;
   const platformLine=body.find(line=>/^\\s*\\[\\[平台:.+\\]\\]\\s*$/.test(line));
   const platforms=platformLine?platformLine.trim().slice(5,-2).split(/[、,，]/).map(x=>x.trim()).filter(Boolean):[];
   const visibleBody=body.filter(line=>line!==platformLine);
-  entries.push({date:currentDate,title:itemTitle,body:visibleBody.join('\\n').trim(),platforms});
+  entries.push({date:currentDate,title:itemTitle,body:visibleBody.join('\\n').trim(),platforms,section:currentSection});
   itemTitle='';body=[];
  };
  for(const line of lines){
   const t=line.trim(),m=t.match(/^\\*\\*(.+)\\*\\*$/);
   if(m&&/^20\\d{2}-\\d{2}-\\d{2}$/.test(m[1])){flush();currentDate=m[1];continue;}
-  if(m&&m[1]==='其他影视与多媒体软件'){flush();sectionLabel=m[1];continue;}
+  if(m&&m[1]==='其他影视与多媒体软件'){flush();currentSection='other';continue;}
   if(m&&m[1]==='追剧 APP 最新资源'){flush();continue;}
+  // 日期型更新日志归入前一个软件条目，避免被误显示成一个独立软件。
+  if(m&&/^20\\d{2}-\\d{2}-\\d{2}\\s*更新日志$/.test(m[1])){body.push('更新日志：');continue;}
   if(m&&m[1]!=='更新日志'){flush();itemTitle=m[1];continue;}
   body.push(line);
  }
  flush();
- const groups=new Map();
+ const grouped={main:new Map(),other:new Map()};
  for(const item of entries){
-  const key=resourceGroupKey(item.title)||item.title;
-  if(!groups.has(key))groups.set(key,[]);
-  groups.get(key).push(item);
+  const key=resourceGroupKey(item.title,item.platforms,item.section)||item.title;
+  const bucket=grouped[item.section]||grouped.main;
+  if(!bucket.has(key))bucket.set(key,[]);
+  bucket.get(key).push(item);
  }
- const sortedGroups=[...groups.values()].map(group=>{
+ const sortGroups=bucket=>[...bucket.values()].map(group=>{
   group.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   return group;
  }).sort((a,b)=>String(b[0].date||'').localeCompare(String(a[0].date||'')));
@@ -150,16 +156,15 @@ function renderDrama(raw){
   const date=item.date?'<div class="resource-date">'+escapeHtml(item.date)+'</div>':'';
   return '<div class="'+(older?'resource-version':'resource-current')+'">'+date+heading+'<div class="platform-tags">'+renderPlatformBadges(item.platforms)+'</div><div class="resource-copy">'+renderText(item.body)+'</div></div>';
  };
- let out='';
- if(sectionLabel)out+='<h3 class="resource-date">'+escapeHtml(sectionLabel)+'</h3>';
- for(const group of sortedGroups){
+ const renderGroups=groups=>groups.map(group=>{
   const latest=group[0],older=group.slice(1);
-  out+='<article class="resource-item resource-group">'+renderVersion(latest,false);
-  if(older.length){
-   out+='<details class="version-history"><summary>历史版本（'+older.length+'）</summary><div class="version-history-list">'+older.map(item=>renderVersion(item,true)).join('')+'</div></details>';
-  }
-  out+='</article>';
- }
+  let html='<article class="resource-item resource-group">'+renderVersion(latest,false);
+  if(older.length)html+='<details class="version-history"><summary>历史版本（'+older.length+'）</summary><div class="version-history-list">'+older.map(item=>renderVersion(item,true)).join('')+'</div></details>';
+  return html+'</article>';
+ }).join('');
+ let out=renderGroups(sortGroups(grouped.main));
+ const otherGroups=sortGroups(grouped.other);
+ if(otherGroups.length)out+='<h3 class="resource-date">其他影视与多媒体软件</h3>'+renderGroups(otherGroups);
  return out;
 }
 function isAdminPinned(x){return x?.is_pinned===true||x?.is_pinned===1||x?.is_pinned==='1'||x?.is_pinned==='true'}
