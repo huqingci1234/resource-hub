@@ -205,7 +205,7 @@ function renderAdminPins(groups){
  const pinned=(groups||[]).filter(g=>g.versions.some(isAdminPinned)&&(!q||g.versions.some(x=>((x.title||'')+' '+(x.category||'')+' '+(x.summary||x.content||x.description||'')).toLowerCase().includes(q))));
  const host=$('#yhy-admin-pins');if(!host)return;
  host.innerHTML=pinned.length?'<section class="yhy-admin-pin-list"><strong class="yhy-admin-pin-heading">置顶资源</strong>'+pinned.map(g=>{
-  return '<article class="yhy-admin-pin-item"><div class="yhy-admin-pin-meta">'+escapeHtml(dateLabels(g.latest))+' · '+escapeHtml(g.latest.category||'资源')+'</div>'+renderApprovedRecord(g.latest,false)+renderResourceHistory(g)+'</article>';
+  return '<article class="yhy-admin-pin-item">'+renderApprovedRecord(g.latest,false)+renderResourceHistory(g)+'</article>';
  }).join('')+'</section>':'';
 }
 function displayReleaseDate(value){
