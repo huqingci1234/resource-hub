@@ -132,7 +132,7 @@ function renderAdminPins(items){
  host.innerHTML=pinned.length?'<section class="yhy-admin-pin-list"><strong class="yhy-admin-pin-heading">置顶资源</strong>'+pinned.map(x=>{
   const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
   const rawPinUrl=String(x.resource_url||x.url||'');const u=/^https?:\/\/t\.me\//i.test(rawPinUrl)?null:safeUrl(rawPinUrl);
-  return '<article class="yhy-admin-pin-item"><div class="yhy-admin-pin-meta">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+' · '+escapeHtml(x.category||'资源')+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags">'+renderPlatformBadges(x.platforms)+'</div><div class="yhy-admin-pin-desc">'+renderText(desc)+'</div>'+(u?'<div class="actions"><a href="'+u+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+'</article>';
+  return '<article class="yhy-admin-pin-item"><div class="yhy-admin-pin-meta">'+escapeHtml(dateLabels(x))+' · '+escapeHtml(x.category||'资源')+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags">'+renderPlatformBadges(x.platforms)+'</div><div class="yhy-admin-pin-desc">'+renderText(desc)+'</div>'+(u?'<div class="actions"><a href="'+u+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+'</article>';
  }).join('')+'</section>':'';
 }
 function displayReleaseDate(value){
@@ -144,6 +144,7 @@ function displayReleaseDate(value){
  if(Number.isNaN(d.getTime()))return raw;
  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 }
+function dateLabels(x){const resource=displayReleaseDate(x.resource_date||x.release_date||x.date||'');const published=displayReleaseDate(x.published_at||x.created_at||'');return (resource?'资源日期：'+resource:'资源日期未注明')+' · '+(published?'平台发布日期：'+published:'平台发布日期未记录')}
 const HOME_RESOURCE_PAGE_SIZE=10;let homeResourcePage=1;
 function getResourcePlatformTags(value){
  const source=(Array.isArray(value)?value:[value]).filter(Boolean).join('、');
@@ -179,7 +180,7 @@ function renderApprovedResources(items){
   const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
   const rawUrl=String(x.resource_url||x.url||'');let resourceUrl=/^https?:\/\/t\.me\//i.test(rawUrl)?null:safeUrl(rawUrl);
   const tags=renderPlatformBadges(x.platforms)+'<span class="platform-tag platform-category">'+escapeHtml(x.category||'待分类')+'</span>';
-  return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||''))+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags">'+tags+'</div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+((x.changelog||x.code)?'<p class="resource-copy">备注：'+escapeHtml(x.changelog||x.code)+'</p>':'')+'</article>';
+  return '<article class="resource-item"><div class="resource-date">'+escapeHtml(dateLabels(x))+'</div><h3>'+escapeHtml(x.title||'未命名资源')+'</h3><div class="platform-tags">'+tags+'</div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+((x.changelog||x.code)?'<p class="resource-copy">备注：'+escapeHtml(x.changelog||x.code)+'</p>':'')+'</article>';
  }).join('')+'</div></article>';
 }
 function draw(){
