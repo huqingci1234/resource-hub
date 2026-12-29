@@ -51,7 +51,7 @@ function showAiPreview(records,urls){
 function renderAiPreview(){
  if(!aiPreview)return;
  const list=aiPreview.records,urls=aiPreview.urls;
- $("aiPreviewBody").innerHTML=list.map((d,i)=>'<article class="item" style="margin:8px 0"><h4>资源 '+(i+1)+'：'+esc(d.title||"名称待确认")+'</h4><p><b>分类：</b>'+esc(d.category||"待确认")+'　<b>版本：</b>'+esc(d.version||"未识别")+'</p><p><b>资源日期：</b>'+esc(d.resource_date||"未注明")+'　<b>平台：</b>'+esc(aiField(d.platforms)||"未识别")+'</p><p><b>开发者：</b>'+esc(d.developer||"未识别")+'　<b>识别置信参考：</b>'+esc(d.confidence??0)+'/100</p><p><b>待确认：</b>'+esc((d.warnings||[]).join("；")||"未发现明显缺项")+'</p><p class="desc">'+esc(d.summary||"暂无简介")+'</p><button type="button" class="secondary" data-select-record="'+i+'">'+(aiPreview.completed.includes(i)?"已保存，可重新填入":"选择并填入第 "+(i+1)+" 条")+'</button></article>').join("");
+ $("aiPreviewBody").innerHTML=list.map((d,i)=>'<article class="item" style="margin:8px 0"><h4>资源 '+(i+1)+'：'+esc(d.title||"名称待确认")+'</h4><p><b>分类：</b>'+esc(d.category||"待确认")+'　<b>版本：</b>'+esc(d.version||"未识别")+'</p><p><b>资源日期：</b>'+esc(d.resource_date||"未注明")+'　<b>平台：</b>'+esc(aiField(d.platforms)||"未识别")+'</p><p><b>开发者：</b>'+esc(d.developer||"未识别")+'　<b>字段完整度参考：</b>'+esc(d.confidence??0)+'/100</p><p><b>待确认：</b>'+esc((d.warnings||[]).join("；")||"未发现明显缺项")+'</p><p class="desc">'+esc(d.summary||"暂无简介")+'</p><button type="button" class="secondary" data-select-record="'+i+'">'+(aiPreview.completed.includes(i)?"已保存，可重新填入":"选择并填入第 "+(i+1)+" 条")+'</button></article>').join("");
  if(urls.length)$("aiPreviewBody").insertAdjacentHTML("beforeend",'<p class="muted">原文发现 '+urls.length+' 个网址，均已从正文清理；仅供核对，不会自动写入公开资源内容。</p>');
  $("aiPreview").classList.remove("hidden");
 }
