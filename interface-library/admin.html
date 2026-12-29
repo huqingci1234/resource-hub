@@ -149,6 +149,7 @@ function showAiPreview(data,raw){
   '<p><b>名称：</b>'+esc(data.title||"未识别")+'</p>'+
   '<p><b>分类：</b>'+esc(data.category||"未分类")+'</p>'+
   '<p><b>资源原始日期：</b>'+esc(data.resource_date||data.release_date||"未注明（留空，不自动填今天）")+'</p>'+
+  (data.date_warning?'<p><b>日期提醒：</b>'+esc(data.date_warning)+'</p>':"")+
   '<p><b>版本：</b>'+esc(data.version||"未识别")+'</p>'+
   '<p><b>适用平台：</b>'+esc(aiField(data.platforms)||"未识别；不会根据接口格式或无关描述猜测平台")+'</p>'+
   '<p><b>简介：</b>'+esc(data.summary||"未生成")+'</p>'+
