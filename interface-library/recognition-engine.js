@@ -27,7 +27,7 @@ const categories=[
  ["阅读小说",/(阅读|小说|漫画|电子书)/i],["游戏",/(游戏|模拟器|game)/i],["开源项目",/(github|开源|源码|仓库|release|git项目)/i],
  ["教程配置",/(教程|配置|接口|订阅|书源|直播源|使用说明|安装方法)/i]
 ];
-function clean(s){return String(s||"").replace(/[\u200B-\u200D\uFEFF\uFE0E\uFE0F]/g,"").replace(/<[^>]*>/g," ").replace(/^\s*(?:[-*•·▪▫►▶➤]|\d+[.、)）])\s*/,"").replace(/^#+\s*/,"").replace(/[ \t]+/g," ").trim()}
+function clean(s){return String(s||"").replace(/[\u200B-\u200D\uFEFF\uFE0E\uFE0F]/g,"").replace(/<[^>]*>/g," ").replace(/^\s*(?:[-*•·▪▫►▶➤]|\d+[.、)）])\s*/,"").replace(/^#+\s*/,"").replace(/^【|】$/g,"").replace(/^\*\*|\*\*$/g,"").replace(/[ \t]+/g," ").trim()}
 function urlsOf(s){return [...new Set(String(s||"").match(urlRe)||[])].map(x=>x.replace(/[),.，。；;]+$/g,""))}
 function label(line,type){return line.match(labels[type])}
 function dateValue(s){const m=String(s||"").match(/(20\d{2})[年./-](\d{1,2})[月./-](\d{1,2})日?/);if(!m)return "";const y=+m[1],mo=+m[2],d=+m[3],v=new Date(Date.UTC(y,mo-1,d));return v.getUTCFullYear()===y&&v.getUTCMonth()===mo-1&&v.getUTCDate()===d?y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0"):""}
