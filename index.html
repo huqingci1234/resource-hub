@@ -611,7 +611,7 @@ body{background-color:#f2f7fd!important}
       var desc=String(x.summary||x.content||x.description||"").replace(/https?:\/\/t\.me\/[^\s]+/gi,"[Telegram链接已隐藏]");
       var raw=String(x.resource_url||x.url||""),url=/^https?:\/\/t\.me\//i.test(raw)?null:safeUrl(raw);
       var tags=renderPlatformBadges(x.platforms)+'<span class="platform-tag platform-category">'+escapeHtml(x.category||"待分类")+'</span>';
-      return '<article class="resource-item"><div class="resource-date">'+escapeHtml(displayReleaseDate(x.release_date||x.date||""))+'</div><h3>'+escapeHtml(x.title||"未命名资源")+'</h3><div class="platform-tags">'+tags+'</div><div class="resource-copy">'+renderText(desc)+'</div>'+(url?'<div class="actions"><a href="'+url+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':"")+'</article>';
+      return '<article class="resource-item"><div class="resource-date">'+escapeHtml(dateLabels(x))+'</div><h3>'+escapeHtml(x.title||"未命名资源")+'</h3><div class="platform-tags">'+tags+'</div><div class="resource-copy">'+renderText(desc)+'</div>'+(url?'<div class="actions"><a href="'+url+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':"")+'</article>';
     }).join(""):'<div class="resource-copy">暂无更新内容</div>')+'</div></section>';
   }
   function drawHub(){
