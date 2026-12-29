@@ -178,7 +178,8 @@ function groupApprovedResources(items){
   const stableKey=String(item.software_key||'').trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
   const base=stableKey?'software_'+stableKey:resourceGroupKey(item.title,item.platforms,'approved');
   const category=String(item.category||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
-  const key=base+'_'+category;
+  // 手工归组名是明确身份标识，不因某次公告分类变化而拆组。
+  const key=stableKey?base:base+'_'+category;
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push(item);
  }
