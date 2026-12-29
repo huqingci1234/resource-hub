@@ -175,7 +175,7 @@ function groupApprovedResources(items){
  const groups=new Map();
  for(const item of items||[]){
   const base=resourceGroupKey(item.title,item.platforms,'approved');
-  const category=String(item.category||'').toLowerCase().replace(/[^a-z0-9\\u4e00-\\u9fff]/g,'');
+  const category=String(item.category||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
   const key=base+'_'+category;
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push(item);
@@ -186,9 +186,9 @@ function groupApprovedResources(items){
  }).sort((a,b)=>approvedResourceDate(b.latest).localeCompare(approvedResourceDate(a.latest)));
 }
 function renderApprovedRecord(x,older=false){
- const desc=String(x.summary||x.content||x.description||'').replace(/https?:\\/\\/t\\.me\\/[^\\s]+/gi,'[Telegram链接已隐藏]');
+ const desc=String(x.summary||x.content||x.description||'').replace(/https?:\/\/t\.me\/[^\s]+/gi,'[Telegram链接已隐藏]');
  const rawUrl=String(x.resource_url||x.url||'');
- const resourceUrl=/^https?:\\/\\/t\\.me\\//i.test(rawUrl)?null:safeUrl(rawUrl);
+ const resourceUrl=/^https?:\/\/t\.me\//i.test(rawUrl)?null:safeUrl(rawUrl);
  const heading=older?'<h4>'+escapeHtml(x.title||'未命名资源')+'</h4>':'<h3>'+escapeHtml(x.title||'未命名资源')+'</h3>';
  const cls=older?'resource-version':'resource-current';
  return '<div class="'+cls+'"><div class="resource-date">'+escapeHtml(dateLabels(x))+'</div>'+heading+'<div class="platform-tags">'+renderPlatformBadges(x.platforms)+'<span class="platform-tag platform-category">'+escapeHtml(x.category||'待分类')+'</span></div><div class="resource-copy">'+renderText(desc)+'</div>'+(resourceUrl?'<div class="actions"><a href="'+resourceUrl+'" target="_blank" rel="noopener noreferrer">打开资源地址</a></div>':'')+((x.changelog||x.code)?'<p class="resource-copy">备注：'+escapeHtml(x.changelog||x.code)+'</p>':'')+'</div>';
