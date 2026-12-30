@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "runId": "53aea74b-e807-45df-a1aa-890202f6bfb7",
-  "generatedAt": "2026-12-27T23:42:25.343Z",
+  "runId": "2b780105-f9b1-43d6-b87c-83145418e65a",
+  "generatedAt": "2026-12-30T01:19:49.172Z",
   "policy": "report-only; no source is removed or downgraded by runtime audit",
   "limits": {
     "maxPerType": 2,
@@ -12,15 +12,15 @@
     "selected": 6,
     "byCategory": {
       "py": {
-        "available": 148,
+        "available": 160,
         "selected": 2
       },
       "js": {
-        "available": 166,
+        "available": 161,
         "selected": 2
       },
       "jar": {
-        "available": 1415,
+        "available": 1347,
         "selected": 2
       }
     },
@@ -31,15 +31,6 @@
   "results": [
     {
       "category": "py",
-      "key": "wzxxcz_766ea3cba634",
-      "name": "河马剧场",
-      "api": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/河马剧场.py",
-      "status": "runtime-uncertain",
-      "errorType": "audit-preparation-failed",
-      "reason": "Invalid IP address: undefined"
-    },
-    {
-      "category": "py",
       "key": "wzxxcz_8f8e75196f06",
       "name": "EcoHub影视",
       "api": "https://raw.githubusercontent.com/dxyc0922/Tvbox4.x_api/refs/heads/main/脚本/EcoHub影视🍀TG @hshsjk9.py",
@@ -48,41 +39,50 @@
       "reason": "Invalid IP address: undefined"
     },
     {
-      "category": "js",
-      "key": "js_Lib",
-      "name": "🍲┃Lib┃影视",
-      "api": "https://raw.githubusercontent.com/liu673cn/box/main/libs/js/drpy2.min.js",
+      "category": "py",
+      "key": "ky4K",
+      "name": "💝分享酷影",
+      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/酷影聚.py",
       "status": "runtime-uncertain",
       "errorType": "audit-preparation-failed",
       "reason": "Invalid IP address: undefined"
     },
     {
       "category": "js",
-      "key": "DRJS_虎牙",
-      "name": "虎牙直播(JS)",
-      "api": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/libs/drpy2.min.js",
+      "key": "dr_低端",
+      "name": "🔥┃低端┃Js",
+      "api": "https://raw.liucn.cc/box/libs/js/drpy2.min.js",
+      "status": "runtime-uncertain",
+      "errorType": "audit-preparation-failed",
+      "reason": "Invalid IP address: undefined"
+    },
+    {
+      "category": "js",
+      "key": "奇优",
+      "name": " 🍩┃奇优┃影视",
+      "api": "https://raw.liucn.cc/box/libs/js/drpy2.min.js",
       "status": "runtime-uncertain",
       "errorType": "audit-preparation-failed",
       "reason": "Invalid IP address: undefined"
     },
     {
       "category": "jar",
-      "key": "XYQH_JOJO",
-      "name": "🍁┃久久┃影视",
-      "api": "csp_XYQHiker",
+      "key": "csp_trj",
+      "name": "🛫┃唐人街┃飞",
+      "api": "csp_Tangrenjie",
       "status": "runtime-uncertain",
       "errorType": "audit-preparation-failed",
       "reason": "Invalid IP address: undefined"
     },
     {
       "category": "jar",
-      "key": "Biliych",
-      "name": "🅱哔哔┃歌曲",
-      "api": "csp_Bili",
+      "key": "P4_绿豆",
+      "name": "🐼┃绿豆┃影视",
+      "api": "csp_Lvdou",
       "status": "runtime-uncertain",
       "errorType": "audit-preparation-failed",
       "reason": "Invalid IP address: undefined"
     }
   ],
-  "elapsedMs": 62
+  "elapsedMs": 159
 }
